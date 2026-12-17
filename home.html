@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 <!-- AQUÍ VA LA PÁGINA DE RECARGA -->
 
+=======
+>>>>>>> main
 <!DOCTYPE html>
 
 <html lang="es">
@@ -7,12 +10,17 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<<<<<<< HEAD
         <title>Caramelos Paco</title>
+=======
+        <title>Metro de la navidad</title>
+>>>>>>> main
 
         <!-- FAVICON -->
         <link href="MULTIMEDIA/IMG/favicon.webp" rel="icon" type="image/png">
 
         <!-- CSS-->
+<<<<<<< HEAD
         <link href="CSS/styles.css" rel="stylesheet" type="text/css">
         <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
@@ -20,6 +28,13 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+=======
+        <link href="CSS/style.css" rel="stylesheet" type="text/css">
+        <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+        <!-- GOOGLE FONTS -->
+         
+>>>>>>> main
 
         <!-- ICONOS FONT AWESOME Y GOOGLE ICONS -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -32,6 +47,171 @@
 
     <body class="font-texto">
 
+<<<<<<< HEAD
+=======
+        <header class="blur-header bg-principal sticky top-0 z-20 transition-all duration-300">
+            <!-- MENU -->
+            <nav class="mx-auto mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
+                    
+                <a href="index.html" class="w-38">
+                    <img src="MULTIMEDIA/IMG/logo_caramelos-paco.svg" alt="Caramelos Paco">
+                </a>
+
+                <ul id="menu" class="fixed top-0 left-0 z-10 flex h-screen w-full -translate-x-full flex-col items-center p-4 bg-principal font-medium text-claro text-2xl shadow-xl transition-transform duration-300 lg:static lg:text-base lg:z-auto lg:h-auto lg:w-auto lg:translate-x-0 lg:flex-row lg:items-center lg:gap-4 lg:bg-transparent lg:p-0 lg:text-claro lg:shadow-none">
+
+                    <div class="flex w-full items-center justify-between lg:hidden">
+                        <a href="index.html" class="w-38">
+                            <img src="MULTIMEDIA/IMG/logo_caramelos-paco.svg" alt="Caramelos Paco">
+                        </a>
+                        <!-- ICONO CERRAR -->
+                        <button type="button" onclick="closeMenu()"
+                                class="close-icon lg:hidden w-9 h-9 flex items-center justify-center rounded-full border-2 border-claro text-claro hover:bg-oscuro/10 transition-colors duration-300">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="mt-[12vw] lg:mt-0 lg:flex lg:items-center lg:gap-4 lg:divide-none text-center text-4xl lg:text-base lg:font-medium">
+                        <li class="py-6 lg:py-0 border-b border-claro/70 lg:border-0">
+                            <a href="#" onclick="closeMenu()">
+                                <span class="px-3 py-[9px] rounded-full hover:bg-claro/80 hover:text-oscuro transition-colors duration-300">Productos</span>
+                                <!-- <i class="fa-solid fa-chevron-down"></i> -->
+                            </a>
+                        </li>
+    
+                        <li class="py-6 lg:py-0 border-b border-claro/70 lg:border-0">
+                            <a href="#historia" onclick="closeMenu()">
+                                <span class="px-3 py-[9px] rounded-full hover:bg-claro/80 hover:text-oscuro transition-colors duration-300">Historia</span>
+                            </a>
+                        </li>
+    
+                        <li class="py-6 lg:py-0 border-b border-claro/70 lg:border-0">
+                            <a href="#tienda" onclick="closeMenu()">
+                                <span class="px-3 py-[9px] rounded-full hover:bg-claro/80 hover:text-oscuro transition-colors duration-300">Tienda</span>
+                            </a>
+                        </li>
+    
+                        <li class="py-6 lg:py-0 border-b border-claro/70 lg:border-0">
+                            <a href="#sobre-paco" onclick="closeMenu()">
+                                <span class="px-3 py-[9px] rounded-full hover:bg-claro/80 hover:text-oscuro transition-colors duration-300">Sobre Paco</span>
+                            </a>
+                        </li>
+                    </div>
+                </ul>
+
+                <!-- ICONOS - DESKTOP DRCH -->
+                <div class="flex items-center gap-4">
+
+                    <a class="w-9 h-9 pb-[1px] flex items-center justify-center rounded-full border-2 border-claro text-claro hover:bg-claro/25 hover:color-oscuro transition-colors duration-300 hidden lg:flex" href="#">
+                       <img src="MULTIMEDIA/IMG/iconos/search.svg" alt="Buscar" class="modo-oscuro-icono">
+                    </a>
+
+                    <a class="w-9 h-9 pt-[2px] flex items-center justify-center rounded-full border-2 border-claro text-claro hover:bg-claro/25 transition-colors duration-300 hidden lg:flex" href="#">
+                        <img src="MULTIMEDIA/IMG/iconos/shopping_cart.svg" alt="Carrito de la compra" class="modo-oscuro-icono">
+                    </a>
+
+                    <a class="bg-claro text-[#080808] font-medium text-base rounded-full px-6 py-[9px] hover:bg-[#080808] hover:text-white transition-colors duration-300 hidden lg:flex" href="#">Login</a>
+
+                    <!-- Separador -->
+                    <div class="w-[2px] h-6 bg-claro/90 hidden lg:flex"></div>
+
+                    <!-- Modo oscuro -->
+                    <button onclick="toggleDarkMode()" id="modo-oscuro" type="button" class="cursor-pointer w-9 h-9 pl-[1px] flex items-center justify-center rounded-full border-2 border-claro text-claro hover:bg-claro/25 transition-colors duration-300" href="#">
+                        <img id="modo-claro-icono" class="modo-oscuro-icono" src="MULTIMEDIA/IMG/iconos/modo-oscuro.svg" alt="Activar modo oscuro">
+                    </button>
+    
+                    <!-- MENU AMBURGUESA -->
+                    <button id="boton-menu" type="button" onclick="openMenu()" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" class="menu-icon lg:hidden w-9 h-9 flex items-center justify-center rounded-full border-2 border-claro text-claro hover:bg-claro/25 hover:color-oscuro transition-colors duration-300">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+        </header>
+        
+        <main>
+            
+            <section id="#" class="#">
+
+            </section>
+
+        </main>
+
+        <!-- FOOTER - CAMBIAR (Está puesto el de caramelos paco)-->
+        <footer class="bg-principal text-claro">
+            <div class="px-6 py-12 max-w-6xl mx-auto xl:px-0">
+                <div class="flex flex-col gap-10 md:flex-row md:justify-between md:items-start">
+                    <div class="flex justify-center items-center order-3 md:order-1 md:w-1/4">
+                        <img src="MULTIMEDIA/IMG/logo_señor-paco.svg" alt="Caramelos Paco" class="w-80 md:w-62 h-auto">
+                    </div>
+
+                    <div class="order-1 text-sm flex flex-col gap-10 sm:flex-row md:gap-8 lg:text-md lg:justify-between md:order-2 md:w-2/3">
+                        <div class="">
+                            <h4 class="uppercase text-lg font-bold mb-2 md:text-xl md:mb-4">Contáctanos</h4>
+                            <ul class="flex flex-col gap-2">
+                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
+                                    <a href="https://goo.gl/maps/zAeHA6eFRcFe9YpX7" target="_blank">C/ Toledo, 53 y 55 28005 Madrid España</a>
+                                </li>
+                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
+                                    <a href="tel:913540670">913 540 670</a>
+                                </li>
+                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
+                                    <a href="mailto:info@caramelospaco.com">info@caramelospaco.com</a>
+                                </li>
+                            </ul>
+    
+                            <!-- REDES SOCIALES -->
+                            <div class="flex gap-5 text-2xl mt-4">
+                                <a href="#" title="Twitter" target="_blank" class="hover:text-claro/60 transition-colors duration-300">
+                                    <i class="fa-brands fa-twitter"></i>
+                                </a>
+                                <a href="#" title="Facebook" target="_blank" class="hover:text-claro/60 transition-colors duration-300">
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                </a>
+                                <a href="#" title="Pinterest" target="_blank" class="hover:text-claro/60 transition-colors duration-300">
+                                    <i class="fa-brands fa-pinterest-p"></i>
+                                </a>
+                                <a href="#" title="Instagram" target="_blank" class="hover:text-claro/60 transition-colors duration-300">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="">
+                            <h4 class="uppercase text-lg font-bold mb-2 md:text-xl md:mb-4">Información</h4>
+                            <ul class="flex flex-col gap-2">
+                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
+                                    <a href="#">Historia</a>
+                                </li>
+                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
+                                    <a href="https://www.caramelospaco.com/content/2-aviso-legal">Aviso legal</a>
+                                </li>
+                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
+                                    <a href="https://www.caramelospaco.com/content/2-aviso-legal">Protección de datos personales</a>
+                                </li>
+                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
+                                    <a href="https://www.caramelospaco.com/content/7-politica-de-cookies">Política de cookies</a>
+                                </li>
+                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
+                                    <a href="https://www.caramelospaco.com/content/3-condiciones-generales">Condiciones Generales de Contratación</a>
+                                </li>
+                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
+                                    <a href="https://www.caramelospaco.com/Formulario_DESISTIMIENTO.pdf">Formulario de Desistimiento</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- COPYRIGHT -->
+            <div class="bg-[#080808] py-4 text-center text-xs">
+                <p>&copy; Caramelos Paco - Endulzando la vida desde 1934</p>
+            </div>
+
+        </footer>
+
+        
+>>>>>>> main
         <!-- JS -->
         <script src="js/jquery-3.7.1.min.js"></script>
         <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
@@ -39,6 +219,10 @@
         <script src="JS/script.js"></script>
 
     </body>
+<<<<<<< HEAD
 </html>
 
  
+=======
+</html>
+>>>>>>> main
