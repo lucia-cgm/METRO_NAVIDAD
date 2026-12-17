@@ -1,35 +1,19 @@
 /* css */
 
-
-/* ========================================= */
-/* METRO MADRID - PANTALLA DE CARGA V7        */
-/* ========================================= */
+/* METRO MADRID - PANTALLA DE CARGA */
 
 @layer base, components, utilities;
 
-
-/* ========================================= */
-/* BASE                                      */
-/* ========================================= */
-
 @layer base {
-
     body.pagina-carga {
         margin: 0;
         background-color: #0E4A97;
         color: #FFFFFF;
         overflow: hidden;
     }
-
 }
 
-
-/* ========================================= */
-/* COMPONENTES                               */
-/* ========================================= */
-
 @layer components {
-
     /* PANTALLA DE CARGA */
 
     #pantalla-carga {
@@ -40,9 +24,6 @@
         background-color: #0E4A97;
         isolation: isolate;
     }
-
-
-    /* LOGOTIPO */
 
     #pantalla-carga #logo-metro {
         position: absolute;
@@ -59,9 +40,6 @@
             0.45s ease-out 3.30s both;
     }
 
-
-    /* FONDO SUAVE DETRÁS DEL LOGOTIPO */
-
     #pantalla-carga #logo-metro::before {
         content: "";
         position: absolute;
@@ -76,9 +54,6 @@
 
         pointer-events: none;
     }
-
-
-    /* IMAGEN DEL LOGOTIPO */
 
     #pantalla-carga #logo-metro img {
         position: relative;
@@ -95,9 +70,6 @@
             0.45s ease-out 3.30s both;
     }
 
-
-    /* CONTENEDOR DEL PLANO */
-
     #pantalla-carga #contenedor-plano {
         position: absolute;
         inset: 0;
@@ -110,9 +82,6 @@
             0.65s ease-in-out 3.10s both;
     }
 
-
-    /* PLANO DEL METRO */
-
     #pantalla-carga #plano-metro {
         display: block;
         width: 100%;
@@ -124,9 +93,6 @@
             3s ease-out 0.1s both;
     }
 
-
-    /* TRAZADO DE LAS LÍNEAS */
-
     #pantalla-carga .linea {
         stroke-dasharray: 100;
         stroke-dashoffset: 100;
@@ -134,9 +100,6 @@
         animation: metro-dibujar-linea
             1.15s ease-in-out var(--inicio) both;
     }
-
-
-    /* RETRASO DE CADA LÍNEA */
 
     #pantalla-carga .linea-1 {
         --inicio: 0.10s;

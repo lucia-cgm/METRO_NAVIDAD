@@ -23,6 +23,15 @@
 
         <!-- Tailwind desde el CDN -->
         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+        <!-- NO LO BORREIS - es para que siempre salga la pantalla de carga al recargar la página -->
+        <script>
+            const navegacion = performance.getEntriesByType("navigation")[0];
+        
+            if (navegacion && navegacion.type === "reload") {
+                window.location.replace("index.html");
+            }
+        </script>
     </head>
 
 
