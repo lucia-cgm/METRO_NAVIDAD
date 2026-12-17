@@ -1,35 +1,34 @@
-<<<<<<< HEAD
-// js
+// HEAD
+// // js
 
-=======
-// AOS
-AOS.init();
+// =======
+// // AOS
+// AOS.init();
 
-// MENU
-const menu = document.getElementById("menu");
-const botonMenu = document.getElementById("boton-menu");
-// ABRIR MENU
-function openMenu() {
-    menu.classList.remove("-translate-x-full");
-    menu.classList.add("translate-x-0");
-    botonMenu.setAttribute("aria-expanded", "true");
-    botonMenu.setAttribute("aria-label", "Cerrar menú");
-    console.log("Menú abierto");
-}
-// CERRAR MENU
-function closeMenu() {
-    menu.classList.remove("translate-x-0");
-    menu.classList.add("-translate-x-full");
-    botonMenu.setAttribute("aria-expanded", "false");
-    botonMenu.setAttribute("aria-label", "Abrir menú");
-    console.log("Menú cerrado");
-}
->>>>>>> main
+// // MENU
+// const menu = document.getElementById("menu");
+// const botonMenu = document.getElementById("boton-menu");
+// // ABRIR MENU
+// function openMenu() {
+//     menu.classList.remove("-translate-x-full");
+//     menu.classList.add("translate-x-0");
+//     botonMenu.setAttribute("aria-expanded", "true");
+//     botonMenu.setAttribute("aria-label", "Cerrar menú");
+//     console.log("Menú abierto");
+// }
+// // CERRAR MENU
+// function closeMenu() {
+//     menu.classList.remove("translate-x-0");
+//     menu.classList.add("-translate-x-full");
+//     botonMenu.setAttribute("aria-expanded", "false");
+//     botonMenu.setAttribute("aria-label", "Abrir menú");
+//     console.log("Menú cerrado");
+// }
 
+// main
 
 // ¿El sistema pide "reducir movimiento"?
 const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 
 /* ---------- 0 · PREPARAR: plugin y Lenis sincronizado con ScrollTrigger ---------- */
 gsap.registerPlugin(ScrollTrigger);
@@ -42,13 +41,9 @@ gsap.ticker.add(function (tiempo) {
 });
 gsap.ticker.lagSmoothing(0);
 
+const verMarcadores = false;
 
-if (reducirMovimiento) {
-    // Sin animaciones: quitamos la clase .js y la web se ve "normal" (sin persiana ni scroll horizontal)
-    document.documentElement.classList.remove('js');
-} else {
-    animarPagina();
-}
+function animarPagina() {
   /* ---------- 4 · HISTORIA HORIZONTAL: pin + scrub de lado ----------
        Mientras bajas, la sección se queda fija y la pista se mueve hacia la izquierda
        todo lo que mide de más. Los valores son funciones para recalcularse al redimensionar. */
@@ -87,4 +82,11 @@ if (reducirMovimiento) {
             }
         });
     });
+}
 
+if (reducirMovimiento) {
+    // Sin animaciones: quitamos la clase .js y la web se ve "normal" (sin scroll horizontal)
+    document.documentElement.classList.remove('js');
+} else {
+    animarPagina();
+}
