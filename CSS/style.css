@@ -1,52 +1,5 @@
-/* css */
-
-/* METRO MADRID - PANTALLA DE CARGA */
-@layer theme, base, components, utilities;
-
-@layer components {
-/* ---- Historia horizontal ----
-       Sin JavaScript: una fila que se desliza de lado.
-       Con JavaScript: GSAP la fija (pin) y la mueve con el scroll. */
-    .historia {
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-    }
-    .js .historia {
-        overflow: clip;
-    }
-    .historia-pista {
-        display: flex;
-        width: max-content;
-        height: 100%;
-    }
-    .panel {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        width: 100vw;
-        height: 100%;
-        padding: 6rem max(1.25rem, calc((100vw - 72rem) / 2 + 1.25rem)) 3rem;
-        scroll-snap-align: start;
-    }
-    .panel-ano {
-        font-size: clamp(6rem, 22vw, 16rem);
-        line-height: 0.9;
-    }
-    .panel-texto {
-        max-width: 32rem;
-        margin-top: 1.5rem;
-        font-family: var(--font-rotulo);
-        font-size: clamp(1.4rem, 2.6vw, 2rem);
-        line-height: 1.25;
-    }
-}
-
-
-/* ========================================= */
-/* METRO MADRID - PANTALLA DE CARGA V7        */
-/* ========================================= */
-
-@layer base, components, utilities;
+/* PANTALLA DE CARGA */
+/* @layer base, components, utilities; */
 
 @layer base {
     body.pagina-carga {
@@ -77,75 +30,50 @@
         top: 50%;
         left: 50%;
         z-index: 20;
-
         width: clamp(208px, 30vw, 360px);
-
         transform: translate(-50%, -50%);
         opacity: 0;
-
-        animation: metro-aparecer-logo
-            0.45s ease-out 3.30s both;
+        animation: metro-aparecer-logo 0.45s ease-out 3.30s both;
     }
 
     #pantalla-carga #logo-metro::before {
         content: "";
         position: absolute;
         inset: -18% -16%;
-
-        background: radial-gradient(
-            ellipse,
-            #0E4A97 15%,
-            rgba(14, 74, 151, 0.88) 45%,
-            transparent 72%
-        );
-
+        background: radial-gradient( ellipse, #0E4A97 15%,rgba(14, 74, 151, 0.88) 45%, transparent 72% );
         pointer-events: none;
     }
 
     #pantalla-carga #logo-metro img {
         position: relative;
         display: block;
-
         width: 100%;
         height: auto;
-
-        filter: drop-shadow(
-            0 2px 12px rgba(0, 0, 0, 0.20)
-        );
-
-        animation: metro-crecer-logo
-            0.45s ease-out 3.30s both;
+        filter: drop-shadow( 0 2px 12px rgba(0, 0, 0, 0.20) );
+        animation: metro-crecer-logo 0.45s ease-out 3.30s both;
     }
 
     #pantalla-carga #contenedor-plano {
         position: absolute;
         inset: 0;
         z-index: 0;
-
         overflow: hidden;
         pointer-events: none;
-
-        animation: metro-desenfocar-plano
-            0.65s ease-in-out 3.10s both;
+        animation: metro-desenfocar-plano 0.65s ease-in-out 3.10s both;
     }
 
     #pantalla-carga #plano-metro {
         display: block;
         width: 100%;
         height: 100%;
-
         transform-origin: center;
-
-        animation: metro-ampliar-plano
-            3s ease-out 0.1s both;
+        animation: metro-ampliar-plano 3s ease-out 0.1s both;
     }
 
     #pantalla-carga .linea {
         stroke-dasharray: 100;
         stroke-dashoffset: 100;
-
-        animation: metro-dibujar-linea
-            1.15s ease-in-out var(--inicio) both;
+        animation: metro-dibujar-linea 1.15s ease-in-out var(--inicio) both;
     }
 
     #pantalla-carga .linea-1 {
@@ -191,9 +119,7 @@
 
     #pantalla-carga #transbordos {
         opacity: 0;
-
-        animation: metro-aparecer-estaciones
-            0.30s ease-out 2.85s both;
+        animation: metro-aparecer-estaciones 0.30s ease-out 2.85s both;
     }
 
     #pantalla-carga.con-gsap .linea,
@@ -279,6 +205,7 @@
 
     }
 
+
     @media (prefers-reduced-motion: reduce) {
 
         #pantalla-carga,
@@ -301,5 +228,47 @@
         }
     }
 }
- /* finito PANTALLA DE CARGA */
+/* finito PANTALLA DE CARGA */
 
+
+
+/* HOME */
+/* @layer theme, base, components, utilities; */
+
+@layer components {
+/* ---- Historia horizontal ----
+       Sin JavaScript: una fila que se desliza de lado.
+       Con JavaScript: GSAP la fija (pin) y la mueve con el scroll. */
+    .historia {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+    }
+    .js .historia {
+        overflow: clip;
+    }
+    .historia-pista {
+        display: flex;
+        width: max-content;
+        height: 100%;
+    }
+    .panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100vw;
+        height: 100%;
+        padding: 6rem max(1.25rem, calc((100vw - 72rem) / 2 + 1.25rem)) 3rem;
+        scroll-snap-align: start;
+    }
+    .panel-ano {
+        font-size: clamp(6rem, 22vw, 16rem);
+        line-height: 0.9;
+    }
+    .panel-texto {
+        max-width: 32rem;
+        margin-top: 1.5rem;
+        font-family: var(--font-rotulo);
+        font-size: clamp(1.4rem, 2.6vw, 2rem);
+        line-height: 1.25;
+    }
+}
