@@ -250,3 +250,4 @@ function closeMenu() {
     botonMenu.setAttribute("aria-label", "Abrir menú");
     console.log("Menú cerrado");
 }
+
