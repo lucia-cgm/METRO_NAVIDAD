@@ -12,7 +12,9 @@
         <link href="MEDIA/IMG/favicon.webp" rel="icon" type="image/png">
 
         <!-- GOOGLE FONTS -->
-         
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Bitcount:wght@100..900&family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 
         <!-- ICONOS FONT AWESOME Y GOOGLE ICONS -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -43,37 +45,29 @@
         <!-- Sistema de diseño -->
         <style type="text/tailwindcss">
             @theme static {
-                 --color-metro-rojo: #e51830;
+                --color-metro-rojo: #e51830;
                 --color-metro-azul: #0038A8;
                 --color-gris: #9E9E9E;
                 --color-oscuro: #444F51;
 
-                --color-fondo: #f4ecdc;
-                --color-superficie: #fffaf0;
-                --color-texto: #2a1a10;
-                --color-suave: #6e5236;
-                --color-acento: #93362a;
-                --color-borde: #d9c7a3;
-                --color-laton: #b98a3e;
-
-                --font-rotulo: "Fraunces", Georgia, serif;
-                --font-texto: "Work Sans", system-ui, sans-serif;
+                --font-titulo: "Bitcount", system-ui, sans-serif;
+                --font-texto: "Prompt", sans-serif;
             }
         </style>
     </head>
 
 
-    <body class="font-texto">
+    <body class="font-texto font-normal">
 
-        <header class="blur-header sticky top-0 z-20 transition-all duration-300">
+        <header class="sticky top-0 z-20">
             <!-- MENU -->
             <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-8 px-5 py-4" aria-label="Principal">
 
-                <a href="index.html" class="w-25">
+                <a href="index.html" class="w-24">
                     <img src="MEDIA/IMG/logo_metro-navidad.svg" alt="Logo Metro de Madrid">
                 </a>
 
-                <ul id="menu" class="fixed inset-0 z-10 flex h-screen w-full -translate-x-full flex-col items-center bg-white p-4 text-2xl font-semibold text-gris shadow-xl transition-transform duration-300 lg:static lg:z-auto lg:h-auto lg:w-auto lg:translate-x-0 lg:flex-row lg:items-center lg:gap-6 lg:rounded-full lg:px-8 lg:py-0 lg:text-lg lg:shadow-[0_6px_14px_rgb(0_0_0/0.18)]">
+                <ul id="menu" class="fixed inset-0 flex h-screen w-full -translate-x-full flex-col items-center bg-white p-4 text-2xl font-medium text-gris shadow-xl transition-transform duration-300 lg:static lg:h-auto lg:w-auto lg:translate-x-0 lg:flex-row lg:items-center lg:gap-6 lg:rounded-full lg:px-8 lg:py-0 lg:text-lg">
 
                     <!-- CERRAR ICONO -->
                     <li class="flex w-full justify-end lg:hidden">
@@ -83,51 +77,19 @@
                     </li>
 
                     <li class="mt-[12vw] w-full border-b border-gris/30 py-6 text-center text-4xl lg:mt-0 lg:w-auto lg:border-0 lg:py-0 lg:text-lg">
-                        <a href="index.html" data-nav onclick="closeMenu()" class="group relative block px-3 pt-3 pb-5 transition-colors duration-300 not-aria-[current=location]:hover:text-oscuro focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-metro-rojo aria-[current=location]:text-metro-rojo motion-reduce:transition-none">Inicio
-                            <!-- PUNTOS -->
-                            <span aria-hidden="true" class="pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-[3px]">
-                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
-                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-75 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
-                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-150 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
-                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-200 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
-                            </span>
-                        </a>
+                        <a href="index.html" data-nav onclick="closeMenu()" class="group relative block px-3 py-4 transition-colors duration-300 not-aria-[current=location]:hover:text-oscuro focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-metro-rojo aria-[current=location]:text-metro-rojo motion-reduce:transition-none">Inicio</a>
                     </li>
 
                     <li class="w-full border-b border-gris/30 py-6 text-center text-4xl lg:w-auto lg:border-0 lg:py-0 lg:text-lg">
-                        <a href="index.html" data-nav onclick="closeMenu()" class="group relative block px-3 pt-3 pb-5 transition-colors duration-300 not-aria-[current=location]:hover:text-oscuro focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-metro-rojo aria-[current=location]:text-metro-rojo motion-reduce:transition-none">Orígenes
-                            <!-- PUNTOS -->
-                            <span aria-hidden="true" class="pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-[3px]">
-                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
-                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-75 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
-                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-150 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
-                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-200 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
-                            </span>
-                        </a>
+                        <a href="index.html" data-nav onclick="closeMenu()" class="group relative block px-3 py-4 transition-colors duration-300 not-aria-[current=location]:hover:text-oscuro focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-metro-rojo aria-[current=location]:text-metro-rojo motion-reduce:transition-none">Orígenes</a>
                     </li>
 
                     <li class="w-full border-b border-gris/30 py-6 text-center text-4xl lg:w-auto lg:border-0 lg:py-0 lg:text-lg">
-                        <a href="index.html" data-nav onclick="closeMenu()" class="group relative block px-3 pt-3 pb-5 transition-colors duration-300 not-aria-[current=location]:hover:text-oscuro focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-metro-rojo aria-[current=location]:text-metro-rojo motion-reduce:transition-none">Recuerdos
-                            <!-- PUNTOS -->
-                            <span aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-2 flex justify-center gap-[3px]">
-                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
-                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-75 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
-                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-150 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
-                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-200 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
-                            </span>
-                        </a>
+                        <a href="index.html" data-nav onclick="closeMenu()" class="group relative block px-3 py-4 transition-colors duration-300 not-aria-[current=location]:hover:text-oscuro focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-metro-rojo aria-[current=location]:text-metro-rojo motion-reduce:transition-none">Recuerdos</a>
                     </li>
 
                     <li class="w-full border-b border-gris/30 py-6 text-center text-4xl lg:w-auto lg:border-0 lg:py-0 lg:text-lg">
-                        <a href="index.html" data-nav onclick="closeMenu()" class="group relative block px-3 pt-3 pb-5 transition-colors duration-300 not-aria-[current=location]:hover:text-oscuro focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-metro-rojo aria-[current=location]:text-metro-rojo motion-reduce:transition-none">Curiosidades
-                            <!-- PUNTOS -->
-                            <span aria-hidden="true" class="pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-[3px]">
-                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
-                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-75 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
-                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-150 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
-                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-200 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
-                            </span>
-                        </a>
+                        <a href="index.html" data-nav onclick="closeMenu()" class="group relative block px-3 py-4 transition-colors duration-300 not-aria-[current=location]:hover:text-oscuro focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-metro-rojo aria-[current=location]:text-metro-rojo motion-reduce:transition-none">Curiosidades</a>
                     </li>
                 </ul>
 
@@ -151,14 +113,13 @@
         </header>
         
         <main>
-            <section id="linea_metro" class="linea-metro-section relative isolate w-full min-h-screen overflow-hidden bg-[#d82328]">
+            <section id="linea_metro" class="linea-metro-section relative isolate w-full min-h-screen overflow-hidden bg-metro-rojo">
 
-                <!-- FONDO - PARTÍCULAS -->
-                <div id="particles-js"></div>   
+                <!-- Fondo de partículas -->
+                <div id="particles-js"></div>
 
-                <div class="linea-metro-contenido relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center pointer-events-none">
-                    <h1 class="text-white text-5xl font-bold"> La Navidad tiene muchas paradas</h1>
-                    <p class="mt-4 text-white text-xl">¿Cuál es la tuya?</p>
+                <div class="linea-metro-contenido relative flex min-h-screen flex-col items-center justify-center px-6 text-center pointer-events-none">
+                    <h1 class="text-white text-9xl font-titulo font-light uppercase">Línea 3</h1>
                 </div>
             </section>
 
@@ -254,6 +215,8 @@
 
         
         <!-- JS -->
+        <script src="particles.js"></script>
+        <script src="JS/particles.min.js"></script>
 
         <script src="js/jquery-3.7.1.min.js"></script>
         <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
