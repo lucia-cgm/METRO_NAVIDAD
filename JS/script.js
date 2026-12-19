@@ -75,24 +75,21 @@ function closeMenu() {
 
 const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- 0 · PREPARAR: plugin y Lenis sincronizado con ScrollTrigger ---------- */
 gsap.registerPlugin(ScrollTrigger);
 
-const lenis = new Lenis({ anchors: true });   // sin autoRaf: lo mueve el reloj de GSAP
+const lenis = new Lenis({ anchors: true });
 
-lenis.on('scroll', ScrollTrigger.update);     // cada vez que Lenis mueve la página, ScrollTrigger se entera
+lenis.on('scroll', ScrollTrigger.update);
 gsap.ticker.add(function (tiempo) {
-    lenis.raf(tiempo * 1000);                 // GSAP cuenta en segundos y Lenis en milisegundos
+    lenis.raf(tiempo * 1000);
 });
 gsap.ticker.lagSmoothing(0);
 
 const verMarcadores = false;
 
 function animarPagina() {
-  /* ---------- 4 · HISTORIA HORIZONTAL: pin + scrub de lado ----------
-       Mientras bajas, la sección se queda fija y la pista se mueve hacia la izquierda
-       todo lo que mide de más. Los valores son funciones para recalcularse al redimensionar. */
     const pista = document.querySelector('.historia-pista');
+    if (!pista) return;
 
     function recorrido() {
         return pista.scrollWidth - window.innerWidth;
@@ -100,14 +97,14 @@ function animarPagina() {
 
     const horizontal = gsap.to(pista, {
         x: function () { return -recorrido(); },
-        ease: 'none',                                       // obligatorio para seguir el scroll de forma uniforme
+        ease: 'none',
         scrollTrigger: {
             trigger: '#historia',
             start: 'top top',
-            end: function () { return '+=' + recorrido(); },  // tanto scroll vertical como recorrido horizontal
+            end: function () { return '+=' + recorrido(); },
             pin: true,
             scrub: 1,
-            invalidateOnRefresh: true,                       // recalcular x al cambiar el tamaño de la ventana
+            invalidateOnRefresh: true,
             markers: verMarcadores
         }
     });
@@ -129,8 +126,8 @@ function animarPagina() {
     });
 }
 
+// Sin animaciones: quitamos la clase .js y la web se ve "normal" (sin scroll horizontal)
 if (reducirMovimiento) {
-    // Sin animaciones: quitamos la clase .js y la web se ve "normal" (sin scroll horizontal)
     document.documentElement.classList.remove('js');
 } else {
     animarPagina();
@@ -139,8 +136,93 @@ if (reducirMovimiento) {
 
 
 // SECCIÓN - LÍNEA 3
-// PARTÍCULAS
-/* particlesJS.load(@dom-id, @path-json, @callback (optional)); */
-particlesJS.load('particles-js', 'assets/particles.json', function() {
-  console.log('callback - particles.js config loaded');
-});
+function initLinea3() {
+    const h1 = document.getElementById("zoom"),
+          velo = document.getElementById("velo"),
+          hero = document.getElementById("hero");
+    if (!h1 || !velo || !hero) return;
+
+    // ZOOM HACIA EL CENTRO
+    let dot = { S: 1, dx: 0, dy: 0 };
+
+    // Dibuja el texto en un canvas, busca la bola más cercana al centro y calcula su centro y radio
+    function measure() {
+        h1.style.transform = "none";
+        const cs = getComputedStyle(h1), size = parseFloat(cs.fontSize), txt = h1.textContent.trim().toUpperCase();
+        const font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`;
+        const c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true });
+        g.font = font;
+        const m = g.measureText(txt), fa = m.fontBoundingBoxAscent, fd = m.fontBoundingBoxDescent;
+        const W = Math.ceil(m.width) + 20, H = Math.ceil(fa + fd) + 20;
+        c.width = W; c.height = H; g.font = font; g.fillText(txt, 10, 10 + fa);
+        const a = g.getImageData(0, 0, W, H).data, on = (k) => a[k * 4 + 3] > 128;
+
+        const cx = W / 2, cy = 10 + fa - size * 0.35;
+        let start = -1, best = 1e12;
+        for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+            if (on(j * W + i)) { const d = (i - cx) ** 2 + (j - cy) ** 2; if (d < best) { best = d; start = j * W + i; } }
+        }
+        if (start < 0) return;
+
+        // RELLENO CON LA BOLA - Se pinta por encima de la tipografía para que no se vea con defectos/ bordes raros
+        const seen = new Set([start]), stack = [start];
+        let n = 0, sx = 0, sy = 0;
+        while (stack.length) {
+            const p = stack.pop(), i = p % W, j = (p - i) / W;
+            n++; sx += i; sy += j;
+            for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+                const u = i + di, v = j + dj, k = v * W + u;
+                if (u >= 0 && v >= 0 && u < W && v < H && !seen.has(k) && on(k)) { seen.add(k); stack.push(k); }
+            }
+        }
+        const r = Math.sqrt(n / Math.PI);
+        const ox = sx / n - 10;
+        const oy = (size - fa - fd) / 2 + sy / n - 10;
+        h1.style.transformOrigin = `${ox}px ${oy}px`;
+
+        const R = h1.getBoundingClientRect(), H0 = hero.getBoundingClientRect();
+        const px = R.left - H0.left + ox, py = R.top - H0.top + oy;
+        dot = {
+            S: Math.hypot(innerWidth, innerHeight) / 2 * 1.03 / r,
+            dx: innerWidth / 2 - px,
+            dy: innerHeight / 2 - py,
+            px, py, r
+        };
+    }
+    
+    function zoom(p) {
+        const scale = Math.pow(dot.S, p);
+        const x = dot.dx * p;
+        const y = dot.dy * p;
+
+        h1.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+
+        // Círculo sobre la bola de la tipografía
+        const holgura = 1 + 0.12 * Math.min(1, p * 2);
+        const radio = dot.r * scale * holgura;
+
+        velo.style.clipPath = `circle(${radio}px at ${dot.px + x}px ${dot.py + y}px)`;
+    }
+
+    if (!reducirMovimiento) {
+        ScrollTrigger.create({
+            trigger: hero,
+            start: "top top",
+            end: "+=300%",
+            pin: true,
+            onUpdate: (self) => zoom(self.progress),
+            onRefresh: (self) => zoom(self.progress)
+        });
+
+        ScrollTrigger.addEventListener("refreshInit", measure);
+        document.fonts.ready.then(() => ScrollTrigger.refresh());
+    }
+
+    PARTICULAS
+    if (document.getElementById("particles-js")) {
+        particlesJS.load("particles-js", "assets/particles.json", function () {
+            console.log("callback - particles.js config loaded");
+        });
+    }
+}
+initLinea3();
