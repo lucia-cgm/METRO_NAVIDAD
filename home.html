@@ -4,184 +4,176 @@
 
     <head>
         <meta charset="UTF-8">
-        <script>document.documentElement.classList.add('js');</script>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Metro de la navidad</title>
+        
+        <script>document.documentElement.classList.add('js');</script>
 
         <!-- FAVICON -->
-        <link href="MULTIMEDIA/IMG/favicon.webp" rel="icon" type="image/png">
-
-        <!-- CSS-->
-        <link href="CSS/style.css" rel="stylesheet" type="text/css">
-        <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+        <link href="MEDIA/IMG/logo_metro-navidad.svg" rel="icon" type="image/png">
 
         <!-- GOOGLE FONTS -->
-
-        <link rel="stylesheet" href="https://use.typekit.net/nwe6kes.css">
          
 
         <!-- ICONOS FONT AWESOME Y GOOGLE ICONS -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=shopping_cart" />
 
-        <!-- Tailwind desde el CDN -->
-        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <!-- CSS y LENIS-->
+        <link href="CSS/style.css" rel="stylesheet" type="text/css">
+        <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
 
-
-        <!-- CSS de Lenis y el nuestro -->
-    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
-
-
-    <!-- Tailwind -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style type="text/tailwindcss">
-        @theme static {
-            --color-fondo: #f4ecdc;
-            --color-superficie: #fffaf0;
-            --color-texto: #2a1a10;
-            --color-suave: #6e5236;
-            --color-acento: #93362a;
-            --color-borde: #d9c7a3;
-            --color-laton: #b98a3e;
-
-            --font-rotulo: "pixelify-sans", sans-serif;
-            --font-texto: "Work Sans", system-ui, sans-serif;
-        }
-    </style>
-
-        <!-- NO LO BORREIS - es para que siempre salga la pantalla de carga al recargar la página -->
-        <script>
+        <!-- RECARGAR LA PÁGINA - Siempre salga la pantalla de carga -->
+        <!-- <script>
             const navegacion = performance.getEntriesByType("navigation")[0];
-        
+            
             if (navegacion && navegacion.type === "reload") {
                 window.location.replace("index.html");
             }
-        </script>
+        </script> -->
 
+        <!-- Tailwind -->
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <!-- Sistema de diseño -->
+        <style type="text/tailwindcss">
+            @theme static {
+                --color-metro-rojo: #e51830;
+                --color-metro-azul: #0038A8;
+                --color-gris: #9E9E9E;
+                --color-oscuro: #444F51;
+
+                --color-fondo: #f4ecdc;
+                --color-superficie: #fffaf0;
+                --color-texto: #2a1a10;
+                --color-suave: #6e5236;
+                --color-acento: #93362a;
+                --color-borde: #d9c7a3;
+                --color-laton: #b98a3e;
+
+                --font-rotulo: "Fraunces", Georgia, serif;
+                --font-texto: "Work Sans", system-ui, sans-serif;
+            }
+        </style>
     </head>
 
 
     <body class="font-texto">
 
-        <header class="blur-header bg-principal sticky top-0 z-20 transition-all duration-300">
+        <header class="blur-header sticky top-0 z-20 transition-all duration-300">
             <!-- MENU -->
-            <nav class="mx-auto mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
-                    
-                <a href="index.html" class="w-38">
-                    <img src="MULTIMEDIA/IMG/logo_caramelos-paco.svg" alt="Caramelos Paco">
+            <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-8 px-5 py-4" aria-label="Principal">
+
+                <a href="index.html" class="w-25">
+                    <img src="MEDIA/IMG/logo_metro-navidad.svg" alt="Logo Metro de Madrid">
                 </a>
 
-                <ul id="menu" class="fixed top-0 left-0 z-10 flex h-screen w-full -translate-x-full flex-col items-center p-4 bg-principal font-medium text-claro text-2xl shadow-xl transition-transform duration-300 lg:static lg:text-base lg:z-auto lg:h-auto lg:w-auto lg:translate-x-0 lg:flex-row lg:items-center lg:gap-4 lg:bg-transparent lg:p-0 lg:text-claro lg:shadow-none">
+                <ul id="menu" class="fixed inset-0 z-10 flex h-screen w-full -translate-x-full flex-col items-center bg-white p-4 text-2xl font-semibold text-gris shadow-xl transition-transform duration-300 lg:static lg:z-auto lg:h-auto lg:w-auto lg:translate-x-0 lg:flex-row lg:items-center lg:gap-6 lg:rounded-full lg:px-8 lg:py-0 lg:text-lg lg:shadow-[0_6px_14px_rgb(0_0_0/0.18)]">
 
-                    <div class="flex w-full items-center justify-between lg:hidden">
-                        <a href="index.html" class="w-38">
-                            <img src="MULTIMEDIA/IMG/logo_caramelos-paco.svg" alt="Caramelos Paco">
-                        </a>
-                        <!-- ICONO CERRAR -->
-                        <button type="button" onclick="closeMenu()"
-                                class="close-icon lg:hidden w-9 h-9 flex items-center justify-center rounded-full border-2 border-claro text-claro hover:bg-oscuro/10 transition-colors duration-300">
+                    <!-- CERRAR ICONO -->
+                    <li class="flex w-full justify-end lg:hidden">
+                        <button type="button" onclick="closeMenu()" aria-label="Cerrar menú" class="close-icon flex h-9 w-9 items-center justify-center rounded-full border-2 border-metro-rojo text-metro-rojo transition-colors duration-300 hover:bg-metro-rojo/10">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
-                    </div>
+                    </li>
 
-                    <div class="mt-[12vw] lg:mt-0 lg:flex lg:items-center lg:gap-4 lg:divide-none text-center text-4xl lg:text-base lg:font-medium">
-                        <li class="py-6 lg:py-0 border-b border-claro/70 lg:border-0">
-                            <a href="#" onclick="closeMenu()">
-                                <span class="px-3 py-[9px] rounded-full hover:bg-claro/80 hover:text-oscuro transition-colors duration-300">Productos</span>
-                                <!-- <i class="fa-solid fa-chevron-down"></i> -->
-                            </a>
-                        </li>
-    
-                        <li class="py-6 lg:py-0 border-b border-claro/70 lg:border-0">
-                            <a href="#historia" onclick="closeMenu()">
-                                <span class="px-3 py-[9px] rounded-full hover:bg-claro/80 hover:text-oscuro transition-colors duration-300">Historia</span>
-                            </a>
-                        </li>
-    
-                        <li class="py-6 lg:py-0 border-b border-claro/70 lg:border-0">
-                            <a href="#tienda" onclick="closeMenu()">
-                                <span class="px-3 py-[9px] rounded-full hover:bg-claro/80 hover:text-oscuro transition-colors duration-300">Tienda</span>
-                            </a>
-                        </li>
-    
-                        <li class="py-6 lg:py-0 border-b border-claro/70 lg:border-0">
-                            <a href="#sobre-paco" onclick="closeMenu()">
-                                <span class="px-3 py-[9px] rounded-full hover:bg-claro/80 hover:text-oscuro transition-colors duration-300">Sobre Paco</span>
-                            </a>
-                        </li>
-                    </div>
+                    <li class="mt-[12vw] w-full border-b border-gris/30 py-6 text-center text-4xl lg:mt-0 lg:w-auto lg:border-0 lg:py-0 lg:text-lg">
+                        <a href="#inicio" data-nav onclick="closeMenu()" class="group relative block px-3 pt-3 pb-5 transition-colors duration-300 not-aria-[current=location]:hover:text-oscuro focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-metro-rojo aria-[current=location]:text-metro-rojo motion-reduce:transition-none">Inicio
+                            <!-- PUNTOS -->
+                            <span aria-hidden="true" class="pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-[3px]">
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-75 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-150 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-200 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="w-full border-b border-gris/30 py-6 text-center text-4xl lg:w-auto lg:border-0 lg:py-0 lg:text-lg">
+                        <a href="#historia" data-nav onclick="closeMenu()" class="group relative block px-3 pt-3 pb-5 transition-colors duration-300 not-aria-[current=location]:hover:text-oscuro focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-metro-rojo aria-[current=location]:text-metro-rojo motion-reduce:transition-none">Orígenes
+                            <!-- PUNTOS -->
+                            <span aria-hidden="true" class="pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-[3px]">
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-75 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-150 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-200 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="w-full border-b border-gris/30 py-6 text-center text-4xl lg:w-auto lg:border-0 lg:py-0 lg:text-lg">
+                        <a href="#recuerdos" data-nav onclick="closeMenu()" class="group relative block px-3 pt-3 pb-5 transition-colors duration-300 not-aria-[current=location]:hover:text-oscuro focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-metro-rojo aria-[current=location]:text-metro-rojo motion-reduce:transition-none">Recuerdos
+                            <!-- PUNTOS -->
+                            <span aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-2 flex justify-center gap-[3px]">
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-75 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-150 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-200 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="w-full border-b border-gris/30 py-6 text-center text-4xl lg:w-auto lg:border-0 lg:py-0 lg:text-lg">
+                        <a href="#curiosidades" data-nav onclick="closeMenu()" class="group relative block px-3 pt-3 pb-5 transition-colors duration-300 not-aria-[current=location]:hover:text-oscuro focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-metro-rojo aria-[current=location]:text-metro-rojo motion-reduce:transition-none">Curiosidades
+                            <!-- PUNTOS -->
+                            <span aria-hidden="true" class="pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-[3px]">
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-75 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-150 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-200 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                            </span>
+                        </a>
+                    </li>
                 </ul>
 
-                <!-- ICONOS - DESKTOP DRCH -->
                 <div class="flex items-center gap-4">
 
-                    <a class="w-9 h-9 pb-[1px] flex items-center justify-center rounded-full border-2 border-claro text-claro hover:bg-claro/25 hover:color-oscuro transition-colors duration-300 hidden lg:flex" href="#">
-                       <img src="MULTIMEDIA/IMG/iconos/search.svg" alt="Buscar" class="modo-oscuro-icono">
+                    <a href="linea_metro.html"
+                    class="hidden rounded-full border-2 border-white bg-metro-rojo px-7 py-3 text-lg font-semibold text-white shadow-[0_6px_14px_rgb(0_0_0/0.18)] transition-colors duration-300 hover:bg-[#c70f27] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-metro-rojo lg:flex motion-reduce:transition-none">¿Cuál será?</a>
+
+                    <!-- Icono tren navidad -->
+                    <a href="linea_metro.html" aria-label="Boton línea de Metro de la Navidad" class="flex h-9 w-9 items-center justify-center rounded-full border-2 border-metro-rojo bg-metro-rojo pl-[1px] text-claro transition-colors duration-300 hover:bg-claro/25 lg:hidden">
+                        <img class="modo-oscuro-icono" src="MEDIA/IMG/train-icon.svg" alt="">
                     </a>
 
-                    <a class="w-9 h-9 pt-[2px] flex items-center justify-center rounded-full border-2 border-claro text-claro hover:bg-claro/25 transition-colors duration-300 hidden lg:flex" href="#">
-                        <img src="MULTIMEDIA/IMG/iconos/shopping_cart.svg" alt="Carrito de la compra" class="modo-oscuro-icono">
-                    </a>
-
-                    <a class="bg-claro text-[#080808] font-medium text-base rounded-full px-6 py-[9px] hover:bg-[#080808] hover:text-white transition-colors duration-300 hidden lg:flex" href="#">Login</a>
-
-                    <!-- Separador -->
-                    <div class="w-[2px] h-6 bg-claro/90 hidden lg:flex"></div>
-
-                    <!-- Modo oscuro -->
-                    <button onclick="toggleDarkMode()" id="modo-oscuro" type="button" class="cursor-pointer w-9 h-9 pl-[1px] flex items-center justify-center rounded-full border-2 border-claro text-claro hover:bg-claro/25 transition-colors duration-300" href="#">
-                        <img id="modo-claro-icono" class="modo-oscuro-icono" src="MULTIMEDIA/IMG/iconos/modo-oscuro.svg" alt="Activar modo oscuro">
-                    </button>
-    
-                    <!-- MENU AMBURGUESA -->
-                    <button id="boton-menu" type="button" onclick="openMenu()" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" class="menu-icon lg:hidden w-9 h-9 flex items-center justify-center rounded-full border-2 border-claro text-claro hover:bg-claro/25 hover:color-oscuro transition-colors duration-300">
+                    <!-- MENÚ HAMBURGUESA -->
+                    <button id="boton-menu" type="button" onclick="openMenu()" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" class="menu-icon flex h-9 w-9 items-center justify-center rounded-full border-2 border-claro text-claro transition-colors duration-300 hover:bg-claro/25 lg:hidden">
                         <i class="fa-solid fa-bars"></i>
                     </button>
                 </div>
             </nav>
+
         </header>
         
         <main>
             
             <section id="#" class="#">
 
-
             </section>
 
         </main>
 
-        <section class="flex min-h-screen flex-col items-center justify-center bg-[#10286b] bg-[url('MEDIA/IMG/jersey.png')] bg-cover bg-center px-6 text-center text-white">
-            <h1 class="font-rotulo font-bold leading-none text-6xl md:text-8xl lg:text-[12rem]">METRO</h1>
-            <p class="mt-6 text-lg text-white/90 sm:text-xl">La Navidad no tiene una sola parada</p>
-
-            <a href="#contenido" class="mt-14 animate-bounce">
-                <img src="MEDIA/IMG/flecha.png" alt="Bajar" class="h-7 w-7">
-            </a>
-        </section>
-
-        <!-- SCROLL - HORIZONTAL -->
+        <!-- HISTORIA - SCROLL HORIZONTAL -->
         <section id="historia" class="historia h-[100svh]" aria-label="Nuestra historia">
-    <div class="historia-pista">
-        <article class="panel bg-fondo items-center">
-            <p class="panel-ano font-rotulo font-bold text-acento mb-8">Nuestra Historia</p>
-            <p class="panel-texto">8 estaciones y 4 kilómetros. Así era la primera línea de Metro de Madrid que se inauguró el 17 de octubre de 1919 entre Cuatro Caminos y Sol. Más de cien años después, el suburbano llega a 12 municipios de Madrid en los que más del 75% de sus habitantes tiene una boca de Metro a menos de 600 metros de su hogar.</p>
-            <p class="panel-texto">Desde aquel primer viaje que realizó el rey Alfonso XIII, Metro ha crecido exponencialmente, paralelo al incremento demográfico y económico experimentado por la Comunidad de Madrid, hasta los 296 km y 303 estaciones ferroviarias que tiene la red actual, colocándose entre los grandes suburbanos del mundo occidental: es la cuarta red en número de estaciones, por detrás de los Metros de Nueva York, París y Londres y la cuarta red en extensión por detrás de los metros de Nueva York, Moscú y Londres. En 2024, 715,2 millones de usuarios han elegido Metro como medio de transporte en la región. Hoy, Metro es una gran compañía con más de 7.000 empleados al servicio de la movilidad de los madrileños.</p>
-        </article>
-
-        <article class="panel bg-laton text-texto">
-            <p class="panel-ano font-rotulo font-bold mb-8">Misión</p>
-            <p class="panel-texto">La Misión de Metro de Madrid enfatiza la vocación de prestar un servicio público de calidad, eficiente y comprometido con el cliente. Al tiempo que lo hace potenciando la seguridad, la sostenibilidad y la innovación tecnológica y la digitalización. La Misión se expresa en los siguientes términos: “Ser la principal solución de movilidad en la región de Madrid, proporcionando un servicio público de calidad, eficiente y comprometido con el cliente, al tiempo que potenciamos la seguridad, la sostenibilidad y la innovación.”</p>
-            <p class="panel-texto">Directamente derivados de la Misión, se establecen tres grandes líneas o Pilares Estratégicos sobre los que cimientan los planteamientos estratégicos más concretos de Metro de Madrid: Servicio, Sostenibilidad y Seguridad.</p>
-        </article>
-
-        <article class="panel bg-acento text-fondo">
-            <p class="panel-ano font-rotulo font-bold mb-8">Pilares</p>
-            <p class="panel-texto">Concepto fundamental en Metro de Madrid como empresa pública de transporte, vertebradora de la movilidad en la región, que gira alrededor de la mejora continua de la prestación del servicio a sus clientes.</p>
-            <p class="panel-texto">Metro de Madrid ofrece un servicio esencial para los ciudadanos que apuesta por mejorar la vida de las personas con un servicio eficiente, adaptado y de calidad, capaz de contribuir al progreso económico de la sociedad, respetando en sus actuaciones el medio ambiente y apoyándose en una gestión eficaz, ética y responsable.</p>
-            <p class="panel-texto">La seguridad, en su sentido más amplio, es el eje central de la razón de ser de la compañía, incluida en su misión desde su propio origen, siendo el centro de su propuesta de valor: ofrecer un servicio público, seguro y de calidad. Metro de Madrid garantiza un alto estándar de seguridad en la prestación del servicio tanto para el viajero como para el trabajador y demás grupos de interés.</p>
-        </article>
-    </div>
-</section>
+            <div class="historia-pista">
+                <article class="panel bg-fondo">
+                    <p class="panel-ano font-rotulo font-bold text-acento">1962</p>
+                    <p class="panel-texto">Carmen y Tomás abren una mercería de dos metros de fachada en la calle del Carmen.</p>
+                </article>
+                <article class="panel bg-laton text-texto">
+                    <p class="panel-ano font-rotulo font-bold">1985</p>
+                    <p class="panel-texto">Se quedan con el local de al lado y llegan los tornillos: nace la ferretería.</p>
+                </article>
+                <article class="panel bg-acento text-fondo">
+                    <p class="panel-ano font-rotulo font-bold">2004</p>
+                    <p class="panel-texto">Lucía, la nieta, coge el relevo y empieza a hacer copias de llaves en el momento.</p>
+                </article>
+                <article class="panel bg-texto text-fondo">
+                    <p class="panel-ano font-rotulo font-bold text-laton">Hoy</p>
+                    <p class="panel-texto">Más de 4.000 referencias y la misma pregunta de siempre: «¿qué necesitas arreglar?».</p>
+                </article>
+            </div>
+        </section>
 
         <!-- FOOTER - CAMBIAR (Está puesto el de caramelos paco)-->
         <footer class="bg-principal text-claro">
@@ -259,19 +251,14 @@
         </footer>
 
         
-        <!-- GSAP, su plugin ScrollTrigger y Lenis, y después nuestro JS -->
+        <!-- JS (GSAP, ScrollTrigger, Lenis y JS propio) -->
+        <script src="js/jquery-3.7.1.min.js"></script>
+        <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
         <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
-
-        <!-- JS -->
-        <script src="js/jquery-3.7.1.min.js"></script>
-        <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-        <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
-
         <script src="JS/script.js"></script>
 
-    
 
     </body>
 </html>
