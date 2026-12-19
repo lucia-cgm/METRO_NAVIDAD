@@ -7,23 +7,72 @@ const botonMenu = document.getElementById("boton-menu");
 
 // ABRIR MENU
 function openMenu() {
-    menu.classList.remove("-translate-x-full");
-    menu.classList.add("translate-x-0");
-    botonMenu.setAttribute("aria-expanded", "true");
-    botonMenu.setAttribute("aria-label", "Cerrar menú");
-    console.log("Menú abierto");
+  menu.classList.remove("-translate-x-full");
+  menu.classList.add("translate-x-0");
+  botonMenu.setAttribute("aria-expanded", "true");
+  botonMenu.setAttribute("aria-label", "Cerrar menú");
+  console.log("Menú abierto");
 }
 
 // CERRAR MENU
 function closeMenu() {
-    menu.classList.remove("translate-x-0");
-    menu.classList.add("-translate-x-full");
-    botonMenu.setAttribute("aria-expanded", "false");
-    botonMenu.setAttribute("aria-label", "Abrir menú");
-    console.log("Menú cerrado");
+  menu.classList.remove("translate-x-0");
+  menu.classList.add("-translate-x-full");
+  botonMenu.setAttribute("aria-expanded", "false");
+  botonMenu.setAttribute("aria-label", "Abrir menú");
+  console.log("Menú cerrado");
 }
 
-// ¿El sistema pide "reducir movimiento"?
+
+// MENÚ - Ptos al hacer scroll o clic
+(() => {
+    const links = [...document.querySelectorAll("[data-nav]")];
+    const sections = links.map((a) => document.querySelector(a.getAttribute("href")));
+    let started = false, locked = false, ticking = false, unlock;
+
+    const activate = (id) => links.forEach((a) =>
+        a.getAttribute("href") === "#" + id
+            ? a.setAttribute("aria-current", "location")
+            : a.removeAttribute("aria-current"));
+
+    // Sección que ocupa el centro de la pantalla (o la última si se llega al final)
+    const current = () => {
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) return sections.at(-1)?.id;
+        const mid = innerHeight * 0.5;
+        const found = sections.find((s) => {
+            if (!s) return false;
+            const r = s.getBoundingClientRect();
+            return r.top <= mid && r.bottom > mid;
+        });
+        return found?.id;
+    };
+
+    const update = () => {
+        ticking = false;
+        if (locked) return;
+        if (!started) {
+            if (scrollY < 10) return; // al cargar no se marca nada
+            started = true;
+        }
+        const id = current();
+        if (id) activate(id);
+    };
+
+    addEventListener("scroll", () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+
+    links.forEach((a) => a.addEventListener("click", () => {
+        started = true;
+        activate(a.getAttribute("href").slice(1));
+        locked = true; // durante el desplazamiento suave no se recalcula
+        clearTimeout(unlock);
+        unlock = setTimeout(() => { locked = false; update(); }, 1200);
+    }));
+})();
+
+
+
 const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- 0 · PREPARAR: plugin y Lenis sincronizado con ScrollTrigger ---------- */
@@ -86,3 +135,8 @@ if (reducirMovimiento) {
 } else {
     animarPagina();
 }
+
+
+
+// SECCIÓN - LÍNEA 3
+// PARTÍCULAS
