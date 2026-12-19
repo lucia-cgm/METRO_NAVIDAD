@@ -34,6 +34,12 @@
 
         <!-- Tailwind -->
         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+        <!-- IMPORTAR MODEL VIEWER -->
+        <script type="module"
+        src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js">
+        </script>
+
         <!-- Sistema de diseño -->
         <style type="text/tailwindcss">
             @theme static {
@@ -158,12 +164,25 @@
 
         </main>
 
+        <model-viewer
+            src="./assets/regalo.glb"
+            alt="Regalo de la línea 3"
+            camera-controls
+            auto-rotate
+            disable-zoom
+            tone-mapping="neutral"
+            exposure="0.7"
+            shadow-intensity="1"
+            touch-action="pan-y"
+            class="block w-full h-[500px]">
+        </model-viewer>
+
         <!-- FOOTER - CAMBIAR (Está puesto el de caramelos paco)-->
         <footer class="bg-principal text-claro">
             <div class="px-6 py-12 max-w-6xl mx-auto xl:px-0">
                 <div class="flex flex-col gap-10 md:flex-row md:justify-between md:items-start">
                     <div class="flex justify-center items-center order-3 md:order-1 md:w-1/4">
-                        <img src="MULTIMEDIA/IMG/logo_señor-paco.svg" alt="Caramelos Paco" class="w-80 md:w-62 h-auto">
+                        <img src="MEDIA/IMG/logo_metro-navidad.svg" alt="Caramelos Paco" class="w-80 md:w-62 h-auto">
                     </div>
 
                     <div class="order-1 text-sm flex flex-col gap-10 sm:flex-row md:gap-8 lg:text-md lg:justify-between md:order-2 md:w-2/3">
@@ -177,7 +196,7 @@
                                     <a href="tel:913540670">913 540 670</a>
                                 </li>
                                 <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="mailto:info@caramelospaco.com">info@caramelospaco.com</a>
+                                    <a href="mailto:info@caramelospaco.com">info@metrodemadrid.com</a>
                                 </li>
                             </ul>
     
