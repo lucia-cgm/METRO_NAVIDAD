@@ -1,210 +1,139 @@
-
 <!DOCTYPE html>
+
 <html lang="es">
 
-<head>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#0E4A97">
+        <title>Metro de la navidad</title>
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0E4A97">
+        <!-- FAVICON -->
+        <link href="MEDIA/IMG/logo_metro-navidad.svg" rel="icon" type="image/png">
 
-    <title>Metro de Madrid</title>
+        <!-- PRECARGA DEL LOGOTIPO -->
+        <link rel="preload" as="image" href="MEDIA/IMG/metro-blanco.png">
 
-    <!-- TAILWIND CSS V4 -->
+        <!-- CSS y LENIS-->
+        <link href="CSS/style.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
 
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" defer></script>
+         <!-- Redirección de seguridad -->
+        <noscript>
+            <meta http-equiv="refresh" content="0; url=home.html">
+        </noscript>
 
-    <!-- SISTEMA DE DISEÑO -->
+        <!-- TAILWIND - Sistema de diseño -->
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <style type="text/tailwindcss">
+            @theme {
+                --color-metro: #0E4A97;
+                --color-blanco: #FFFFFF;
+                --font-titulos: Arial, sans-serif;
+                --font-textos: Verdana, sans-serif;
+            }
+        </style>
 
-    <style type="text/tailwindcss">
 
-        @theme {
-            --color-metro: #0E4A97;
-            --color-blanco: #FFFFFF;
+    </head>
 
-            --font-titulos: Arial, sans-serif;
-            --font-textos: Verdana, sans-serif;
-        }
+    <body class="pagina-carga m-0 bg-metro text-blanco font-textos">
 
-    </style>
+        <!-- PANTALLA DE CARGA -->
+        <main id="pantalla-carga" class="fixed inset-0 z-50 overflow-hidden bg-metro" aria-label="Cargando Metro de Madrid">
 
-    <!-- CSS PROPIO -->
+            <!-- LOGO -->
+            <div id="logo-metro" class="absolute z-20 w-52 sm:w-64 md:w-80">
+                <img class="relative block w-full" src="MEDIA/IMG/metro-blanco.png" alt="Logo Metro de Madrid en blanco" width="800"height="499">
+            </div>
 
-    <link rel="stylesheet" href="CSS/style.css">
+            <!-- MAPA -->
+            <div id="contenedor-plano" class="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
 
-    <!-- PRECARGA DEL LOGOTIPO -->
+                <svg id="plano-metro" class="block h-full w-full" viewBox="60 65 1090 1090" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" fill="none">
 
-    <link rel="preload" as="image" href="IMG/metro-blanco.png">
+                    <!-- LÍNEAS DE METRO -->
+                    <g id="lineas-metro" stroke-width="11" stroke-linecap="butt" stroke-linejoin="round">
 
-    <!-- GSAP -->
+                        <!-- LÍNEA 1 -->
+                        <path class="linea linea-1" pathLength="100" stroke="#55C8E8" d="M629 90 H529 Q517 90 508 100 L419 189 Q408 200 408 214 V397 L469 458 Q480 469 480 485 V747 L850 1132"/>
 
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+                        <!-- LÍNEA 2 -->
+                        <path class="linea linea-2" pathLength="100" stroke="#F04A24" d="M408 397 L402 735 Q402 751 417 751 H478 L505 726 Q514 719 526 719 H636 L805 556"/>
 
-    <!-- JAVASCRIPT PROPIO -->
+                        <!-- LÍNEA 3 -->
+                        <path class="linea linea-3" pathLength="100" stroke="#FFD500" d="M263 532 L478 747 V876 L512 912 Q519 920 519 934 V1124"/>
 
-    <script src="JS/script.js" defer></script>
+                        <!-- LÍNEA 4 -->
+                        <path class="linea linea-4" pathLength="100" stroke="#C47A36" d="M302 568 L480 573 L533 625 Q545 634 559 634 H725 V555 L683 483 L862 295"/>
 
-    <!-- REDIRECCIÓN DE SEGURIDAD -->
+                        <!-- LÍNEA 5 -->
+                        <path class="linea linea-5" pathLength="100" stroke="#B4DE25" d="M1121 375 L935 555 H604 Q594 555 585 565 L410 744 Q399 755 399 769 V813 Q399 827 409 837 L449 876 L300 1026 H192"/>
 
-    <script>
-        window.setTimeout(function () {
-            window.location.replace("home.html");
-        }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 4950);
-    </script>
+                        <!-- LÍNEA 6 -->
+                        <path class="linea linea-6" pathLength="100" stroke="#D3D0C7" d="M408 397 H563 Q576 397 586 407 L660 483 L765 597 V875 Q765 886 756 896 L528 1120 Q521 1129 507 1129 H413 Q402 1129 394 1121 L300 1026"/>
 
-    <noscript>
-        <meta http-equiv="refresh" content="0; url=home.html">
-    </noscript>
+                        <!-- LÍNEA 7 -->
+                        <path class="linea linea-7" pathLength="100" stroke="#FF9D12" d="M660 483 H853 Q865 483 874 492 L971 592 Q980 601 992 601 H1080 L1120 562"/>
 
-</head>
+                        <!-- LÍNEA 9 -->
+                        <path class="linea linea-9" pathLength="100" stroke="#A568C0" d="M766 739 L796 769 Q808 780 820 780 H929 L1068 917"/>
 
-<body class="pagina-carga m-0 bg-metro text-blanco font-textos">
+                        <!-- LÍNEA 10 -->
+                        <path class="linea linea-10" pathLength="100" stroke="#6279DA" d="M533 625 H354 L88 878 Q72 895 82 909 L192 1023"/>
 
-  
-    <!-- PANTALLA DE CARGA -->
+                        <!-- R -->
+                        <path class="linea linea-r" pathLength="100" stroke="#FFFFFF" stroke-width="4" d="M301 643 L408 746"/>
+                    </g>
 
-    <main id="pantalla-carga"
-        class="fixed inset-0 z-50 overflow-hidden bg-metro"
-        aria-label="Cargando Metro de Madrid">
+                    <!-- PUNTOS -->
+                    <g id="transbordos" fill="#0E4A97" stroke="#FFFFFF" stroke-width="3">
+                        <circle cx="408" cy="397" r="7"/>
+                        <circle cx="302" cy="568" r="7"/>
+                        <circle cx="404" cy="568" r="7"/>
+                        <circle cx="480" cy="573" r="7"/>
+                        <circle cx="354" cy="625" r="7"/>
+                        <circle cx="480" cy="625" r="7"/>
+                        <circle cx="533" cy="625" r="7"/>
+                        <circle cx="480" cy="675" r="7"/>
+                        <circle cx="442" cy="712" r="7"/>
+                        <circle cx="408" cy="746" r="7"/>
+                        <circle cx="478" cy="747" r="7"/>
+                        <circle cx="449" cy="876" r="7"/>
+                        <circle cx="478" cy="876" r="7"/>
+                        <circle cx="660" cy="483" r="7"/>
+                        <circle cx="683" cy="483" r="7"/>
+                        <circle cx="728" cy="555" r="7"/>
+                        <circle cx="725" cy="634" r="7"/>
+                        <circle cx="765" cy="597" r="7"/>
+                        <circle cx="805" cy="556" r="7"/>
+                        <circle cx="935" cy="555" r="7"/>
+                        <circle cx="766" cy="739" r="7"/>
+                        <circle cx="687" cy="965" r="7"/>
+                        <circle cx="519" cy="1124" r="7"/>
+                        <circle cx="300" cy="1026" r="7"/>
+                        <circle cx="192" cy="1023" r="7"/>
+                    </g>
+                </svg>
+            </div>
+        </main>
 
-        <!-- logo -->
 
-        <div id="logo-metro"
-            class="absolute z-20 w-52 sm:w-64 md:w-80">
+        <!-- JS - GSAP, ScrollTrigger, Lenis y JS propio -->
+        <script src="js/jquery-3.7.1.min.js"></script>
+        <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+        <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+        <script src="JS/script.js"></script>
 
-            <img
-                class="relative block w-full"
-                src="IMG/metro-blanco.png"
-                alt="Metro de Madrid"
-                width="800"
-                height="499">
+        <!-- REDIRECCIÓN DE SEGURIDAD -->
+        <script>
+            window.setTimeout(function () {
+                window.location.replace("home.html");
+            }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 4950);
+        </script>
 
-        </div>
 
-        <!-- MAPA -->
-        <div id="contenedor-plano"
-            class="absolute inset-0 z-0 overflow-hidden"
-            aria-hidden="true">
-
-            <svg
-                id="plano-metro"
-                class="block h-full w-full"
-                viewBox="60 65 1090 1090"
-                preserveAspectRatio="xMidYMid slice"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none">
-
-                <!-- lineas -->
-                <g id="lineas-metro"
-                  stroke-width="11"
-                  stroke-linecap="butt"
-                  stroke-linejoin="round">
-
-                    <!-- LÍNEA 1 -->
-                    <path
-                        class="linea linea-1"
-                        pathLength="100"
-                        stroke="#55C8E8"
-                        d="M629 90 H529 Q517 90 508 100 L419 189 Q408 200 408 214 V397 L469 458 Q480 469 480 485 V747 L850 1132"/>
-
-                    <!-- LÍNEA 2 -->
-                    <path
-                        class="linea linea-2"
-                        pathLength="100"
-                        stroke="#F04A24"
-                        d="M408 397 L402 735 Q402 751 417 751 H478 L505 726 Q514 719 526 719 H636 L805 556"/>
-
-                    <!-- LÍNEA 3 -->
-                    <path
-                        class="linea linea-3"
-                        pathLength="100"
-                        stroke="#FFD500"
-                        d="M263 532 L478 747 V876 L512 912 Q519 920 519 934 V1124"/>
-
-                    <!-- LÍNEA 4 -->
-                    <path
-                        class="linea linea-4"
-                        pathLength="100"
-                        stroke="#C47A36"
-                        d="M302 568 L480 573 L533 625 Q545 634 559 634 H725 V555 L683 483 L862 295"/>
-
-                    <!-- LÍNEA 5 -->
-                    <path
-                        class="linea linea-5"
-                        pathLength="100"
-                        stroke="#B4DE25"
-                        d="M1121 375 L935 555 H604 Q594 555 585 565 L410 744 Q399 755 399 769 V813 Q399 827 409 837 L449 876 L300 1026 H192"/>
-
-                    <!-- LÍNEA 6 -->
-                    <path
-                        class="linea linea-6"
-                        pathLength="100"
-                        stroke="#D3D0C7"
-                        d="M408 397 H563 Q576 397 586 407 L660 483 L765 597 V875 Q765 886 756 896 L528 1120 Q521 1129 507 1129 H413 Q402 1129 394 1121 L300 1026"/>
-
-                    <!-- LÍNEA 7 -->
-                    <path
-                        class="linea linea-7"
-                        pathLength="100"
-                        stroke="#FF9D12"
-                        d="M660 483 H853 Q865 483 874 492 L971 592 Q980 601 992 601 H1080 L1120 562"/>
-
-                    <!-- LÍNEA 9 -->
-                    <path
-                        class="linea linea-9"
-                        pathLength="100"
-                        stroke="#A568C0"
-                        d="M766 739 L796 769 Q808 780 820 780 H929 L1068 917"/>
-
-                    <!-- LÍNEA 10 -->
-                    <path
-                        class="linea linea-10"
-                        pathLength="100"
-                        stroke="#6279DA"
-                        d="M533 625 H354 L88 878 Q72 895 82 909 L192 1023"/>
-
-                    <!-- R -->
-                    <path
-                        class="linea linea-r"
-                        pathLength="100"
-                        stroke="#FFFFFF"
-                        stroke-width="4"
-                        d="M301 643 L408 746"/>
-                </g>
-
-                <!-- ESTACIONES Y TRANSBORDOS -->
-                <g id="transbordos"
-                    fill="#0E4A97"
-                    stroke="#FFFFFF"
-                    stroke-width="3">
-                    <circle cx="408" cy="397" r="7"/>
-                    <circle cx="302" cy="568" r="7"/>
-                    <circle cx="404" cy="568" r="7"/>
-                    <circle cx="480" cy="573" r="7"/>
-                    <circle cx="354" cy="625" r="7"/>
-                    <circle cx="480" cy="625" r="7"/>
-                    <circle cx="533" cy="625" r="7"/>
-                    <circle cx="480" cy="675" r="7"/>
-                    <circle cx="442" cy="712" r="7"/>
-                    <circle cx="408" cy="746" r="7"/>
-                    <circle cx="478" cy="747" r="7"/>
-                    <circle cx="449" cy="876" r="7"/>
-                    <circle cx="478" cy="876" r="7"/>
-                    <circle cx="660" cy="483" r="7"/>
-                    <circle cx="683" cy="483" r="7"/>
-                    <circle cx="728" cy="555" r="7"/>
-                    <circle cx="725" cy="634" r="7"/>
-                    <circle cx="765" cy="597" r="7"/>
-                    <circle cx="805" cy="556" r="7"/>
-                    <circle cx="935" cy="555" r="7"/>
-                    <circle cx="766" cy="739" r="7"/>
-                    <circle cx="687" cy="965" r="7"/>
-                    <circle cx="519" cy="1124" r="7"/>
-                    <circle cx="300" cy="1026" r="7"/>
-                    <circle cx="192" cy="1023" r="7"/>
-                </g>
-            </svg>
-        </div>
-    </main>
-</body>
+    </body>
 </html>
