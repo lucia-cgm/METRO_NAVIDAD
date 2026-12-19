@@ -228,13 +228,10 @@
         }
     }
 }
-/* finito PANTALLA DE CARGA */
-
 
 
 /* HOME */
 /* @layer theme, base, components, utilities; */
-
 @layer components {
 /* ---- Historia horizontal ----
        Sin JavaScript: una fila que se desliza de lado.
