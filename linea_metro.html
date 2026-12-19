@@ -59,82 +59,89 @@
 
     <body class="font-texto">
 
-        <header class="blur-header bg-principal sticky top-0 z-20 transition-all duration-300">
+        <header class="blur-header sticky top-0 z-20 transition-all duration-300">
             <!-- MENU -->
-            <nav class="mx-auto mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
-                    
-                <a href="index.html" class="w-38">
-                    <img src="MULTIMEDIA/IMG/logo_caramelos-paco.svg" alt="Caramelos Paco">
+            <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-8 px-5 py-4" aria-label="Principal">
+
+                <a href="index.html" class="w-25">
+                    <img src="MEDIA/IMG/logo_metro-navidad.svg" alt="Logo Metro de Madrid">
                 </a>
 
-                <ul id="menu" class="fixed top-0 left-0 z-10 flex h-screen w-full -translate-x-full flex-col items-center p-4 bg-principal font-medium text-claro text-2xl shadow-xl transition-transform duration-300 lg:static lg:text-base lg:z-auto lg:h-auto lg:w-auto lg:translate-x-0 lg:flex-row lg:items-center lg:gap-4 lg:bg-transparent lg:p-0 lg:text-claro lg:shadow-none">
+                <ul id="menu" class="fixed inset-0 z-10 flex h-screen w-full -translate-x-full flex-col items-center bg-white p-4 text-2xl font-semibold text-gris shadow-xl transition-transform duration-300 lg:static lg:z-auto lg:h-auto lg:w-auto lg:translate-x-0 lg:flex-row lg:items-center lg:gap-6 lg:rounded-full lg:px-8 lg:py-0 lg:text-lg lg:shadow-[0_6px_14px_rgb(0_0_0/0.18)]">
 
-                    <div class="flex w-full items-center justify-between lg:hidden">
-                        <a href="index.html" class="w-38">
-                            <img src="MULTIMEDIA/IMG/logo_caramelos-paco.svg" alt="Caramelos Paco">
-                        </a>
-                        <!-- ICONO CERRAR -->
-                        <button type="button" onclick="closeMenu()"
-                                class="close-icon lg:hidden w-9 h-9 flex items-center justify-center rounded-full border-2 border-claro text-claro hover:bg-oscuro/10 transition-colors duration-300">
+                    <!-- CERRAR ICONO -->
+                    <li class="flex w-full justify-end lg:hidden">
+                        <button type="button" onclick="closeMenu()" aria-label="Cerrar menú" class="close-icon flex h-9 w-9 items-center justify-center rounded-full border-2 border-metro-rojo text-metro-rojo transition-colors duration-300 hover:bg-metro-rojo/10">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
-                    </div>
+                    </li>
 
-                    <div class="mt-[12vw] lg:mt-0 lg:flex lg:items-center lg:gap-4 lg:divide-none text-center text-4xl lg:text-base lg:font-medium">
-                        <li class="py-6 lg:py-0 border-b border-claro/70 lg:border-0">
-                            <a href="linea_metro.html" onclick="closeMenu()">
-                                <span class="px-3 py-[9px] rounded-full hover:bg-claro/80 hover:text-oscuro transition-colors duration-300">Productos</span>
-                                <!-- <i class="fa-solid fa-chevron-down"></i> -->
-                            </a>
-                        </li>
-    
-                        <li class="py-6 lg:py-0 border-b border-claro/70 lg:border-0">
-                            <a href="#historia" onclick="closeMenu()">
-                                <span class="px-3 py-[9px] rounded-full hover:bg-claro/80 hover:text-oscuro transition-colors duration-300">Historia</span>
-                            </a>
-                        </li>
-    
-                        <li class="py-6 lg:py-0 border-b border-claro/70 lg:border-0">
-                            <a href="#tienda" onclick="closeMenu()">
-                                <span class="px-3 py-[9px] rounded-full hover:bg-claro/80 hover:text-oscuro transition-colors duration-300">Tienda</span>
-                            </a>
-                        </li>
-    
-                        <li class="py-6 lg:py-0 border-b border-claro/70 lg:border-0">
-                            <a href="#sobre-paco" onclick="closeMenu()">
-                                <span class="px-3 py-[9px] rounded-full hover:bg-claro/80 hover:text-oscuro transition-colors duration-300">Sobre Paco</span>
-                            </a>
-                        </li>
-                    </div>
+                    <li class="mt-[12vw] w-full border-b border-gris/30 py-6 text-center text-4xl lg:mt-0 lg:w-auto lg:border-0 lg:py-0 lg:text-lg">
+                        <a href="index.html" data-nav onclick="closeMenu()" class="group relative block px-3 pt-3 pb-5 transition-colors duration-300 not-aria-[current=location]:hover:text-oscuro focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-metro-rojo aria-[current=location]:text-metro-rojo motion-reduce:transition-none">Inicio
+                            <!-- PUNTOS -->
+                            <span aria-hidden="true" class="pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-[3px]">
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-75 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-150 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-200 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="w-full border-b border-gris/30 py-6 text-center text-4xl lg:w-auto lg:border-0 lg:py-0 lg:text-lg">
+                        <a href="index.html" data-nav onclick="closeMenu()" class="group relative block px-3 pt-3 pb-5 transition-colors duration-300 not-aria-[current=location]:hover:text-oscuro focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-metro-rojo aria-[current=location]:text-metro-rojo motion-reduce:transition-none">Orígenes
+                            <!-- PUNTOS -->
+                            <span aria-hidden="true" class="pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-[3px]">
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-75 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-150 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-200 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="w-full border-b border-gris/30 py-6 text-center text-4xl lg:w-auto lg:border-0 lg:py-0 lg:text-lg">
+                        <a href="index.html" data-nav onclick="closeMenu()" class="group relative block px-3 pt-3 pb-5 transition-colors duration-300 not-aria-[current=location]:hover:text-oscuro focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-metro-rojo aria-[current=location]:text-metro-rojo motion-reduce:transition-none">Recuerdos
+                            <!-- PUNTOS -->
+                            <span aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-2 flex justify-center gap-[3px]">
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-75 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-150 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-200 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="w-full border-b border-gris/30 py-6 text-center text-4xl lg:w-auto lg:border-0 lg:py-0 lg:text-lg">
+                        <a href="index.html" data-nav onclick="closeMenu()" class="group relative block px-3 pt-3 pb-5 transition-colors duration-300 not-aria-[current=location]:hover:text-oscuro focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-metro-rojo aria-[current=location]:text-metro-rojo motion-reduce:transition-none">Curiosidades
+                            <!-- PUNTOS -->
+                            <span aria-hidden="true" class="pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-[3px]">
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-75 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-150 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                                <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform delay-200 duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
+                            </span>
+                        </a>
+                    </li>
                 </ul>
 
-                <!-- ICONOS - DESKTOP DRCH -->
                 <div class="flex items-center gap-4">
 
-                    <a class="w-9 h-9 pb-[1px] flex items-center justify-center rounded-full border-2 border-claro text-claro hover:bg-claro/25 hover:color-oscuro transition-colors duration-300 hidden lg:flex" href="#">
-                       <img src="MULTIMEDIA/IMG/iconos/search.svg" alt="Buscar" class="modo-oscuro-icono">
+                    <a href="linea_metro.html"
+                    class="hidden rounded-full border-2 border-white bg-metro-rojo px-7 py-3 text-lg font-semibold text-white shadow-[0_6px_14px_rgb(0_0_0/0.18)] transition-colors duration-300 hover:bg-[#c70f27] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-metro-rojo lg:flex motion-reduce:transition-none">¡Descúbrelo!</a>
+
+                    <!-- Icono tren navidad -->
+                    <a href="linea_metro.html" aria-label="Boton línea de Metro de la Navidad" class="flex h-9 w-9 items-center justify-center rounded-full border-2 border-metro-rojo bg-metro-rojo pl-[1px] text-claro transition-colors duration-300 hover:bg-claro/25 lg:hidden">
+                        <img class="modo-oscuro-icono" src="MEDIA/IMG/train-icon.svg" alt="">
                     </a>
 
-                    <a class="w-9 h-9 pt-[2px] flex items-center justify-center rounded-full border-2 border-claro text-claro hover:bg-claro/25 transition-colors duration-300 hidden lg:flex" href="#">
-                        <img src="MULTIMEDIA/IMG/iconos/shopping_cart.svg" alt="Carrito de la compra" class="modo-oscuro-icono">
-                    </a>
-
-                    <a class="bg-claro text-[#080808] font-medium text-base rounded-full px-6 py-[9px] hover:bg-[#080808] hover:text-white transition-colors duration-300 hidden lg:flex" href="#">Login</a>
-
-                    <!-- Separador -->
-                    <div class="w-[2px] h-6 bg-claro/90 hidden lg:flex"></div>
-
-                    <!-- Modo oscuro -->
-                    <button onclick="toggleDarkMode()" id="modo-oscuro" type="button" class="cursor-pointer w-9 h-9 pl-[1px] flex items-center justify-center rounded-full border-2 border-claro text-claro hover:bg-claro/25 transition-colors duration-300" href="#">
-                        <img id="modo-claro-icono" class="modo-oscuro-icono" src="MULTIMEDIA/IMG/iconos/modo-oscuro.svg" alt="Activar modo oscuro">
-                    </button>
-    
-                    <!-- MENU AMBURGUESA -->
-                    <button id="boton-menu" type="button" onclick="openMenu()" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" class="menu-icon lg:hidden w-9 h-9 flex items-center justify-center rounded-full border-2 border-claro text-claro hover:bg-claro/25 hover:color-oscuro transition-colors duration-300">
+                    <!-- MENÚ HAMBURGUESA -->
+                    <button id="boton-menu" type="button" onclick="openMenu()" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" class="menu-icon flex h-9 w-9 items-center justify-center rounded-full border-2 border-claro text-claro transition-colors duration-300 hover:bg-claro/25 lg:hidden">
                         <i class="fa-solid fa-bars"></i>
                     </button>
                 </div>
             </nav>
+
         </header>
         
         <main>
