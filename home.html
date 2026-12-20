@@ -56,7 +56,7 @@
 
         <header class="blur-header home-header fixed top-0 left-0 w-full z-20 transition-all duration-300">
             <!-- MENU -->
-            <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-8 px-5 py-4" aria-label="Principal">
+            <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-around lg:justify-center gap-8 px-5 py-4" aria-label="Principal">
 
                 <a href="index.html" class="w-25">
                     <img src="MEDIA/IMG/logo_metro-navidad.svg" alt="Logo Metro de Madrid">
@@ -84,7 +84,7 @@
                     </li>
 
                     <li class="w-full border-b border-gris/30 py-6 text-center text-4xl lg:w-auto lg:border-0 lg:py-0 lg:text-lg">
-                        <a href="#historia" data-nav onclick="closeMenu()" class="group relative block px-3 py-5 transition-colors duration-300 not-aria-[current=location]:hover:text-oscuro focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-metro-rojo aria-[current=location]:text-metro-rojo motion-reduce:transition-none">Orígenes
+                        <a href="#historia-historia" data-nav onclick="closeMenu()" class="group relative block px-3 py-5 transition-colors duration-300 not-aria-[current=location]:hover:text-oscuro focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-metro-rojo aria-[current=location]:text-metro-rojo motion-reduce:transition-none">Orígenes
                             <!-- PUNTOS -->
                             <span aria-hidden="true" class="pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-[3px]">
                                 <i class="size-1.5 scale-0 rounded-full bg-metro-rojo transition-transform duration-300 group-aria-[current=location]:scale-100 lg:size-[5px] motion-reduce:transition-none"></i>
@@ -126,12 +126,12 @@
                     class="hidden rounded-full border-2 border-white bg-metro-rojo px-7 py-3 text-lg font-semibold text-white shadow-[0_6px_14px_rgb(0_0_0/0.18)] transition-colors duration-300 hover:bg-[#c70f27] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-metro-rojo lg:flex motion-reduce:transition-none">Metro navidad</a>
 
                     <!-- Icono tren navidad -->
-                    <a href="linea_metro.html" aria-label="Boton línea de Metro de la Navidad" class="flex h-9 w-9 items-center justify-center rounded-full border-2 border-metro-rojo bg-metro-rojo pl-[1px] text-claro transition-colors duration-300 hover:bg-claro/25 lg:hidden">
+                    <a href="linea_metro.html" aria-label="Boton línea de Metro de la Navidad" class="flex h-9 w-9 items-center justify-center rounded-full border-2 border-metro-rojo bg-metro-rojo pl-[1px] text-white transition-colors duration-300 hover:bg-white/25 lg:hidden">
                         <img class="modo-oscuro-icono" src="MEDIA/IMG/train-icon.svg" alt="">
                     </a>
 
                     <!-- MENÚ HAMBURGUESA -->
-                    <button id="boton-menu" type="button" onclick="openMenu()" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" class="menu-icon flex h-9 w-9 items-center justify-center rounded-full border-2 border-claro text-claro transition-colors duration-300 hover:bg-claro/25 lg:hidden">
+                    <button id="boton-menu" type="button" onclick="openMenu()" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" class="menu-icon flex h-9 w-9 items-center justify-center rounded-full border-2 border-white text-white transition-colors duration-300 hover:bg-white/25 lg:hidden">
                         <i class="fa-solid fa-bars"></i>
                     </button>
                 </div>
@@ -140,115 +140,78 @@
         </header>
         
         <main>
-            
+            <!-- hol  -->
             <!-- HERO -->
+            <section id="inicio" class="flex min-h-screen flex-col items-center justify-center bg-[#10286b] bg-[url('MEDIA/IMG/jersey.png')] bg-cover bg-center px-6 text-center text-white">
 
-            <section id="inicio"
-            class="flex min-h-screen flex-col items-center justify-center bg-[#10286b] bg-[url('MEDIA/IMG/jersey.png')] bg-cover bg-center px-6 text-center text-white">
-
-            <!-- LÍNEAS DECORATIVAS -->
-
-            <div class="metro-hero-red" aria-hidden="true">
-                <div class="metro-hero-ruta ruta-hero-1">
-                    <span class="metro-hero-parada parada-inicio"></span>
-                    <span class="metro-hero-parada parada-final"></span>
-                    <span class="metro-hero-numero">1</span>
+                <!-- LÍNEAS DECORATIVAS -->
+                <div class="metro-hero-red" aria-hidden="true">
+                    <div class="metro-hero-ruta ruta-hero-1">
+                        <span class="metro-hero-parada parada-inicio"></span>
+                        <span class="metro-hero-parada parada-final"></span>
+                        <span class="metro-hero-numero">1</span>
+                    </div>
+                    <div class="metro-hero-ruta ruta-hero-2">
+                        <span class="metro-hero-parada parada-inicio"></span>
+                        <span class="metro-hero-parada parada-final"></span>
+                        <span class="metro-hero-numero">2</span>
+                    </div>
+                    <div class="metro-hero-ruta ruta-hero-3">
+                        <span class="metro-hero-parada parada-inicio"></span>
+                        <span class="metro-hero-parada parada-final"></span>
+                        <span class="metro-hero-numero">3</span>
+                    </div>
                 </div>
-                <div class="metro-hero-ruta ruta-hero-2">
-                    <span class="metro-hero-parada parada-inicio"></span>
-                    <span class="metro-hero-parada parada-final"></span>
-                    <span class="metro-hero-numero">2</span>
-                </div>
-                <div class="metro-hero-ruta ruta-hero-3">
-                    <span class="metro-hero-parada parada-inicio"></span>
-                    <span class="metro-hero-parada parada-final"></span>
-                    <span class="metro-hero-numero">3</span>
-                </div>
-            </div>
 
-            <h1 class="metro-hero-titulo font-rotulo font-bold leading-none"
-                aria-label="METRO">
-
-                <span class="metro-hero-letra" aria-hidden="true"><span>M</span></span>
-                <span class="metro-hero-letra" aria-hidden="true"><span>E</span></span>
-                <span class="metro-hero-letra" aria-hidden="true"><span>T</span></span>
-                <span class="metro-hero-letra" aria-hidden="true"><span>R</span></span>
-                <span class="metro-hero-letra" aria-hidden="true"><span>O</span></span>
-
-            </h1>
-
-            <p class="mt-6 text-lg text-white/90 sm:text-xl">
-                La Navidad no tiene una sola parada
-            </p>
-
-            <a href="#contenido"
-                class="metro-hero-flecha mt-10"
-                aria-label="Bajar a la siguiente sección">
-
-                <span class="metro-flecha-dibujo" aria-hidden="true"></span>
-
-            </a>
-
+                <h1 class="metro-hero-titulo font-rotulo font-bold leading-none" aria-label="METRO">
+                    <span class="metro-hero-letra" aria-hidden="true"><span>M</span></span>
+                    <span class="metro-hero-letra" aria-hidden="true"><span>E</span></span>
+                    <span class="metro-hero-letra" aria-hidden="true"><span>T</span></span>
+                    <span class="metro-hero-letra" aria-hidden="true"><span>R</span></span>
+                    <span class="metro-hero-letra" aria-hidden="true"><span>O</span></span>
+                </h1>
+                <p class="mt-6 text-lg text-white/90 sm:text-xl">La Navidad no tiene una sola parada</p>
+                <a href="#contenido" class="metro-hero-flecha mt-10" aria-label="Bajar a la siguiente sección">
+                    <span class="metro-flecha-dibujo" aria-hidden="true"></span>
+                </a>
             </section>
 
             <!-- SECCIÓN - ELIGE TU LÍNEA -->
+            <section id="contenido" class="metro-carrusel-lineas px-6 py-18 md:py-24" aria-label="Líneas de Metro de Madrid">
+                <div class="mx-auto max-w-6xl">
 
-            <section id="contenido"
-            class="metro-carrusel-lineas px-6 py-18 md:py-24"
-            aria-label="Líneas de Metro de Madrid">
-            <div class="mx-auto max-w-6xl">
+                    <div class="flex flex-wrap items-end justify-between gap-5 mb-8">
+                        <h2 class="metro-lineas-titulo">Descubre tu línea</h2>
 
-                <div class="flex flex-wrap items-end justify-between gap-5 mb-8">
-                    <h2 class="metro-lineas-titulo">
-                        Descubre tu línea.
-                    </h2>
-
-                    <!-- flechas -->
-                    <div class="metro-carrusel-controles flex items-center gap-3">
-                        <button type="button"
-                            class="metro-carrusel-boton"
-                            data-metro-prev
-                            aria-label="Línea anterior">
-
-                            <i class="fa-solid fa-arrow-left"></i>
-                        </button>
-                        <button type="button"
-                            class="metro-carrusel-boton"
-                            data-metro-next
-                            aria-label="Línea siguiente">
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
+                        <!-- flechas -->
+                        <div class="metro-carrusel-controles flex items-center gap-3">
+                            <button type="button" class="metro-carrusel-boton" data-metro-prev aria-label="Línea anterior">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                            <button type="button" class="metro-carrusel-boton" data-metro-next aria-label="Línea siguiente">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
                     </div>
-                </div>
 
-                <div class="metro-carrusel-ventana"
-                    tabindex="0"
-                    role="region"
-                    aria-label="Recorridos de las líneas de Metro">
-
-                    <div class="metro-carrusel-pista"></div>
-                </div>
-
-                <!-- SELECTOR DE LÍNEAS -->
-                <div class="metro-lineas-pie flex flex-wrap items-center justify-between gap-4 mt-6">
-                    <div class="metro-lineas-selectores flex flex-wrap items-center gap-3">
-                        <!-- Los botones se generan con JavaScript -->
+                    <div class="metro-carrusel-ventana" tabindex="0" role="region" aria-label="Recorridos de las líneas de Metro">
+                        <div class="metro-carrusel-pista"></div>
                     </div>
-                    <span class="metro-carrusel-numero" aria-live="polite">
-                        01 / 13
-                    </span>
-                </div>
 
-                <p class="metro-lineas-nota">
-                    Esquema de recorridos de referencia según el
-                    plano general de Metro. No representa todas
-                    las estaciones ni incidencias en tiempo real.
-                </p>
-            </div>
+                    <!-- SELECTOR DE LÍNEAS -->
+                    <div class="metro-lineas-pie flex flex-wrap items-center justify-between gap-4 mt-6">
+                        <div class="metro-lineas-selectores flex flex-wrap items-center gap-3">
+                        </div>
+                        <span class="metro-carrusel-numero" aria-live="polite">01 / 13</span>
+                    </div>
+
+                    <p class="metro-lineas-nota">Esquema de recorridos de referencia según el plano general de Metro. No representa todas las estaciones ni incidencias en tiempo real.
+                    </p>
+                </div>
             </section>
 
             <!-- SCROLL - HORIZONTAL -->
-            <section id="historia.historia" class="historia h-[100svh]" aria-label="Nuestra historia">
+            <section id="historia-historia" class="historia h-[100svh]" aria-label="Nuestra historia">
                 <div class="historia-pista">
                     <article class="panel bg-fondo items-center">
                         <p class="panel-ano font-rotulo font-bold text-acento mb-8">Nuestra Historia</p>
@@ -273,107 +236,76 @@
 
             <!-- SECCIÓN RECUERDOS -->
             <section id="recuerdos" class="metro-recuerdos px-6 py-20 md:py-28">
-
-            <div class="mx-auto max-w-6xl">
-
-                <div class="metro-recuerdos-encabezado grid gap-8 md:grid-cols-2 items-end">
-
-                    <div>
-
-                        <p class="metro-kicker">
-                            <span class="metro-distintivo">1</span>
-                            17 de octubre de 1919
-                        </p>
-
-                        <h2 class="metro-titulo-seccion">
-                            El viaje<br>que lo cambió todo.
-                        </h2>
-
-                    </div>
-
-                    <p class="metro-texto-seccion">
-                        Madrid inauguró su primera línea entre
-                        Cuatro Caminos y Sol. Ocho estaciones
-                        y casi cuatro kilómetros fueron el
-                        comienzo de una nueva forma de vivir Madrid.
-                    </p>
-
-                </div>
-
-                <!-- CIFRAS ANIMADAS -->
-
-                <div class="metro-origen-cifras grid grid-cols-2 gap-6 mt-12 mb-16">
-
-                    <div class="metro-cifra">
-
-                        <strong>
-                            <span data-metro-count="8">8</span>
-                        </strong>
-
-                        <span>Estaciones</span>
-
-                    </div>
-
-                    <div class="metro-cifra">
-
-                        <strong>
-                            <span data-metro-count="4">4</span>
-                            <small>km</small>
-                        </strong>
-
-                        <span>De recorrido, aproximadamente</span>
-
-                    </div>
-
-                </div>
-
-                <!-- TRAZADO ORIGINAL -->
-
-                <div class="metro-origen-mapa">
-                    <p class="metro-kicker mb-8">
-                        El trazado inaugural · Esquema histórico
-                    </p>
-                    <div class="metro-trazado">
-                        <div class="metro-trazado-via">
-                            <div class="metro-trazado-progreso"></div>
+                <div class="mx-auto max-w-6xl">
+                    <div class="metro-recuerdos-encabezado grid gap-8 md:grid-cols-2 items-end">
+                        <div>
+                            <p class="metro-kicker"><span class="metro-distintivo">1</span>17 de octubre de 1919</p>
+                            <h2 class="metro-titulo-seccion">El viaje<br>que lo cambió todo.</h2>
                         </div>
-                        <ol class="metro-trazado-paradas">
-                            <li>
-                                <span class="metro-trazado-punto"></span>
-                                <span>Cuatro Caminos</span>
-                            </li>
-                            <li>
-                                <span class="metro-trazado-punto"></span>
-                                <span>Ríos Rosas</span>
-                            </li>
-                            <li>
-                                <span class="metro-trazado-punto"></span>
-                                <span>Martínez Campos</span>
-                            </li>
-                            <li>
-                                <span class="metro-trazado-punto"></span>
-                                <span>Chamberí</span>
-                            </li>
-                            <li>
-                                <span class="metro-trazado-punto"></span>
-                                <span>Glorieta de Bilbao</span>
-                            </li>
-                            <li>
-                                <span class="metro-trazado-punto"></span>
-                                <span>Hospicio</span>
-                            </li>
-                            <li>
-                                <span class="metro-trazado-punto"></span>
-                                <span>Red de San Luis</span>
-                            </li>
-                            <li>
-                                <span class="metro-trazado-punto"></span>
-                                <span>Puerta del Sol</span>
-                            </li>
-                        </ol>
+                        <p class="metro-texto-seccion">Madrid inauguró su primera línea entre Cuatro Caminos y Sol. Ocho estaciones y casi cuatro kilómetros fueron el comienzo de una nueva forma de vivir Madrid.</p>
+                    </div>
+
+                    <!-- CIFRAS ANIMADAS -->
+                    <div class="metro-origen-cifras grid grid-cols-2 gap-6 mt-12 mb-16">
+                        <div class="metro-cifra">
+                            <strong>
+                                <span data-metro-count="8">8</span>
+                            </strong>
+                            <span>Estaciones</span>
+                        </div>
+
+                        <div class="metro-cifra">
+                            <strong>
+                                <span data-metro-count="4">4</span>
+                                <small>km</small>
+                            </strong>
+                            <span>De recorrido, aproximadamente</span>
+                        </div>
+                    </div>
+
+                    <div class="metro-origen-mapa">
+                        <p class="metro-kicker mb-8">El trazado inaugural · Esquema histórico</p>
+                        <div class="metro-trazado">
+                            <div class="metro-trazado-via">
+                                <div class="metro-trazado-progreso"></div>
+                            </div>
+                            <ol class="metro-trazado-paradas">
+                                <li>
+                                    <span class="metro-trazado-punto"></span>
+                                    <span>Cuatro Caminos</span>
+                                </li>
+                                <li>
+                                    <span class="metro-trazado-punto"></span>
+                                    <span>Ríos Rosas</span>
+                                </li>
+                                <li>
+                                    <span class="metro-trazado-punto"></span>
+                                    <span>Martínez Campos</span>
+                                </li>
+                                <li>
+                                    <span class="metro-trazado-punto"></span>
+                                    <span>Chamberí</span>
+                                </li>
+                                <li>
+                                    <span class="metro-trazado-punto"></span>
+                                    <span>Glorieta de Bilbao</span>
+                                </li>
+                                <li>
+                                    <span class="metro-trazado-punto"></span>
+                                    <span>Hospicio</span>
+                                </li>
+                                <li>
+                                    <span class="metro-trazado-punto"></span>
+                                    <span>Red de San Luis</span>
+                                </li>
+                                <li>
+                                    <span class="metro-trazado-punto"></span>
+                                    <span>Puerta del Sol</span>
+                                </li>
+                            </ol>
+                        </div>
                     </div>
                 </div>
-            </div>
             </section>
 
         </main>
