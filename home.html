@@ -40,6 +40,7 @@
             @theme static {
                 --color-metro-rojo: #e51830;
                 --color-metro-azul: #0038A8;
+                --color-metro-bg: #10286b;
                 --color-linea3: #FFE114;
                 --color-gris: #9E9E9E;
                 --color-oscuro: #444F51;
@@ -122,7 +123,7 @@
                 <div class="flex items-center gap-4">
 
                     <a href="linea_metro.html"
-                    class="hidden rounded-full border-2 border-white bg-metro-rojo px-7 py-3 text-lg font-semibold text-white shadow-[0_6px_14px_rgb(0_0_0/0.18)] transition-colors duration-300 hover:bg-[#c70f27] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-metro-rojo lg:flex motion-reduce:transition-none">¿Cuál será?</a>
+                    class="hidden rounded-full border-2 border-white bg-metro-rojo px-7 py-3 text-lg font-semibold text-white shadow-[0_6px_14px_rgb(0_0_0/0.18)] transition-colors duration-300 hover:bg-[#c70f27] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-metro-rojo lg:flex motion-reduce:transition-none">Metro navidad</a>
 
                     <!-- Icono tren navidad -->
                     <a href="linea_metro.html" aria-label="Boton línea de Metro de la Navidad" class="flex h-9 w-9 items-center justify-center rounded-full border-2 border-metro-rojo bg-metro-rojo pl-[1px] text-claro transition-colors duration-300 hover:bg-claro/25 lg:hidden">
@@ -247,7 +248,7 @@
             </section>
 
             <!-- SCROLL - HORIZONTAL -->
-            <section id="historia" class="historia h-[100svh]" aria-label="Nuestra historia">
+            <section id="historia.historia" class="historia h-[100svh]" aria-label="Nuestra historia">
                 <div class="historia-pista">
                     <article class="panel bg-fondo items-center">
                         <p class="panel-ano font-rotulo font-bold text-acento mb-8">Nuestra Historia</p>
@@ -271,9 +272,7 @@
             </section>
 
             <!-- SECCIÓN RECUERDOS -->
-
-            <section id="recuerdos"
-            class="metro-recuerdos px-6 py-20 md:py-28">
+            <section id="recuerdos" class="metro-recuerdos px-6 py-20 md:py-28">
 
             <div class="mx-auto max-w-6xl">
 
@@ -380,95 +379,56 @@
         </main>
 
         <!-- SECCIÓN - CURIOSIDADES -->
-<section id="curiosidades"
-class="metro-curiosidades px-6 py-20 md:py-28">
+        <section id="curiosidades" class="metro-curiosidades px-6 py-20 md:py-28">
+            <div class="mx-auto max-w-6xl">
+                <div class="metro-seccion-cabecera mb-10">
+                    <p class="metro-kicker">Patrimonio bajo tierra</p>
+                    <h2 class="metro-titulo-seccion">Madrid guarda<br>más de un secreto.</h2>
+                </div>
+                
+                <!-- Tarjetas -->
+                <div class="grid gap-6 md:grid-cols-3">
+                    <article class="metro-curiosidad">
+                        <div class="metro-curiosidad-grafico">
+                            <div class="metro-curiosidad-grafico">
+                                <img src="MEDIA/IMG/chamberi_estacion_abandonada.webp" alt="Estación histórica de Chamberí" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="metro-curiosidad-texto">
+                            <p class="metro-kicker">La estación detenida</p>
+                            <h3>Chamberí</h3>
+                            <p>Parte de la primera línea de 1919, cerró en 1966 y hoy conserva su historia como estación-museo.</p>
+                        </div>
+                    </article>
 
-<div class="mx-auto max-w-6xl">
+                    <article class="metro-curiosidad">
+                        <div class="metro-curiosidad-grafico">
+                            <div class="metro-curiosidad-grafico">
+                                <img src="MEDIA/IMG/nave_de_motores.webp" alt="Estación histórica de Chamberí" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="metro-curiosidad-texto">
+                            <p class="metro-kicker">El corazón eléctrico</p>
+                            <h3>Nave de Motores</h3>
+                            <p>Construida entre 1922 y 1923, la Nave de Motores de Pacífico forma parte del patrimonio industrial del Metro.</p>
+                        </div>
+                    </article>
 
-    <!-- CABECERA -->
-    <div class="metro-seccion-cabecera mb-10">
-
-        <p class="metro-kicker">
-            Patrimonio bajo tierra
-        </p>
-
-        <h2 class="metro-titulo-seccion">
-            Madrid guarda<br>
-            más de un secreto.
-        </h2>
-
-    </div>
-
-    <!-- TARJETAS -->
-    <div class="grid gap-6 md:grid-cols-3">
-
-        <article class="metro-curiosidad">
-            <div class="metro-curiosidad-grafico">
-                <div class="metro-curiosidad-grafico">
-                    <img src="MEDIA/IMG/chamberi_estación_abandonada.jpeg"
-                         alt="Estación histórica de Chamberí"
-                         loading="lazy">
+                    <article class="metro-curiosidad">
+                        <div class="metro-curiosidad-grafico">
+                            <div class="metro-curiosidad-grafico">
+                                <img src="MEDIA/IMG/canos_del_parral.webp" alt="Estación histórica de Chamberí" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="metro-curiosidad-texto">
+                            <p class="metro-kicker">Una ciudad bajo la ciudad</p>
+                            <h3>Los Caños del Peral</h3>
+                            <p>En Ópera, a unos diez metros bajo la plaza de Isabel II, se encuentra el espacio museístico de esta histórica fuente.</p>
+                        </div>
+                    </article>
                 </div>
             </div>
-            <div class="metro-curiosidad-texto">
-                <p class="metro-kicker">
-                    La estación detenida
-                </p>
-                <h3>Chamberí</h3>
-                <p>
-                    Parte de la primera línea de 1919,
-                    cerró en 1966 y hoy conserva su
-                    historia como estación-museo.
-                </p>
-            </div>
-        </article>
-
-        <article class="metro-curiosidad">
-            <div class="metro-curiosidad-grafico">
-                <div class="metro-curiosidad-grafico">
-                    <img src="MEDIA/IMG/nave_de_motores_CURIOSIDADES.jpeg"
-                         alt="Estación histórica de Chamberí"
-                         loading="lazy">
-                </div>
-            </div>
-            <div class="metro-curiosidad-texto">
-                <p class="metro-kicker">
-                    El corazón eléctrico
-                </p>
-                <h3>Nave de Motores</h3>
-                <p>
-                    Construida entre 1922 y 1923,
-                    la Nave de Motores de Pacífico
-                    forma parte del patrimonio
-                    industrial del Metro.
-                </p>
-            </div>
-        </article>
-
-        <article class="metro-curiosidad">
-            <div class="metro-curiosidad-grafico">
-                <div class="metro-curiosidad-grafico">
-                    <img src="MEDIA/IMG/los caños del parral.jpg"
-                         alt="Estación histórica de Chamberí"
-                         loading="lazy">
-                </div>
-            </div>
-            <div class="metro-curiosidad-texto">
-                <p class="metro-kicker">
-                    Una ciudad bajo la ciudad
-                </p>
-                <h3>Los Caños del Peral</h3>
-                <p>
-                    En Ópera, a unos diez metros
-                    bajo la plaza de Isabel II,
-                    se encuentra el espacio museístico
-                    de esta histórica fuente.
-                </p>
-            </div>
-        </article>
-    </div>
-</div>
-</section>
+        </section>
 
         <!-- MARQUESINA LOGOS -->
         <section class="metro-marcas" aria-label="Identidades institucionales vinculadas a Metro de Madrid">
@@ -504,21 +464,15 @@ class="metro-curiosidades px-6 py-20 md:py-28">
                         <p class="metro-footer-etiqueta"><i class="fa-solid fa-phone" aria-hidden="true"></i> Atención al cliente</p>
                         <a class="metro-footer-telefono" href="tel:900444404">900 444 404</a>
                         <div class="metro-footer-contacto flex flex-wrap items-center gap-5">
-                            <a href="">
-                                Contacta con nosotros <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                            </a>
-                            <a href="">
-                                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
-                            </a>
+                            <a href="#">Contacta con nosotros <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            <a href="#"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>
                         </div>
                     </div>
                     <div class="metro-footer-bloque metro-footer-oficinas">
                         <p class="metro-footer-etiqueta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Información</p>
                         <h2>Oficinas y horarios.</h2>
                         <p>Centros de Atención al Cliente y Oficina de Objetos Perdidos.</p>
-                        <a class="metro-footer-enlace" href="">
-                            Más información <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                        </a>
+                        <a class="metro-footer-enlace" href="#">Más información <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                 </div>
 
@@ -553,13 +507,17 @@ class="metro-curiosidades px-6 py-20 md:py-28">
         </footer>
 
         
-        <!-- JS (GSAP, ScrollTrigger, Lenis y JS propio) -->
+        <!-- JS -->
+        <script src="JS/particles.min.js"></script>
+        <script src="particlesjs-config.json"></script>
+
         <script src="js/jquery-3.7.1.min.js"></script>
         <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
         <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
-        <script src="JS/script.js"></script>
+
+        <script src="JS/script.js"></script> 
 
 
     </body>

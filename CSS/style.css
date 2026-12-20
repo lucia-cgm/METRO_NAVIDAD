@@ -392,7 +392,7 @@
     max-width: none;
 }
 
-#historia {
+#historia.historia {
     isolation: isolate;
 }
 
@@ -459,74 +459,62 @@
 }
 
 /* SCROLL HORIZONTAL */
-
-/* =========================================
-   HOME — SCROLL HORIZONTAL
-========================================= */
-
-#historia {
+#historia.historia {
     position: relative;
     height: auto;
     overflow: visible;
     scroll-snap-type: none;
 }
 
-#historia .historia-pista {
+#historia.historia .historia-pista {
     flex-direction: column;
     width: 100%;
     height: auto;
 }
 
-#historia .panel {
+#historia.historia .panel {
     width: 100%;
     height: auto;
     min-height: 60vh;
 }
 
 /* COLORES DE LOS PANELES */
-
-#historia .panel:nth-child(1) {
+#historia.historia .panel:nth-child(1) {
     background: #f5f7fb;
     color: #10286b;
 }
 
-#historia .panel:nth-child(2) {
+#historia.historia .panel:nth-child(2) {
     background: #0038a8;
     color: white;
 }
 
-#historia .panel:nth-child(3) {
+#historia.historia .panel:nth-child(3) {
     background: #10286b;
     color: white;
 }
 
-#historia .panel-ano {
+#historia.historia .panel-ano {
     color: inherit;
 }
 
 /* ACTIVAR SCROLL HORIZONTAL */
-
-#historia.metro-horizontal {
+#historia.historia .metro-horizontal {
     height: 100svh;
     overflow: hidden;
 }
 
-#historia.metro-horizontal .historia-pista {
+#historia.historia.metro-horizontal .historia-pista {
     flex-direction: row;
     width: max-content;
     height: 100%;
 }
 
-#historia.metro-horizontal .panel {
+#historia.historia.metro-horizontal .panel {
     flex: 0 0 100vw;
     width: 100vw;
     height: 100%;
 }
-
-
-/* =========================================
-   BARRA INFERIOR DE PARADAS
-========================================= */
 
 .metro-recorrido-home {
     display: none;
@@ -543,7 +531,7 @@
     color: white;
 }
 
-#historia.metro-horizontal .metro-recorrido-home {
+#historia.historia.metro-horizontal .metro-recorrido-home {
     display: block;
 }
 
@@ -658,7 +646,6 @@
 }
 
 /* CIFRAS */
-
 .metro-origen-cifras {
     border-top: 1px solid #ffffff44;
     border-bottom: 1px solid #ffffff44;
@@ -688,7 +675,6 @@
 }
 
 /* MAPA DEL TRAZADO ORIGINAL */
-
 .metro-origen-mapa {
     padding: clamp(1.3rem, 3vw, 2.4rem);
     border: 1px solid #ffffff30;
@@ -745,8 +731,6 @@
 }
 
 
-/* RESPONSIVE */
-
 @media (max-width: 767px) {
 
     .metro-trazado-via {
@@ -781,11 +765,7 @@
 }
 
 
-
-
 /* FOOTER*/
-
-/* MARQUESINA: los logos oficiales en positivo necesitan fondo blanco. */
 .metro-marcas {
     background: #fff;
     color: #10286b;
@@ -1040,7 +1020,6 @@
 
 
 /* CONTENIDO EN PRIMER PLANO */
-
 #inicio .metro-hero-titulo,
 #inicio > p,
 #inicio .metro-hero-flecha {
