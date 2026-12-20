@@ -1856,3 +1856,40 @@ sección inicio lineas de metro carrousel */
     }
 
 }
+
+/* espacio blanco quitado de el hero */
+
+.home-header {
+    background: transparent !important;
+    box-shadow: none;
+}
+
+
+
+/* separacion del hero para que no se pegue al menú */
+
+#inicio {
+    padding-top: 120px;
+}
+
+#inicio .metro-hero-red {
+    top: 80px;
+}
+
+
+
+/* corrección para que no se corten las letras del hero */
+
+#inicio .metro-hero-titulo {
+    letter-spacing: 0;
+}
+
+.metro-hero-letra {
+    flex-shrink: 0;
+    letter-spacing: 0;
+    padding-inline: 0.025em;
+}
+
+.metro-hero-letra:not(:last-child) {
+    margin-right: -0.04em;
+}
