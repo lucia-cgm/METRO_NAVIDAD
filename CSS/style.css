@@ -2040,3 +2040,45 @@ sección inicio lineas de metro carrousel */
     }
 
 }
+
+
+
+
+/* ACTIVAR SCROLL HORIZONTAL — HOME */
+
+#historia-historia.metro-horizontal {
+    position: relative;
+    height: 100svh;
+    overflow: hidden;
+}
+
+#historia-historia.metro-horizontal .historia-pista {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: 100%;
+    height: 100%;
+}
+
+#historia-historia.metro-horizontal .panel {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+    padding-top: 5.5rem;
+    padding-bottom: 5rem;
+}
+
+#historia-historia.metro-horizontal .panel-ano {
+    font-size: clamp(2.75rem, min(8vw, 10svh), 12rem);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+}
+
+#historia-historia.metro-horizontal .panel-texto {
+    margin-top: 0.8rem;
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    line-height: 1.35;
+}
