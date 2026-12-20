@@ -946,3 +946,238 @@ function animarRecuerdos() {
 }
 
 animarRecuerdos();
+
+
+
+
+
+/* CAMBIOS EN EL HERO     */ 
+
+/* =========================================
+   HERO — ANIMACIONES GSAP
+========================================= */
+
+function animarHeroMetro() {
+
+    const inicio = document.querySelector("#inicio");
+
+    if (!inicio || reducirMovimiento) return;
+
+
+    const titulo = inicio.querySelector(
+        ".metro-hero-titulo"
+    );
+
+    const subtitulo = inicio.querySelector("p");
+
+    const flecha = inicio.querySelector(
+        ".metro-hero-flecha"
+    );
+
+    const letras = inicio.querySelectorAll(
+        ".metro-hero-letra > span"
+    );
+
+    if (!titulo || !subtitulo || !flecha || !letras.length) {
+        return;
+    }
+
+
+    /* =====================================
+       01. ENTRADA DEL TÍTULO
+    ===================================== */
+
+    const entrada = gsap.timeline();
+
+
+    entrada.fromTo(letras, {
+
+        yPercent: 115,
+        opacity: 0
+
+    }, {
+
+        yPercent: 0,
+        opacity: 1,
+        duration: 1.05,
+        stagger: 0.12,
+        ease: "power4.out"
+
+    });
+
+
+    /* APARICIÓN DEL CLAIM */
+
+    entrada.from(subtitulo, {
+
+        y: 25,
+        opacity: 0,
+        duration: 0.75,
+        ease: "power3.out"
+
+    }, "-=0.6");
+
+
+    /* APARICIÓN DE LA FLECHA */
+
+    entrada.from(flecha, {
+
+        scale: 0.7,
+        opacity: 0,
+        duration: 0.55,
+        ease: "back.out(1.5)"
+
+    }, "-=0.2");
+
+
+    /* MOVIMIENTO DE LA FLECHA */
+
+    entrada.to(flecha, {
+
+        y: 8,
+        duration: 0.85,
+        repeat: 3,
+        yoyo: true,
+        ease: "sine.inOut"
+
+    });
+
+
+    /* =====================================
+       02. INTERACCIÓN CON EL TEXTO
+    ===================================== */
+
+    const mm = gsap.matchMedia();
+
+    mm.add(
+        "(hover: hover) and (pointer: fine)",
+        function () {
+
+            const manejadores = [];
+
+            inicio.querySelectorAll(".metro-hero-letra")
+                .forEach(function (letra, indice) {
+
+                    function entrar() {
+
+                        gsap.to(letra, {
+
+                            y: -9,
+                            rotation: indice % 2 ? 3 : -3,
+
+                            duration: 0.3,
+                            ease: "power2.out",
+                            overwrite: "auto"
+
+                        });
+
+                    }
+
+
+                    function salir() {
+
+                        gsap.to(letra, {
+
+                            y: 0,
+                            rotation: 0,
+
+                            duration: 0.55,
+                            ease: "back.out(1.4)",
+                            overwrite: "auto"
+
+                        });
+
+                    }
+
+
+                    letra.addEventListener(
+                        "pointerenter",
+                        entrar
+                    );
+
+                    letra.addEventListener(
+                        "pointerleave",
+                        salir
+                    );
+
+                    manejadores.push({
+                        letra,
+                        entrar,
+                        salir
+                    });
+
+                });
+
+
+            return function () {
+
+                manejadores.forEach(function (elemento) {
+
+                    elemento.letra.removeEventListener(
+                        "pointerenter",
+                        elemento.entrar
+                    );
+
+                    elemento.letra.removeEventListener(
+                        "pointerleave",
+                        elemento.salir
+                    );
+
+                    gsap.set(elemento.letra, {
+                        clearProps: "transform"
+                    });
+
+                });
+
+            };
+
+        }
+    );
+
+
+    /* =====================================
+       03. ANIMACIÓN AL HACER SCROLL
+    ===================================== */
+
+    gsap.to(titulo, {
+
+        yPercent: -25,
+        opacity: 0.4,
+        ease: "none",
+
+        scrollTrigger: {
+
+            trigger: inicio,
+            start: "top top",
+            end: "bottom top",
+            scrub: 1.2
+
+        }
+
+    });
+
+
+    /* PARALLAX DE LA IMAGEN DE FONDO */
+
+    gsap.to(inicio, {
+
+        backgroundPosition: "50% 70%",
+        ease: "none",
+
+        scrollTrigger: {
+
+            trigger: inicio,
+            start: "top top",
+            end: "bottom top",
+            scrub: 1.5
+
+        }
+
+    });
+
+}
+
+
+/* INICIAR ANIMACIONES DEL HERO */
+
+animarHeroMetro();

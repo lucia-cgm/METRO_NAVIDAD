@@ -990,3 +990,374 @@
         transition: none;
     }
 }
+
+
+
+/* CAMBIOS EN EL HERO */
+
+/* =========================================
+   HERO — METRO DE MADRID
+========================================= */
+
+#inicio {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+
+/* OSCURECER LIGERAMENTE EL FONDO */
+
+#inicio::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        #07152d87 8%,
+        #07152d38 58%,
+        #07152d58 100%
+    );
+}
+
+
+/* CONTENIDO EN PRIMER PLANO */
+
+#inicio .metro-hero-titulo,
+#inicio > p,
+#inicio .metro-hero-flecha {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* TÍTULO METRO */
+
+#inicio .metro-hero-titulo {
+
+    display: inline-flex;
+    justify-content: center;
+
+    font-size: clamp(4.5rem, 15vw, 14rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.075em;
+
+    white-space: nowrap;
+    margin-inline: auto;
+    max-width: 100%;
+
+}
+
+
+/* LETRAS INDIVIDUALES */
+
+.metro-hero-letra {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    padding: 0.07em 0.012em 0.06em;
+    color: white;
+    transition: color 0.22s ease;
+}
+
+.metro-hero-letra > span {
+    display: block;
+}
+
+
+/* COLORES DE LAS LETRAS AL PASAR EL RATÓN */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .metro-hero-letra:nth-child(1):hover {
+        color: #009add;
+    }
+
+    .metro-hero-letra:nth-child(2):hover {
+        color: #e51830;
+    }
+
+    .metro-hero-letra:nth-child(3):hover {
+        color: #ffe114;
+    }
+
+    .metro-hero-letra:nth-child(4):hover {
+        color: #83b81a;
+    }
+
+    .metro-hero-letra:nth-child(5):hover {
+        color: #e782b5;
+    }
+
+}
+
+
+/* =========================================
+   LÍNEAS DECORATIVAS ESTÁTICAS
+========================================= */
+
+.metro-hero-red {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.metro-hero-ruta {
+    position: absolute;
+    --trazo: 7px;
+    color: var(--color-ruta);
+    filter: drop-shadow(0 3px 4px #07152d40);
+}
+
+
+/* LÍNEA 1 */
+
+.ruta-hero-1 {
+
+    --color-ruta: #009add;
+
+    top: 16%;
+    left: -4%;
+
+    width: 39%;
+    height: 15%;
+
+    border-bottom: var(--trazo) solid currentColor;
+    border-right: var(--trazo) solid currentColor;
+    border-bottom-right-radius: 35px;
+
+}
+
+
+/* LÍNEA 2 */
+
+.ruta-hero-2 {
+
+    --color-ruta: #e51830;
+
+    bottom: 11%;
+    right: -5%;
+
+    width: 36%;
+    height: 17%;
+
+    border-top: var(--trazo) solid currentColor;
+    border-left: var(--trazo) solid currentColor;
+    border-top-left-radius: 35px;
+
+}
+
+
+/* LÍNEA 3 */
+
+.ruta-hero-3 {
+
+    --color-ruta: #ffe114;
+
+    top: 12%;
+    right: 6%;
+
+    width: 19%;
+    height: 11%;
+
+    border-left: var(--trazo) solid currentColor;
+    border-bottom: var(--trazo) solid currentColor;
+    border-bottom-left-radius: 28px;
+
+}
+
+
+/* PUNTOS DE LAS ESTACIONES */
+
+.metro-hero-parada {
+    position: absolute;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    border: 5px solid currentColor;
+    background: white;
+}
+
+.ruta-hero-1 .parada-inicio {
+    left: 30%;
+    bottom: -14px;
+}
+
+.ruta-hero-1 .parada-final {
+    right: -14px;
+    top: -4px;
+}
+
+.ruta-hero-2 .parada-inicio {
+    right: 25%;
+    top: -14px;
+}
+
+.ruta-hero-2 .parada-final {
+    left: -14px;
+    bottom: -4px;
+}
+
+.ruta-hero-3 .parada-inicio {
+    left: -14px;
+    top: -4px;
+}
+
+.ruta-hero-3 .parada-final {
+    right: -8px;
+    bottom: -14px;
+}
+
+
+/* NÚMEROS DE LAS LÍNEAS */
+
+.metro-hero-numero {
+
+    position: absolute;
+
+    display: grid;
+    place-items: center;
+
+    width: clamp(35px, 4vw, 55px);
+    height: clamp(35px, 4vw, 55px);
+
+    background: var(--color-ruta);
+    border: 2px solid white;
+    border-radius: 5px;
+
+    color: white;
+
+    font-size: clamp(1.05rem, 2vw, 1.65rem);
+    font-weight: 900;
+
+}
+
+.ruta-hero-1 .metro-hero-numero {
+    top: -22px;
+    right: 15px;
+}
+
+.ruta-hero-2 .metro-hero-numero {
+    bottom: 0;
+    left: 15px;
+}
+
+.ruta-hero-3 .metro-hero-numero {
+    bottom: -10px;
+    right: -3px;
+    color: #10286b;
+}
+
+
+/* =========================================
+   FLECHA INFERIOR
+========================================= */
+
+#inicio .metro-hero-flecha {
+
+    display: grid;
+    place-items: center;
+
+    width: 58px;
+    height: 58px;
+
+    border: 2px solid white;
+    border-radius: 50%;
+
+    color: white;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s;
+
+}
+
+#inicio .metro-hero-flecha:hover {
+    background: white;
+    color: #10286b;
+}
+
+.metro-flecha-dibujo {
+    display: block;
+    position: relative;
+    width: 23px;
+    height: 25px;
+}
+
+.metro-flecha-dibujo::before {
+
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 10px;
+
+    width: 3px;
+    height: 22px;
+
+    background: currentColor;
+    border-radius: 2px;
+
+}
+
+.metro-flecha-dibujo::after {
+
+    content: "";
+
+    position: absolute;
+    left: 5px;
+    bottom: 1px;
+
+    width: 13px;
+    height: 13px;
+
+    border: solid currentColor;
+    border-width: 0 3px 3px 0;
+
+    transform: rotate(45deg);
+
+}
+
+
+/* =========================================
+   RESPONSIVE */
+
+@media (max-width: 767px) {
+    #inicio .metro-hero-titulo {
+        font-size: clamp(3.9rem, 18vw, 7rem);
+    }
+    .metro-hero-ruta {
+        --trazo: 5px;
+    }
+    .metro-hero-parada {
+        width: 16px;
+        height: 16px;
+        border-width: 4px;
+    }
+    .ruta-hero-1 {
+        left: -7%;
+        top: 18%;
+        width: 48%;
+        height: 12%;
+    }
+    .ruta-hero-2 {
+        bottom: 11%;
+        width: 46%;
+        height: 13%;
+    }
+    .ruta-hero-3 {
+        top: 10%;
+        right: 5%;
+        width: 23%;
+        height: 9%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .metro-hero-letra,
+    .metro-hero-flecha {
+        transition: none;
+    }
+}

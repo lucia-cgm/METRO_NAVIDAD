@@ -140,13 +140,55 @@
         
         <main>
             
-            <section id="inicio" class="flex min-h-screen flex-col items-center justify-center bg-[#10286b] bg-[url('MEDIA/IMG/jersey.png')] bg-cover bg-center px-6 text-center text-white">
-                <h1 class="font-rotulo font-bold leading-none text-6xl md:text-8xl lg:text-[12rem]">METRO</h1>
-                <p class="mt-6 text-lg text-white/90 sm:text-xl">La Navidad no tiene una sola parada</p>
+            <!-- HERO -->
 
-                <a href="#contenido" class="mt-14 animate-bounce">
-                    <img src="MEDIA/IMG/flecha.png" alt="Bajar" class="h-7 w-7">
-                </a>
+            <section id="inicio"
+            class="flex min-h-screen flex-col items-center justify-center bg-[#10286b] bg-[url('MEDIA/IMG/jersey.png')] bg-cover bg-center px-6 text-center text-white">
+
+            <!-- LÍNEAS DECORATIVAS -->
+
+            <div class="metro-hero-red" aria-hidden="true">
+                <div class="metro-hero-ruta ruta-hero-1">
+                    <span class="metro-hero-parada parada-inicio"></span>
+                    <span class="metro-hero-parada parada-final"></span>
+                    <span class="metro-hero-numero">1</span>
+                </div>
+                <div class="metro-hero-ruta ruta-hero-2">
+                    <span class="metro-hero-parada parada-inicio"></span>
+                    <span class="metro-hero-parada parada-final"></span>
+                    <span class="metr-hero-numero">2</span>
+
+                </div>
+                <div class="metro-hero-ruta ruta-hero-3">
+                    <span class="metro-hero-parada parada-inicio"></span>
+                    <span class="metro-hero-parada parada-final"></span>
+                    <span class="metro-hero-numero">3</span>
+                </div>
+            </div>
+
+            <h1 class="metro-hero-titulo font-rotulo font-bold leading-none"
+                aria-label="METRO">
+
+                <span class="metro-hero-letra" aria-hidden="true"><span>M</span></span>
+                <span class="metro-hero-letra" aria-hidden="true"><span>E</span></span>
+                <span class="metro-hero-letra" aria-hidden="true"><span>T</span></span>
+                <span class="metro-hero-letra" aria-hidden="true"><span>R</span></span>
+                <span class="metro-hero-letra" aria-hidden="true"><span>O</span></span>
+
+            </h1>
+
+            <p class="mt-6 text-lg text-white/90 sm:text-xl">
+                La Navidad no tiene una sola parada
+            </p>
+
+            <a href="#contenido"
+                class="metro-hero-flecha mt-10"
+                aria-label="Bajar a la siguiente sección">
+
+                <span class="metro-flecha-dibujo" aria-hidden="true"></span>
+
+            </a>
+
             </section>
 
             <!-- SCROLL - HORIZONTAL -->
