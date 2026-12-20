@@ -502,3 +502,91 @@ initLinea3();
 
     document.fonts.ready.then(() => ScrollTrigger.refresh());
 })();
+
+
+function iniciarMarquesinaMetro() {
+    const marquesina = document.querySelector(".metro-marcas");
+    if (!marquesina || reducirMovimiento || typeof gsap === "undefined") return;
+
+    const pista = marquesina.querySelector(".metro-marcas-pista");
+    const grupo = marquesina.querySelector(".metro-marcas-grupo");
+    const boton = marquesina.querySelector(".metro-marcas-pausa");
+    const icono = boton?.querySelector("i");
+    const etiqueta = boton?.querySelector("span");
+    if (!pista || !grupo || !boton || !icono || !etiqueta) return;
+
+    // Dos grupos de idéntico ancho para que el bucle no tenga saltos.
+    const copia = grupo.cloneNode(true);
+    copia.setAttribute("aria-hidden", "true");
+    copia.querySelectorAll("img").forEach(img => img.alt = "");
+    pista.appendChild(copia);
+    marquesina.classList.add("metro-marcas-activa");
+
+    const animacion = gsap.to(pista, {
+        xPercent: -50,
+        duration: 32,
+        ease: "none",
+        repeat: -1,
+        paused: true
+    });
+
+    let pausada = false;
+    let visible = true;
+
+    function actualizar() {
+        animacion.paused(pausada || !visible);
+        boton.setAttribute("aria-pressed", String(pausada));
+        boton.setAttribute("aria-label", pausada ? "Continuar marquesina de logos" : "Pausar marquesina de logos");
+        etiqueta.textContent = pausada ? "Continuar" : "Pausar";
+        icono.classList.toggle("fa-play", pausada);
+        icono.classList.toggle("fa-pause", !pausada);
+    }
+
+    boton.hidden = false;
+    boton.addEventListener("click", () => {
+        pausada = !pausada;
+        actualizar();
+    });
+
+    // Ahorra recursos cuando no está en la pantalla.
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+            visible = entries[0].isIntersecting;
+            actualizar();
+        });
+        observer.observe(marquesina);
+    }
+    actualizar();
+}
+
+function animarFooterMetro() {
+    const footer = document.querySelector(".metro-footer");
+    if (!footer || reducirMovimiento || typeof gsap === "undefined") return;
+
+    const entrada = gsap.timeline({
+        scrollTrigger: {
+            trigger: footer,
+            start: "top 88%",
+            once: true
+        }
+    });
+
+    entrada.from(footer.querySelectorAll(".metro-footer-bloque"), {
+        y: 30,
+        opacity: 0,
+        duration: .8,
+        stagger: .18,
+        ease: "power3.out"
+    });
+
+    entrada.from(footer.querySelectorAll(".metro-footer-identidad > *"), {
+        y: 18,
+        opacity: 0,
+        duration: .6,
+        stagger: .12,
+        ease: "power2.out"
+    }, "-=.35");
+}
+
+iniciarMarquesinaMetro();
+animarFooterMetro();

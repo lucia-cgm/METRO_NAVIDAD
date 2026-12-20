@@ -441,3 +441,228 @@
     overflow-x: hidden;
     scroll-snap-type: none;
 }
+
+
+/* FOOTER*/
+
+/* MARQUESINA: los logos oficiales en positivo necesitan fondo blanco. */
+.metro-marcas {
+    background: #fff;
+    color: #10286b;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid #e51830;
+}
+.metro-marcas-ventana {
+    overflow-x: auto;
+}
+.metro-marcas.metro-marcas-activa .metro-marcas-ventana {
+    overflow: hidden;
+}
+.metro-marcas-pista {
+    display: flex;
+    width: max-content;
+}
+.metro-marcas-grupo {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    min-width: 100vw;
+    flex-shrink: 0;
+    gap: clamp(2.5rem, 7vw, 7rem);
+    padding: 1.65rem 3rem 2.35rem;
+}
+.metro-marcas-logo {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 180px;
+    height: 83px;
+}
+.metro-marcas-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+.marca-comunidad { width: 92px; }
+.marca-comunidad img { max-height: 76px; }
+.marca-consorcio { width: 205px; }
+.marca-consorcio img { max-height: 79px; }
+.marca-excelente { width: 190px; }
+.marca-excelente img { max-height: 74px; }
+.marca-metro { width: 135px; }
+.marca-metro img { max-height: 76px; }
+
+.metro-marcas-pausa {
+    position: absolute;
+    z-index: 3;
+    bottom: .45rem;
+    right: .6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .25rem .55rem;
+    cursor: pointer;
+    background: #f5f7fb;
+    border: 1px solid #10286b22;
+    color: #10286b;
+    font-size: .73rem;
+    line-height: 1.2;
+    border-radius: 4px;
+}
+.metro-marcas-pausa[hidden] { display: none; }
+.metro-marcas-pausa:hover { background: #e8edf7; }
+.metro-marcas-pausa:focus-visible { outline: 2px solid #e51830; outline-offset: 3px; }
+
+/* FOOTER moderno sobre azul oscuro, con información en primer plano. */
+.metro-footer {
+    background: var(--home-azul, #10286b);
+    color: #fff;
+    overflow: hidden;
+}
+.metro-footer-principal {
+    padding-bottom: 3.2rem;
+    border-bottom: 1px solid #ffffff36;
+}
+.metro-footer-bloque {
+    min-width: 0;
+}
+.metro-footer-etiqueta {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    color: #d3defa;
+    text-transform: uppercase;
+    font-size: .78rem;
+    letter-spacing: .085em;
+    font-weight: 700;
+    margin: 0 0 1.2rem;
+}
+.metro-footer-etiqueta i {
+    color: #fff;
+    font-size: 1.2rem;
+}
+.metro-footer-telefono {
+    display: inline-block;
+    width: fit-content;
+    margin: 0 0 1rem;
+    color: #fff;
+    font-size: clamp(2.7rem, 5.3vw, 4.7rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -.055em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.metro-footer-telefono:hover { color: #d3defa; }
+.metro-footer-contacto a,
+.metro-footer-enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1.4;
+    transition: color .2s ease;
+}
+.metro-footer-contacto a i,
+.metro-footer-enlace i {
+    font-size: .95em;
+    transition: transform .2s ease;
+}
+.metro-footer-contacto a:hover,
+.metro-footer-enlace:hover { color: #d3defa; text-decoration: underline; }
+.metro-footer-enlace:hover i { transform: translateX(4px); }
+.metro-footer-oficinas h2 {
+    margin: 0 0 .75rem;
+    font-size: clamp(1.7rem, 3.6vw, 3.3rem);
+    font-weight: 900;
+    letter-spacing: -.045em;
+    line-height: 1;
+}
+.metro-footer-oficinas > p:not(.metro-footer-etiqueta) {
+    max-width: 32rem;
+    color: #d3defa;
+    font-size: 1rem;
+    line-height: 1.55;
+    margin-bottom: 1.1rem;
+}
+.metro-footer-identidad {
+    padding: 2.4rem 0;
+    border-bottom: 1px solid #ffffff36;
+}
+.metro-footer-logo {
+    display: inline-grid;
+    place-items: center;
+    width: 125px;
+    height: 78px;
+    background: #fff;
+    border-radius: 7px;
+    flex-shrink: 0;
+}
+.metro-footer-logo img {
+    width: 112px;
+    height: 70px;
+    object-fit: contain;
+}
+.metro-footer-redes a,
+.metro-footer-arriba {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    color: white;
+    background: transparent;
+    border: 1px solid #ffffff60;
+    border-radius: 50%;
+    font-size: 1.15rem;
+    text-decoration: none;
+    transition: background .25s, border-color .25s, transform .25s;
+}
+.metro-footer-redes a:hover,
+.metro-footer-arriba:hover {
+    background: #e51830;
+    border-color: #e51830;
+    transform: translateY(-4px);
+}
+.metro-footer-arriba {
+    border-color: white;
+}
+.metro-footer-legal {
+    margin-top: 1.65rem;
+    color: #d3defa;
+    font-size: .82rem;
+}
+.metro-footer-legal a {
+    color: inherit;
+    text-decoration: none;
+}
+.metro-footer-legal a:hover { color: white; text-decoration: underline; }
+.metro-footer a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+    .metro-marcas-grupo { gap: 2rem; padding: 1.3rem 1.5rem 2rem; }
+    .metro-marcas-logo { height: 66px; }
+    .marca-comunidad { width: 72px; }
+    .marca-consorcio { width: 162px; }
+    .marca-excelente { width: 156px; }
+    .marca-metro { width: 105px; }
+    .metro-marcas-logo img { max-height: 64px; }
+    .metro-footer-principal { padding-bottom: 2.3rem; }
+    .metro-footer-identidad { padding-block: 1.8rem; }
+    .metro-footer-redes a, .metro-footer-arriba { width: 42px; height: 42px; font-size: 1rem; }
+    .metro-footer-telefono { font-size: clamp(2.3rem, 10vw, 3.4rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .metro-footer a, .metro-footer a i, .metro-marcas-pausa {
+        transition: none;
+    }
+}

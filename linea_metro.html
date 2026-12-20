@@ -311,73 +311,86 @@
         </main>
 
 
-        <!-- FOOTER - CAMBIAR (Está puesto el de caramelos paco)-->
-        <footer class="bg-principal text-claro">
-            <div class="px-6 py-12 max-w-6xl mx-auto xl:px-0">
-                <div class="flex flex-col gap-10 md:flex-row md:justify-between md:items-start">
-                    <div class="flex justify-center items-center order-3 md:order-1 md:w-1/4">
-                        <img src="MEDIA/IMG/logo_metro-navidad.svg" alt="Caramelos Paco" class="w-80 md:w-62 h-auto">
-                    </div>
-
-                    <div class="order-1 text-sm flex flex-col gap-10 sm:flex-row md:gap-8 lg:text-md lg:justify-between md:order-2 md:w-2/3">
-                        <div class="">
-                            <h4 class="uppercase text-lg font-bold mb-2 md:text-xl md:mb-4">Contáctanos</h4>
-                            <ul class="flex flex-col gap-2">
-                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="https://goo.gl/maps/zAeHA6eFRcFe9YpX7" target="_blank">C/ Toledo, 53 y 55 28005 Madrid España</a>
-                                </li>
-                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="tel:913540670">913 540 670</a>
-                                </li>
-                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="mailto:info@caramelospaco.com">info@metrodemadrid.com</a>
-                                </li>
-                            </ul>
-    
-                            <!-- REDES SOCIALES -->
-                            <div class="flex gap-5 text-2xl mt-4">
-                                <a href="#" title="Twitter" target="_blank" class="hover:text-claro/60 transition-colors duration-300">
-                                    <i class="fa-brands fa-twitter"></i>
-                                </a>
-                                <a href="#" title="Facebook" target="_blank" class="hover:text-claro/60 transition-colors duration-300">
-                                    <i class="fa-brands fa-facebook-f"></i>
-                                </a>
-                                <a href="#" title="Pinterest" target="_blank" class="hover:text-claro/60 transition-colors duration-300">
-                                    <i class="fa-brands fa-pinterest-p"></i>
-                                </a>
-                                <a href="#" title="Instagram" target="_blank" class="hover:text-claro/60 transition-colors duration-300">
-                                    <i class="fa-brands fa-instagram"></i>
-                                </a>
-                            </div>
+        <!-- MARQUESINA LOGOS -->
+        <section class="metro-marcas" aria-label="Identidades institucionales vinculadas a Metro de Madrid">
+            <div class="metro-marcas-ventana">
+                <div class="metro-marcas-pista">
+                    <div class="metro-marcas-grupo">
+                        <div class="metro-marcas-logo marca-comunidad">
+                            <img src="MEDIA/IMG/FOOTER/comunidad-madrid.svg" alt="Comunidad de Madrid" loading="eager">
                         </div>
-
-                        <div class="">
-                            <h4 class="uppercase text-lg font-bold mb-2 md:text-xl md:mb-4">Información</h4>
-                            <ul class="flex flex-col gap-2">
-                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="#">Historia</a>
-                                </li>
-                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="https://www.caramelospaco.com/content/2-aviso-legal">Aviso legal</a>
-                                </li>
-                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="https://www.caramelospaco.com/content/2-aviso-legal">Protección de datos personales</a>
-                                </li>
-                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="https://www.caramelospaco.com/content/7-politica-de-cookies">Política de cookies</a>
-                                </li>
-                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="https://www.caramelospaco.com/content/3-condiciones-generales">Condiciones Generales de Contratación</a>
-                                </li>
-                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="https://www.caramelospaco.com/Formulario_DESISTIMIENTO.pdf">Formulario de Desistimiento</a>
-                                </li>
-                            </ul>
+                        <div class="metro-marcas-logo marca-consorcio">
+                            <img src="MEDIA/IMG/FOOTER/consorcio-transportes.png" alt="Consorcio Regional de Transportes de Madrid" loading="eager">
+                        </div>
+                        <div class="metro-marcas-logo marca-excelente">
+                            <img src="MEDIA/IMG/FOOTER/madrid-excelente.svg" alt="Madrid Excelente, empresa certificada" loading="eager">
+                        </div>
+                        <div class="metro-marcas-logo marca-metro">
+                            <img src="MEDIA/IMG/FOOTER/metro-madrid.png" alt="Metro de Madrid" loading="eager">
                         </div>
                     </div>
                 </div>
             </div>
+            <button type="button" class="metro-marcas-pausa" aria-pressed="false" aria-label="Pausar marquesina de logos" hidden>
+                <i class="fa-solid fa-pause" aria-hidden="true"></i>
+                <span>Pausar</span>
+            </button>
+        </section>
 
+        <!-- FOOTER — METRO DE MADRID -->
+        <footer class="metro-footer">
+            <div class="mx-auto max-w-6xl px-6 py-18 md:py-22">
+                <div class="metro-footer-principal grid gap-12 md:grid-cols-[1.4fr_1fr]">
+                    <div class="metro-footer-bloque">
+                        <p class="metro-footer-etiqueta"><i class="fa-solid fa-phone" aria-hidden="true"></i> Atención al cliente</p>
+                        <a class="metro-footer-telefono" href="tel:900444404">900 444 404</a>
+                        <div class="metro-footer-contacto flex flex-wrap items-center gap-5">
+                            <a href="">
+                                Contacta con nosotros <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
+                            <a href="">
+                                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                    <div class="metro-footer-bloque metro-footer-oficinas">
+                        <p class="metro-footer-etiqueta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Información</p>
+                        <h2>Oficinas y horarios.</h2>
+                        <p>Centros de Atención al Cliente y Oficina de Objetos Perdidos.</p>
+                        <a class="metro-footer-enlace" href="">
+                            Más información <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="metro-footer-identidad flex flex-wrap items-center justify-between gap-8">
+                    <a class="metro-footer-logo" href="index.html" aria-label="Metro de Madrid, inicio">
+                        <img src="MEDIA/IMG/FOOTER/metro-madrid.png" alt="Metro de Madrid" loading="eager">
+                    </a>
+
+                    <nav class="metro-footer-redes flex flex-wrap items-center gap-3" aria-label="Redes sociales de Metro de Madrid">
+                        <a href="https://www.facebook.com/metrodemadrid" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="https://x.com/metro_madrid" aria-label="X"><span aria-hidden="true">𝕏</span></a>
+                        <a href="https://www.tiktok.com/@metro_madrid" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+                        <a href="https://www.youtube.com/user/MetroMadridTV" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/metro_madrid/" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://es.linkedin.com/company/metro-de-madrid" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                    </nav>
+
+                    <a href="#inicio" class="metro-footer-arriba" aria-label="Volver arriba">
+                        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="metro-footer-legal flex flex-wrap items-center justify-between gap-5">
+                    <p>&copy; Metro de Madrid - Tren de la Navidad</p>
+                    <nav class="flex flex-wrap gap-5 md:gap-8" aria-label="Información legal">
+                        <a href="https://www.metromadrid.es/es/aviso-legal">Aviso legal</a>
+                        <a href="https://www.metromadrid.es/es/sitemap">Mapa web</a>
+                        <a href="https://www.metromadrid.es/es/politica-de-cookies">Política de cookies</a>
+                    </nav>
+                </div>
+            </div>
         </footer>
 
         
