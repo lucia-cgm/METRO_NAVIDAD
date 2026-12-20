@@ -87,6 +87,11 @@ gsap.ticker.lagSmoothing(0);
 
 const verMarcadores = false;
 
+// ¿Estamos en linea_metro.html? (es la única página con el tramo vertical)
+const esLineaMetro = !!document.querySelector('#tramo-vertical');
+
+// HOME: scroll horizontal original (NO se ejecuta en linea_metro.html, porque
+// ahí el recorrido lo controla el bloque de más abajo y ambos se pisarían)
 function animarPagina() {
     const pista = document.querySelector('.historia-pista');
     if (!pista) return;
@@ -129,13 +134,11 @@ function animarPagina() {
 // Sin animaciones: quitamos la clase .js y la web se ve "normal" (sin scroll horizontal)
 if (reducirMovimiento) {
     document.documentElement.classList.remove('js');
-} else {
+} else if (!esLineaMetro) {
     animarPagina();
 }
 
 
-
-// SECCIÓN - LÍNEA 3
 // PARTÍCULAS
 const contenedor = document.getElementById("particles-js");
 
@@ -153,6 +156,8 @@ if (contenedor && typeof window.particlesJS !== "undefined") {
     console.error("No se ha podido inicializar particles.js");
 }
 
+
+// FASE 1: HERO LÍNEA 3 (zoom hasta dejar la pantalla en blanco)
 function initLinea3() {
     const h1 = document.getElementById("zoom"),
           velo = document.getElementById("velo"),
@@ -206,7 +211,7 @@ function initLinea3() {
             px, py, r
         };
     }
-    
+
     function zoom(p) {
         const scale = Math.pow(dot.S, p);
         const x = dot.dx * p;
@@ -234,9 +239,266 @@ function initLinea3() {
         ScrollTrigger.addEventListener("refreshInit", measure);
         document.fonts.ready.then(() => ScrollTrigger.refresh());
     }
-
-
 }
+// IMPORTANTE: se llama ANTES que el recorrido, para que el pin del hero
+// se cree primero y el resto de triggers cuenten con su "pin-spacing".
 initLinea3();
 
 
+// FASES 2, 3 y 4: REGALO 3D -> RECORRIDO VERTICAL -> RECORRIDO HORIZONTAL
+//
+// Las dos líneas amarillas se CONSTRUYEN EN PÍXELES a partir de la posición real de cada
+// punto de parada (.estacion-punto):
+//   · el SVG mide lo mismo que su contenedor (1 unidad = 1 px) -> el grosor es SIEMPRE el mismo,
+//     aunque la línea se tuerza (antes el viewBox se deformaba con preserveAspectRatio="none").
+//   · la línea pasa por el centro de cada punto -> los puntos quedan SOBRE la línea.
+//   · cada punto aparece justo cuando la línea llega hasta él.
+(() => {
+    const intro = document.querySelector('#regalo-intro');
+    const stage = document.querySelector('#regalo-stage');
+    const vertical = document.querySelector('#tramo-vertical');
+    const horizontal = document.querySelector('#tramo-horizontal');
+    const pista = document.querySelector('.historia-pista');
+    const svgV = document.getElementById('svg-vertical');
+    const svgH = document.getElementById('svg-horizontal');
+    const pathV = document.getElementById('ruta-vertical');
+    const pathH = document.getElementById('ruta-horizontal');
+    if (!intro || !vertical || !horizontal || !pista || !svgV || !svgH || !pathV || !pathH) return;
+
+    const clamp = gsap.utils.clamp(0, 1);
+
+    // Una ruta = polilínea (pts) + longitudes acumuladas (cum) + puntos de parada (dots)
+    const nuevaRuta = (svg, path) => ({ svg, path, pts: [], cum: [0], length: 0, seen: 0, dots: [], activa: false });
+    const rutaV = nuevaRuta(svgV, pathV);
+    const rutaH = nuevaRuta(svgH, pathH);
+    const rutas = [rutaV, rutaH];
+
+    // Centro de un elemento respecto a otro (no le afecta el scroll ni el translate de la pista)
+    const centro = (el, base) => {
+        const r = el.getBoundingClientRect(), b = base.getBoundingClientRect();
+        return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2 };
+    };
+
+    const configurar = (ruta, pts, dots, ancho, alto) => {
+        if (!pts.length) {
+            ruta.activa = false; ruta.length = 0; ruta.dots = [];
+            return;
+        }
+        ruta.pts = pts;
+        ruta.cum = [0];
+        for (let i = 1; i < pts.length; i++) {
+            ruta.cum.push(ruta.cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+        }
+        ruta.length = ruta.cum[ruta.cum.length - 1];
+        ruta.dots = dots.map(d => ({ el: d.el, len: ruta.cum[d.idx] }));
+        ruta.activa = ruta.length > 0;
+        ruta.svg.setAttribute('viewBox', `0 0 ${ancho} ${alto}`);
+        ruta.path.setAttribute('d', 'M ' + pts.map(p => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' L '));
+        gsap.set(ruta.path, {
+            strokeDasharray: `${ruta.length} ${ruta.length}`,
+            strokeDashoffset: ruta.length * (1 - ruta.seen)
+        });
+    };
+
+    let caida = 0;    // primer tramo vertical de la ruta horizontal (px)
+    let salidaX = 0;  // X del punto de Sol: por ahí sale la vertical y entra la horizontal
+
+    const construir = () => {
+        // ── Tramo vertical: arriba → Moncloa → Plaza de España → Callao → Sol → borde inferior ──
+        const puntosV = [...vertical.querySelectorAll('.estacion-punto')];
+        const cV = puntosV.map(p => centro(p, vertical));
+        if (!cV.length) return;
+        const sol = cV[cV.length - 1];
+        const W = vertical.clientWidth, H = vertical.clientHeight;
+        salidaX = sol.x;
+        configurar(
+            rutaV,
+            [{ x: cV[0].x, y: 0 }, ...cV, { x: sol.x, y: H }],
+            puntosV.map((el, i) => ({ el, idx: i + 1 })),
+            W, H
+        );
+
+        // ── Tramo horizontal: entra por arriba en la X de Sol, baja y recorre los puntos ──
+        // (en móvil el SVG horizontal está oculto: allí se usa la línea CSS)
+        if (getComputedStyle(svgH).display === 'none') {
+            configurar(rutaH, [], [], 1, 1);
+            return;
+        }
+        const puntosH = [...horizontal.querySelectorAll('.estacion-punto')];
+        const cH = puntosH.map(p => centro(p, pista));
+        if (!cH.length) return;
+        const anchoH = pista.scrollWidth, altoH = pista.clientHeight;
+        caida = Math.min(160, altoH * 0.16);
+        configurar(
+            rutaH,
+            [{ x: sol.x, y: 0 }, { x: sol.x, y: caida }, ...cH, { x: anchoH, y: cH[cH.length - 1].y }],
+            puntosH.map((el, i) => ({ el, idx: i + 2 })),
+            anchoH, altoH
+        );
+    };
+
+    // Longitud de ruta en la que la línea alcanza la coordenada v del eje ('x' o 'y').
+    // Ambas rutas avanzan siempre en el mismo sentido en ese eje (y hacia abajo / x hacia la derecha).
+    const lenAt = (ruta, eje, v) => {
+        const p = ruta.pts;
+        for (let i = 0; i < p.length - 1; i++) {
+            const a = p[i][eje], b = p[i + 1][eje];
+            if (v > Math.max(a, b)) continue;
+            if (b === a) return ruta.cum[i + 1];
+            if (v <= a) return ruta.cum[i];
+            return ruta.cum[i] + ((v - a) / (b - a)) * (ruta.cum[i + 1] - ruta.cum[i]);
+        }
+        return ruta.length;
+    };
+
+    // Dibuja la ruta hasta "len" px (nunca se borra al retroceder) y muestra los puntos que ya alcanzó.
+    const dibujar = (ruta, len) => {
+        if (!ruta.activa) return;
+        ruta.seen = Math.max(ruta.seen, clamp(len / ruta.length));
+        gsap.set(ruta.path, { strokeDashoffset: ruta.length * (1 - ruta.seen) });
+        const hecho = ruta.seen * ruta.length;
+        ruta.dots.forEach(d => { if (hecho >= d.len - 1) d.el.classList.add('is-visible'); });
+    };
+
+    const marcarVisitada = item => item.classList.add('estacion-visitada');
+    const mostrarPunto = item => {
+        const punto = item.querySelector('.estacion-punto');
+        if (punto) punto.classList.add('is-visible');
+    };
+
+    construir();
+    // Se recalcula en cada refresh de ScrollTrigger (resize, fuentes cargadas, cambio de breakpoint…)
+    ScrollTrigger.addEventListener('refreshInit', construir);
+
+    if (reducirMovimiento) {
+        rutas.forEach(r => dibujar(r, r.length));
+        document.querySelectorAll('.estacion-item').forEach(item => { marcarVisitada(item); mostrarPunto(item); });
+        if (stage) gsap.set(stage, { autoAlpha: 1 });
+        return;
+    }
+
+    // ── FASE 2: pantalla blanca → aparece el regalo 3D ──
+    // El regalo solo se ve cuando la sección #regalo-intro ocupa casi toda la
+    // pantalla (la página ya es blanca), y vive solo dentro de ella.
+    if (stage) {
+        gsap.set(stage, { autoAlpha: 0, scale: 0.88 });
+        gsap.timeline({
+            scrollTrigger: {
+                trigger: intro,
+                start: 'top 20%',
+                end: 'top top',
+                scrub: true
+            }
+        }).to(stage, { autoAlpha: 1, scale: 1, ease: 'none' });
+    }
+
+    // ── FASE 3: tramo VERTICAL (Moncloa → Sol) ──
+    // La "cabeza" de la línea está en el 65 % de la altura de la pantalla.
+    const cabezaV = () => innerHeight * 0.65 - vertical.getBoundingClientRect().top;
+    const avanzarV = () => dibujar(rutaV, lenAt(rutaV, 'y', cabezaV()));
+    ScrollTrigger.create({
+        trigger: vertical, start: 'top 65%', end: 'bottom 65%',
+        onUpdate: avanzarV,
+        onRefresh: avanzarV
+    });
+    vertical.querySelectorAll('.estacion-item').forEach(item => {
+        ScrollTrigger.create({
+            trigger: item, start: 'top 65%',
+            onEnter: () => marcarVisitada(item),
+            onRefresh: self => { if (self.progress > 0) marcarVisitada(item); }
+        });
+    });
+
+    // ── FASE 4: tramo HORIZONTAL (Lavapiés → Legazpi) ──
+    // Un ÚNICO pin sobre #tramo-horizontal. Se crea después del vertical,
+    // así que empieza justo cuando éste termina.
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 768px)', () => {
+        const distance = () => Math.max(1, pista.scrollWidth - horizontal.clientWidth);
+
+        // 1) Antes del pin: la línea baja desde Sol mientras el bloque entra en pantalla.
+        const bajar = self => dibujar(rutaH, self.progress * caida);
+        ScrollTrigger.create({
+            trigger: horizontal, start: 'top 65%', end: 'top top',
+            onUpdate: bajar,
+            onRefresh: bajar
+        });
+
+        // 2) Durante el pin: la cabeza arranca al final de esa bajada y, en el primer 12 % del
+        //    recorrido, se coloca al 65 % del ancho de pantalla; después avanza con el scroll.
+        const cabezaH = p => {
+            const pantalla = salidaX + Math.max(0, innerWidth * 0.65 - salidaX) * Math.min(1, p * 8);
+            return p * distance() + pantalla;
+        };
+        const avanzarH = self => dibujar(rutaH, lenAt(rutaH, 'x', cabezaH(self.progress)));
+
+        const tween = gsap.to(pista, {
+            x: () => -distance(),
+            ease: 'none',
+            scrollTrigger: {
+                trigger: horizontal,
+                start: 'top top',
+                end: () => '+=' + distance(),
+                pin: true,
+                scrub: 1,
+                invalidateOnRefresh: true,
+                markers: verMarcadores,
+                onUpdate: avanzarH,
+                onRefresh: avanzarH
+            }
+        });
+
+        horizontal.querySelectorAll('.estacion-item').forEach(item => {
+            ScrollTrigger.create({
+                trigger: item, containerAnimation: tween,
+                start: 'left 65%',
+                onEnter: () => marcarVisitada(item),
+                onRefresh: self => { if (self.progress > 0) marcarVisitada(item); }
+            });
+        });
+
+        // Los años crecen al entrar (SOLO los del tramo horizontal)
+        horizontal.querySelectorAll('.panel-ano').forEach(ano => {
+            gsap.from(ano, {
+                scale: 0.5,
+                autoAlpha: 0,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: ano,
+                    containerAnimation: tween,
+                    start: 'left 85%',
+                    end: 'left 45%',
+                    scrub: true
+                }
+            });
+        });
+
+        return () => { gsap.set(pista, { clearProps: 'transform' }); };
+    });
+
+    mm.add('(max-width: 767px)', () => {
+        gsap.set(pista, { clearProps: 'transform' });
+
+        // En móvil no hay SVG horizontal: cada punto aparece al entrar su parada.
+        horizontal.querySelectorAll('.estacion-item').forEach(item => {
+            ScrollTrigger.create({
+                trigger: item, start: 'top 65%',
+                onEnter: () => { marcarVisitada(item); mostrarPunto(item); },
+                onRefresh: self => { if (self.progress > 0) { marcarVisitada(item); mostrarPunto(item); } }
+            });
+        });
+
+        // La ruta horizontal pasa a ser una línea CSS vertical.
+        let maxProgreso = 0;
+        ScrollTrigger.create({
+            trigger: horizontal, start: 'top 65%', end: 'bottom 65%',
+            onUpdate: self => {
+                maxProgreso = Math.max(maxProgreso, self.progress * 100);
+                horizontal.style.setProperty('--route-progress', `${maxProgreso}%`);
+            }
+        });
+    });
+
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
+})();
