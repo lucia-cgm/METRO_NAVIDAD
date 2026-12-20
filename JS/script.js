@@ -88,44 +88,6 @@ const verMarcadores = false;
 
 const esLineaMetro = !!document.querySelector('#tramo-vertical');
 
-function animarPagina() {
-    const pista = document.querySelector('.historia-pista');
-    if (!pista) return;
-
-    function recorrido() {
-        return pista.scrollWidth - window.innerWidth;
-    }
-
-    const horizontal = gsap.to(pista, {
-        x: function () { return -recorrido(); },
-        ease: 'none',
-        scrollTrigger: {
-            trigger: '#historia',
-            start: 'top top',
-            end: function () { return '+=' + recorrido(); },
-            pin: true,
-            scrub: 1,
-            invalidateOnRefresh: true,
-            markers: verMarcadores
-        }
-    });
-
-    gsap.utils.toArray('.panel-ano').forEach(function (ano) {
-        gsap.from(ano, {
-            scale: 0.5,
-            autoAlpha: 0,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: ano,
-                containerAnimation: horizontal,
-                start: 'left 85%',
-                end: 'left 45%',
-                scrub: true
-            }
-        });
-    });
-}
-
 if (reducirMovimiento) {
     document.documentElement.classList.remove('js');
 } else if (!esLineaMetro) {
@@ -1143,7 +1105,12 @@ initLinea3();
     const mm = gsap.matchMedia();
 
     mm.add('(min-width: 768px)', () => {
-        const distance = () => Math.max(1, pista.scrollWidth - horizontal.clientWidth);
+        const distance = () => {
+            const paneles = horizontal.querySelectorAll('.panel').length;
+            return Math.max(1, paneles * innerWidth - horizontal.clientWidth);
+        };
+
+        window.addEventListener('load', () => ScrollTrigger.refresh());
 
         const bajar = self => dibujar(rutaH, self.progress * caida);
         ScrollTrigger.create({

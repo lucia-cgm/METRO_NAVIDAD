@@ -47,6 +47,7 @@
             @theme static {
                 --color-metro-rojo: #e51830;
                 --color-metro-azul: #0038A8;
+                --color-metro-bg: #10286b;
                 --color-linea3: #FFE114;
                 --color-gris: #9E9E9E;
                 --color-oscuro: #444F51;
@@ -137,7 +138,7 @@
 
 
             <!-- HISTORIA POR LAS PARADAS -->
-            <section id="historia" class="relative z-10 rounded-t-[3rem] bg-black text-white">
+            <section id="historia" class="relative z-10 rounded-t-[3rem] bg-metro-bg text-white">
 
                 <!-- BLOQUE VERTICAL, hasta "SOL" -->
                 <div id="tramo-vertical" class="relative min-h-[400vh] w-full overflow-hidden">
@@ -161,7 +162,7 @@
                                 </div>
                                 <div class="estacion-meta max-w-md pl-8 font-texto text-sm text-white md:col-span-5 md:justify-self-end md:pl-0 md:text-sm lg:text-lg">
                                     <p class="text-sm tracking-wider text-white/65">Año de inauguración</p>
-                                    <h4 class="panel-ano font-texto text-3xl font-normal text-white md:text-4xl">1963</h4>
+                                    <h4 class="font-texto text-3xl font-normal text-white md:text-4xl">1963</h4>
                                     <p class="mt-4 leading-relaxed">Su nombre procede del entorno histórico de la Moncloa, vinculado a antiguas fincas y posesiones de la zona.<br><br>La llegada de la línea permitió mejorar la comunicación con la Ciudad Universitaria y descongestionar los transportes de superficie.</p>
                                 </div>
                             </div>
@@ -179,7 +180,7 @@
                                 </div>
                                 <div class="estacion-meta max-w-md pl-8 font-texto text-sm text-white md:col-span-5 md:justify-self-end md:pl-0 md:text-sm lg:text-lg">
                                     <p class="text-sm tracking-wider text-white/65">Año de inauguración</p>
-                                    <h4 class="panel-ano font-texto text-3xl font-normal text-white md:text-4xl">1941</h4>
+                                    <h4 class="font-texto text-3xl font-normal text-white md:text-4xl">1941</h4>
                                     <p class="mt-4 leading-relaxed">Se incorporó a la Línea 3 durante su expansión hacia el norte. Recibe su nombre de la plaza situada sobre la estación, uno de los grandes espacios monumentales de Madrid.<br><br>En la plaza se encuentra el monumento a Miguel de Cervantes, acompañado de las figuras de Don Quijote y Sancho Panza. Es uno de los rincones más reconocibles de la ciudad.</p>
                                 </div>
                             </div>
@@ -197,7 +198,7 @@
                                 </div>
                                 <div class="estacion-meta max-w-md pl-8 font-texto text-sm text-white md:order-1 md:col-span-5 md:pl-0 md:text-sm lg:text-lg">
                                     <p class="text-sm tracking-wider text-white/65">Año de inauguración</p>
-                                    <h4 class="panel-ano font-texto text-3xl font-normal text-white md:text-4xl">1941</h4>
+                                    <h4 class="font-texto text-3xl font-normal text-white md:text-4xl">1941</h4>
                                     <p class="mt-4 leading-relaxed">Su nombre recuerda la batalla del Callao de 1866, un enfrentamiento naval ocurrido frente a las costas de Perú.<br><br>La plaza de Callao se convirtió en uno de los grandes centros cinematográficos de Madrid, con edificios emblemáticos como el Cine Callao, inaugurado en 1926.</p>
                                 </div>
                             </div>
@@ -215,7 +216,7 @@
                                 </div>
                                 <div class="estacion-meta max-w-md pl-8 font-texto text-sm text-white md:col-span-5 md:justify-self-end md:pl-0 md:text-sm lg:text-lg">
                                     <p class="text-sm tracking-wider text-white/65">Año de inauguración</p>
-                                    <h4 class="panel-ano font-texto text-3xl font-normal text-white md:text-4xl">1936</h4>
+                                    <h4 class="font-texto text-3xl font-normal text-white md:text-4xl">1936</h4>
                                     <p class="mt-4 leading-relaxed">Su nombre procede de la Puerta del Sol, uno de los espacios más emblemáticos de Madrid. La estación de Sol ya existía desde 1919, cuando se inauguró la primera línea del Metro. En 1936 se incorporó la Línea 3.<br><br>La Puerta del Sol alberga el Kilómetro Cero de las carreteras radiales españolas y es famosa por las campanadas de Nochevieja.</p>
                                 </div>
                             </div>
@@ -226,13 +227,13 @@
 
                 <!-- BLOQUE HORIZONTAL, hasta final de línea -->
                 <div id="tramo-horizontal" class="historia relative h-svh w-full">
-                    <div class="historia-pista relative flex h-full w-max items-center">
+                    <div class="historia-pista relative flex h-full w-max! items-center">
                         <svg id="svg-horizontal" preserveAspectRatio="xMinYMin meet" class="pointer-events-none absolute inset-0 z-10 h-full w-full" aria-hidden="true">
                             <path id="ruta-horizontal" d="M 0 0" fill="none" stroke="#FFE114" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
 
                         <!-- PARADA 5 - Lavapiés -->
-                        <article data-estacion="4" class="panel estacion-item relative z-20">
+                        <article data-estacion="4" class="panel estacion-item relative z-20 h-full! w-screen! shrink-0!">
                             <div class="flex h-full w-full flex-col justify-start gap-10 pt-[24svh]">
                                 <div class="flex items-center">
                                     <span class="estacion-punto" aria-hidden="true"></span>
@@ -244,7 +245,7 @@
                                     </div>
                                     <div class="estacion-meta panel-texto max-w-md font-texto text-sm text-white md:col-span-5 md:justify-self-end md:text-sm lg:text-lg">
                                         <p class="text-sm tracking-wider text-white/65">Año de inauguración</p>
-                                        <h4 class="panel-ano font-texto text-3xl font-normal text-white md:text-4xl">1936</h4>
+                                        <h4 class="font-texto text-3xl font-normal text-white md:text-4xl">1936</h4>
                                         <p class="mt-4 leading-relaxed">Toma su nombre de la plaza de Lavapiés, en el corazón de uno de los barrios más tradicionales de Madrid. Su apertura formó parte del trazado fundacional de la Línea 3 en 1936.<br><br>La zona conserva un marcado carácter popular y multicultural, con plazas históricas, teatros y una intensa vida vecinal.</p>
                                     </div>
                                 </div>
@@ -252,7 +253,7 @@
                         </article>
 
                         <!-- PARADA 6 - Embajadores -->
-                        <article data-estacion="5" class="panel estacion-item relative z-20">
+                        <article data-estacion="5" class="panel estacion-item relative z-20 h-full! w-screen! shrink-0!">
                             <div class="flex h-full w-full flex-col justify-start gap-10 pt-[24svh]">
                                 <div class="flex items-center">
                                     <span class="estacion-punto" aria-hidden="true"></span>
@@ -264,7 +265,7 @@
                                     </div>
                                     <div class="estacion-meta panel-texto max-w-md font-texto text-sm text-white md:order-1 md:col-span-5 md:text-sm lg:text-lg">
                                         <p class="text-sm tracking-wider text-white/65">Año de inauguración</p>
-                                        <h4 class="panel-ano font-texto text-3xl font-normal text-white md:text-4xl">1936</h4>
+                                        <h4 class="font-texto text-3xl font-normal text-white md:text-4xl">1936</h4>
                                         <p class="mt-4 leading-relaxed">Toma su nombre de la calle de Embajadores, una vía histórica de Madrid. Fue una de las estaciones terminales del recorrido original de la Línea 3, que conectaba el centro con los barrios del sur.<br><br>La línea comenzó a funcionar apenas unas semanas después del inicio de la Guerra Civil. Sus instalaciones también sirvieron como refugio frente a los bombardeos.</p>
                                     </div>
                                 </div>
@@ -272,7 +273,7 @@
                         </article>
 
                         <!-- PARADA 7 - Delicias -->
-                        <article data-estacion="6" class="panel estacion-item relative z-20">
+                        <article data-estacion="6" class="panel estacion-item relative z-20 h-full! w-screen! shrink-0!">
                             <div class="flex h-full w-full flex-col justify-start gap-10 pt-[24svh]">
                                 <div class="flex items-center">
                                     <span class="estacion-punto" aria-hidden="true"></span>
@@ -284,7 +285,7 @@
                                     </div>
                                     <div class="estacion-meta panel-texto max-w-md font-texto text-sm text-white md:col-span-5 md:justify-self-end md:text-sm lg:text-lg">
                                         <p class="text-sm tracking-wider text-white/65">Año de inauguración</p>
-                                        <h4 class="panel-ano font-texto text-3xl font-normal text-white md:text-4xl">1949</h4>
+                                        <h4 class="font-texto text-3xl font-normal text-white md:text-4xl">1949</h4>
                                         <p class="mt-4 leading-relaxed">Recibe su nombre del paseo de las Delicias, una vía histórica del sur de Madrid. Su inauguración formó parte de la expansión del Metro hacia los barrios industriales y ferroviarios de la capital.<br><br>En sus proximidades se encuentra la antigua estación ferroviaria de Delicias, inaugurada en 1880 y convertida posteriormente en sede del Museo del Ferrocarril.</p>
                                     </div>
                                 </div>
@@ -292,7 +293,7 @@
                         </article>
 
                         <!-- PARADA 8 - Legazpi -->
-                        <article data-estacion="7" class="panel estacion-item relative z-20">
+                        <article data-estacion="7" class="panel estacion-item relative z-20 h-full! w-screen! shrink-0!">
                             <div class="flex h-full w-full flex-col justify-start gap-10 pt-[24svh]">
                                 <div class="flex items-center">
                                     <span class="estacion-punto" aria-hidden="true"></span>
@@ -304,7 +305,7 @@
                                     </div>
                                     <div class="estacion-meta panel-texto max-w-md font-texto text-sm text-white md:order-1 md:col-span-5 md:text-sm lg:text-lg">
                                         <p class="text-sm tracking-wider text-white/65">Año de inauguración</p>
-                                        <h4 class="panel-ano font-texto text-3xl font-normal text-white md:text-4xl">1951</h4>
+                                        <h4 class="font-texto text-3xl font-normal text-white md:text-4xl">1951</h4>
                                         <p class="mt-4 leading-relaxed">Su nombre procede de la plaza de Legazpi, dedicada al explorador Miguel López de Legazpi. La llegada del Metro reforzó las comunicaciones de una zona caracterizada por su actividad industrial y comercial.<br><br>Muy cerca se encuentra Matadero Madrid, antiguo complejo de mataderos y mercado de ganado, transformado en un importante centro de creación cultural.</p>
                                     </div>
                                 </div>
