@@ -1,21 +1,16 @@
 /* PANTALLA DE CARGA */
 /* @layer base, components, utilities; */
-
 @layer base {
     body.pagina-carga {
         margin: 0;
         background-color: #0E4A97;
         color: #FFFFFF;
-    }
-
-    body.cargando {
         overflow: hidden;
     }
 }
 
 @layer components {
     /* PANTALLA DE CARGA */
-
     #pantalla-carga {
         position: fixed;
         inset: 0;
@@ -40,7 +35,12 @@
         content: "";
         position: absolute;
         inset: -18% -16%;
-        background: radial-gradient( ellipse, #0E4A97 15%,rgba(14, 74, 151, 0.88) 45%, transparent 72% );
+        background: radial-gradient(
+            ellipse,
+            #0E4A97 15%,
+            rgba(14, 74, 151, 0.88) 45%,
+            transparent 72%
+        );
         pointer-events: none;
     }
 
@@ -73,6 +73,7 @@
     #pantalla-carga .linea {
         stroke-dasharray: 100;
         stroke-dashoffset: 100;
+
         animation: metro-dibujar-linea 1.15s ease-in-out var(--inicio) both;
     }
 
@@ -205,7 +206,6 @@
 
     }
 
-
     @media (prefers-reduced-motion: reduce) {
 
         #pantalla-carga,
@@ -227,30 +227,24 @@
             opacity: 1;
         }
     }
-}
- /* finito PANTALLA DE CARGA */
 
 
-
-
-/* HOME */
-/* @layer theme, base, components, utilities; */
-@layer components {
-/* ---- Historia horizontal ----
-       Sin JavaScript: una fila que se desliza de lado.
-       Con JavaScript: GSAP la fija (pin) y la mueve con el scroll. */
+    /* HOME */
     .historia {
         overflow-x: auto;
         scroll-snap-type: x mandatory;
     }
+
     .js .historia {
         overflow: clip;
     }
+
     .historia-pista {
         display: flex;
         width: max-content;
         height: 100%;
     }
+
     .panel {
         display: flex;
         flex-direction: column;
@@ -260,15 +254,17 @@
         padding: 6rem max(1.25rem, calc((100vw - 72rem) / 2 + 1.25rem)) 3rem;
         scroll-snap-align: start;
     }
+
     .panel-ano {
-        font-size: clamp(6rem, 22vw, 16rem);
+        font-size: clamp(4rem, 8vw, 12rem);
         line-height: 0.9;
     }
+
     .panel-texto {
-        max-width: 32rem;
+        /* max-width: 32rem; */
         margin-top: 1.5rem;
         font-family: var(--font-rotulo);
-        font-size: clamp(1.4rem, 2.6vw, 2rem);
+        font-size: clamp(1rem, 1.5vw, 1.25rem);
         line-height: 1.25;
     }
 }
