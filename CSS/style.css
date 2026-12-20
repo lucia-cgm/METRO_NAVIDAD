@@ -392,7 +392,7 @@
     max-width: none;
 }
 
-#historia.historia {
+[id="historia-historia"] {
     isolation: isolate;
 }
 
@@ -459,58 +459,58 @@
 }
 
 /* SCROLL HORIZONTAL */
-#historia.historia {
+[id="historia-historia"] {
     position: relative;
     height: auto;
     overflow: visible;
     scroll-snap-type: none;
 }
 
-#historia.historia .historia-pista {
+[id="historia-historia"] .historia-pista {
     flex-direction: column;
     width: 100%;
     height: auto;
 }
 
-#historia.historia .panel {
+[id="historia-historia"] .panel {
     width: 100%;
     height: auto;
     min-height: 60vh;
 }
 
 /* COLORES DE LOS PANELES */
-#historia.historia .panel:nth-child(1) {
+[id="historia-historia"] .panel:nth-child(1) {
     background: #f5f7fb;
     color: #10286b;
 }
 
-#historia.historia .panel:nth-child(2) {
+[id="historia-historia"] .panel:nth-child(2) {
     background: #0038a8;
     color: white;
 }
 
-#historia.historia .panel:nth-child(3) {
+[id="historia-historia"] .panel:nth-child(3) {
     background: #10286b;
     color: white;
 }
 
-#historia.historia .panel-ano {
+[id="historia-historia"] .panel-ano {
     color: inherit;
 }
 
 /* ACTIVAR SCROLL HORIZONTAL */
-#historia.historia .metro-horizontal {
+[id="historia-historia"] .metro-horizontal {
     height: 100svh;
     overflow: hidden;
 }
 
-#historia.historia.metro-horizontal .historia-pista {
+[id="historia-historia"].metro-horizontal .historia-pista {
     flex-direction: row;
     width: max-content;
     height: 100%;
 }
 
-#historia.historia.metro-horizontal .panel {
+[id="historia-historia"].metro-horizontal .panel {
     flex: 0 0 100vw;
     width: 100vw;
     height: 100%;
@@ -531,7 +531,7 @@
     color: white;
 }
 
-#historia.historia.metro-horizontal .metro-recorrido-home {
+[id="historia-historia"].metro-horizontal .metro-recorrido-home {
     display: block;
 }
 

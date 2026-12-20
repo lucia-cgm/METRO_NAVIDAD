@@ -87,10 +87,11 @@ gsap.ticker.lagSmoothing(0);
 const verMarcadores = false;
 
 const esLineaMetro = !!document.querySelector('#tramo-vertical');
+const esHome = !!document.getElementById('historia-historia');
 
 if (reducirMovimiento) {
     document.documentElement.classList.remove('js');
-} else if (!esLineaMetro) {
+} else if (esHome && !esLineaMetro) {
     animarPagina();
 }
 
@@ -99,12 +100,14 @@ if (reducirMovimiento) {
 // HOME
 function animarPagina() {
 
-    const historia = document.querySelector("#historia");
+    const historia = document.querySelector("#historia-historia");
     const pista = document.querySelector(".historia-pista");
 
     if (!historia || !pista) return;
 
-    const paneles = gsap.utils.toArray("#historia .panel");
+    const paneles = gsap.utils.toArray(
+        historia.querySelectorAll(".panel")
+    );
     const recorridoMetro = document.createElement("div");
 
     recorridoMetro.className = "metro-recorrido-home";
@@ -203,7 +206,7 @@ function animarPagina() {
                 },
 
                 scrollTrigger: {
-                    trigger: "#historia",
+                    trigger: historia,
                     start: "top top",
                     end: function () {
                         return "+=" + recorrido();
