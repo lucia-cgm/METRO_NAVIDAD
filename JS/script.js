@@ -590,3 +590,359 @@ function animarFooterMetro() {
 
 iniciarMarquesinaMetro();
 animarFooterMetro();
+
+
+
+
+
+
+
+/* SCROLL HORIZONTAL */
+
+
+function animarPagina() {
+
+    const historia = document.querySelector("#historia");
+    const pista = document.querySelector(".historia-pista");
+
+    if (!historia || !pista) return;
+
+    const paneles = gsap.utils.toArray("#historia .panel");
+
+
+    /* CREAR BARRA DE RECORRIDO */
+
+    const recorridoMetro = document.createElement("div");
+
+    recorridoMetro.className = "metro-recorrido-home";
+    recorridoMetro.setAttribute("aria-hidden", "true");
+
+    recorridoMetro.innerHTML = `
+
+        <div class="metro-via">
+
+            <div class="metro-via-progreso"></div>
+
+        </div>
+
+        <div class="metro-estaciones"></div>
+
+    `;
+
+    historia.appendChild(recorridoMetro);
+
+
+    const estaciones = recorridoMetro.querySelector(
+        ".metro-estaciones"
+    );
+
+    const barraProgreso = recorridoMetro.querySelector(
+        ".metro-via-progreso"
+    );
+
+
+    /* CREAR LAS PARADAS */
+
+    paneles.forEach(function (panel) {
+
+        const titulo = panel.querySelector(".panel-ano");
+
+        const estacion = document.createElement("div");
+
+        estacion.className = "metro-estacion";
+
+        const punto = document.createElement("span");
+        punto.className = "metro-punto";
+
+        const nombre = document.createElement("span");
+        nombre.textContent = titulo.textContent.trim();
+
+        estacion.appendChild(punto);
+        estacion.appendChild(nombre);
+
+        estaciones.appendChild(estacion);
+
+    });
+
+
+    const puntos = recorridoMetro.querySelectorAll(
+        ".metro-estacion"
+    );
+
+
+    /* ACTUALIZAR BARRA */
+
+    function actualizarRecorrido(progreso) {
+
+        gsap.set(barraProgreso, {
+            scaleX: progreso
+        });
+
+        const estacionActual = Math.round(
+            progreso * (paneles.length - 1)
+        );
+
+        puntos.forEach(function (punto, indice) {
+
+            punto.classList.toggle(
+                "activa",
+                indice === estacionActual
+            );
+
+            punto.classList.toggle(
+                "recorrida",
+                indice < estacionActual
+            );
+
+        });
+
+    }
+
+    actualizarRecorrido(0);
+
+
+    /* =========================================
+    /* SCROLL HORIZONTAL */
+
+    const mm = gsap.matchMedia();
+
+    mm.add(
+        "(min-width: 1000px) and (min-height: 700px)",
+        function () {
+
+            historia.classList.add("metro-horizontal");
+
+            function recorrido() {
+
+                return Math.max(
+                    0,
+                    pista.scrollWidth - window.innerWidth
+                );
+
+            }
+
+            const horizontal = gsap.to(pista, {
+
+                x: function () {
+                    return -recorrido();
+                },
+
+                ease: "none",
+
+                onUpdate: function () {
+
+                    actualizarRecorrido(this.progress());
+
+                },
+
+                scrollTrigger: {
+
+                    trigger: "#historia",
+                    start: "top top",
+
+                    end: function () {
+                        return "+=" + recorrido();
+                    },
+
+                    pin: true,
+                    scrub: 1,
+                    invalidateOnRefresh: true,
+                    markers: verMarcadores
+
+                }
+
+            });
+
+
+            /* VUESTRA ANIMACIÓN ORIGINAL DEL TEXTO */
+
+            gsap.utils.toArray(".panel-ano")
+                .forEach(function (ano) {
+
+                    gsap.from(ano, {
+
+                        scale: 0.5,
+                        autoAlpha: 0,
+                        ease: "none",
+
+                        scrollTrigger: {
+
+                            trigger: ano,
+                            containerAnimation: horizontal,
+                            start: "left 85%",
+                            end: "left 45%",
+                            scrub: true
+
+                        }
+
+                    });
+
+                });
+
+
+            return function () {
+
+                historia.classList.remove("metro-horizontal");
+
+            };
+
+        }
+    );
+
+    document.fonts.ready.then(function () {
+
+        ScrollTrigger.refresh();
+
+    });
+
+}
+
+
+
+
+
+
+
+
+
+/* =========================================
+   RECUERDOS */
+
+function animarRecuerdos() {
+
+    const recuerdos = document.querySelector("#recuerdos");
+
+    if (!recuerdos || reducirMovimiento) return;
+
+
+    /* ENTRADA DE LOS TEXTOS */
+
+    gsap.from(".metro-recuerdos-encabezado > *", {
+
+        y: 45,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.17,
+        ease: "power3.out",
+
+        scrollTrigger: {
+
+            trigger: ".metro-recuerdos-encabezado",
+            start: "top 85%",
+            once: true
+
+        }
+
+    });
+
+
+    /* CONTADORES ANIMADOS */
+
+    document.querySelectorAll("[data-metro-count]")
+        .forEach(function (numero) {
+
+            const dato = {
+                valor: 0
+            };
+
+            const final = Number(
+                numero.dataset.metroCount
+            );
+
+            gsap.to(dato, {
+
+                valor: final,
+                duration: 1.4,
+                ease: "power2.out",
+
+                onUpdate: function () {
+
+                    numero.textContent = Math.round(
+                        dato.valor
+                    );
+
+                },
+
+                scrollTrigger: {
+
+                    trigger: numero,
+                    start: "top 90%",
+                    once: true
+
+                }
+
+            });
+
+        });
+
+
+    /* ANIMACIÓN DEL TRAZADO */
+
+    const mm = gsap.matchMedia();
+
+    function animarTrazado(eje) {
+
+        const timeline = gsap.timeline({
+
+            scrollTrigger: {
+
+                trigger: ".metro-origen-mapa",
+                start: "top 88%",
+                end: "center 45%",
+                scrub: 0.8
+
+            }
+
+        });
+
+        timeline.fromTo(
+
+            ".metro-trazado-progreso",
+
+            {
+                [eje]: 0
+            },
+
+            {
+                [eje]: 1,
+                duration: 1,
+                ease: "none"
+            },
+
+            0
+
+        );
+
+        timeline.from(".metro-trazado-punto", {
+
+            scale: 0.3,
+            opacity: 0.35,
+            duration: 0.12,
+            stagger: 0.12,
+            ease: "power2.out"
+
+        }, 0);
+
+    }
+
+
+    /* ORDENADOR */
+
+    mm.add("(min-width: 768px)", function () {
+
+        animarTrazado("scaleX");
+
+    });
+
+
+    /* MÓVIL */
+
+    mm.add("(max-width: 767px)", function () {
+
+        animarTrazado("scaleY");
+
+    });
+
+}
+
+animarRecuerdos();
