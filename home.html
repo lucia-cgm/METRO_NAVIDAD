@@ -191,6 +191,62 @@
 
             </section>
 
+            <!-- SECCIÓN - ELIGE TU LÍNEA -->
+
+            <section id="contenido"
+            class="metro-carrusel-lineas px-6 py-18 md:py-24"
+            aria-label="Líneas de Metro de Madrid">
+            <div class="mx-auto max-w-6xl">
+
+                <div class="flex flex-wrap items-end justify-between gap-5 mb-8">
+                    <h2 class="metro-lineas-titulo">
+                        Elige tu línea.
+                    </h2>
+
+                    <!-- flechas -->
+                    <div class="metro-carrusel-controles flex items-center gap-3">
+                        <button type="button"
+                            class="metro-carrusel-boton"
+                            data-metro-prev
+                            aria-label="Línea anterior">
+
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <button type="button"
+                            class="metro-carrusel-boton"
+                            data-metro-next
+                            aria-label="Línea siguiente">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="metro-carrusel-ventana"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Recorridos de las líneas de Metro">
+
+                    <div class="metro-carrusel-pista"></div>
+                </div>
+
+                <!-- SELECTOR DE LÍNEAS -->
+                <div class="metro-lineas-pie flex flex-wrap items-center justify-between gap-4 mt-6">
+                    <div class="metro-lineas-selectores flex flex-wrap items-center gap-3">
+                        <!-- Los botones se generan con JavaScript -->
+                    </div>
+                    <span class="metro-carrusel-numero" aria-live="polite">
+                        01 / 13
+                    </span>
+                </div>
+
+                <p class="metro-lineas-nota">
+                    Esquema de recorridos de referencia según el
+                    plano general de Metro. No representa todas
+                    las estaciones ni incidencias en tiempo real.
+                </p>
+            </div>
+            </section>
+
             <!-- SCROLL - HORIZONTAL -->
             <section id="historia" class="historia h-[100svh]" aria-label="Nuestra historia">
                 <div class="historia-pista">
