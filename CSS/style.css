@@ -1893,3 +1893,32 @@ sección inicio lineas de metro carrousel */
 .metro-hero-letra:not(:last-child) {
     margin-right: -0.04em;
 }
+
+
+
+/* CORREGIR IDENTIFICADOR DE LA LÍNEA 2 */
+
+.ruta-hero-2 .metro-hero-numero {
+
+    position: absolute;
+    bottom: 0;
+    left: 15px;
+
+    display: grid;
+    place-items: center;
+
+    background: #e51830;
+    color: #ffffff;
+
+    border: 2px solid white;
+    border-radius: 5px;
+
+    width: clamp(35px, 4vw, 55px);
+    height: clamp(35px, 4vw, 55px);
+
+    font-weight: 900;
+    font-size: clamp(1.05rem, 2vw, 1.65rem);
+
+    z-index: 3;
+
+}
