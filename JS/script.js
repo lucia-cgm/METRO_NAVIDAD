@@ -136,6 +136,23 @@ if (reducirMovimiento) {
 
 
 // SECCIÓN - LÍNEA 3
+// PARTÍCULAS
+const contenedor = document.getElementById("particles-js");
+
+if (contenedor && typeof window.particlesJS !== "undefined") {
+
+    window.particlesJS.load(
+        "particles-js",
+        "./particlesjs-config.json",
+        function () {
+            console.log("Particles.js cargado correctamente");
+        }
+    );
+
+} else {
+    console.error("No se ha podido inicializar particles.js");
+}
+
 function initLinea3() {
     const h1 = document.getElementById("zoom"),
           velo = document.getElementById("velo"),
@@ -218,12 +235,7 @@ function initLinea3() {
         document.fonts.ready.then(() => ScrollTrigger.refresh());
     }
 
-    PARTICULAS
-    if (document.getElementById("particles-js")) {
-        particlesJS.load("particles-js", "assets/particles.json", function () {
-            console.log("callback - particles.js config loaded");
-        });
-    }
+
 }
 initLinea3();
 
