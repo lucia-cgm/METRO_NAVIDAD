@@ -267,4 +267,11 @@
         font-size: clamp(1rem, 1.5vw, 1.25rem);
         line-height: 1.25;
     }
+
+
+    /* SECCIÓN - LÍNEA 3 */
+    .titulo-stroke {
+        -webkit-text-stroke: 24px #e51830;
+        paint-order: stroke fill;
+    }
 }

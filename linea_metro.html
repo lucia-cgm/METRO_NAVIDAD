@@ -116,15 +116,17 @@
         <main>
             <section id="hero" class="relative isolate h-svh overflow-hidden bg-metro-rojo">
 
+                <!-- PARTÍCULAS -->
                 <div id="particles-js" class="absolute inset-0 z-0"></div>
 
                 <div class="pointer-events-none relative z-10 flex h-full items-center justify-center">
-                    <h1 id="zoom" class="font-titulo text-[clamp(3.5rem,14vw,8rem)] leading-none font-light whitespace-nowrap text-white uppercase">Línea 3</h1>
+                    <h1 id="zoom" class="titulo-stroke font-titulo text-[clamp(3.5rem,14vw,8rem)] leading-none font-light whitespace-nowrap text-white uppercase">Línea 3</h1>
                 </div>
 
                 <div id="velo" class="pointer-events-none absolute inset-0 z-20 bg-white [clip-path:circle(0)]"></div>
             </section>
 
+            
             <!-- MODELO 3D -->
             <section id="regalo" class="flex h-svh items-center justify-center bg-white text-3xl font-semibold text-neutral-800">
                 <model-viewer src="./assets/regalo.glb" alt="Regalo de la línea 3" camera-controls auto-rotate disable-zoom tone-mapping="neutral" exposure="0.7" shadow-intensity="1" touch-action="pan-y" class="block w-full h-[60svh]"></model-viewer>
@@ -320,12 +322,14 @@
         
         <!-- JS -->
         <script src="JS/particles.min.js"></script>
+        <script src="particlesjs-config.json"></script>
 
         <script src="js/jquery-3.7.1.min.js"></script>
         <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
         <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+
         <script src="JS/script.js"></script>  
 
     </body>
