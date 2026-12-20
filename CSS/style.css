@@ -1938,3 +1938,127 @@ sección inicio lineas de metro carrousel */
     z-index: 3;
 
 }
+
+
+
+
+
+
+
+/* seccion curiosidades */
+
+/* SECCIÓN - CURIOSIDADES */
+
+#curiosidades {
+    background-color: #ffffff;
+    color: #10286b;
+    scroll-margin-top: 90px;
+}
+
+/* CABECERA */
+
+#curiosidades .metro-titulo-seccion {
+    font-family: var(--font-rotulo, var(--font-titulo, Arial));
+    font-size: clamp(2.4rem, 5.2vw, 5.5rem);
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: -0.055em;
+    margin: 0;
+}
+
+#curiosidades .metro-kicker {
+    font-size: 0.79rem;
+    font-weight: 700;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+    margin-bottom: 1.1rem;
+}
+
+/* TARJETAS */
+
+#curiosidades .metro-curiosidad {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border: 1px solid rgba(16, 40, 107, 0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+/* RECUADROS DE IMAGEN */
+
+#curiosidades .metro-curiosidad-grafico {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-color: #dedede;
+    overflow: hidden;
+}
+
+/* IMÁGENES */
+
+#curiosidades .metro-curiosidad-grafico img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+/* TEXTOS DE LAS TARJETAS */
+
+#curiosidades .metro-curiosidad-texto {
+    flex: 1;
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+#curiosidades .metro-curiosidad-texto .metro-kicker {
+    color: #0038a8;
+    min-height: 2.3em;
+    margin: 0;
+}
+
+#curiosidades .metro-curiosidad-texto h3 {
+    font-family: var(--font-rotulo, Arial, sans-serif);
+    font-weight: 900;
+    font-size: clamp(1.5rem, 2.4vw, 2.4rem);
+    letter-spacing: -0.045em;
+    line-height: 1;
+    margin: 0.75rem 0 1rem;
+}
+
+#curiosidades .metro-curiosidad-texto p:not(.metro-kicker) {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* HOVER */
+
+@media (hover: hover) {
+
+    #curiosidades .metro-curiosidad:hover {
+        box-shadow: 0 12px 30px rgba(16, 40, 107, 0.12);
+    }
+
+    #curiosidades .metro-curiosidad:hover img {
+        transform: scale(1.06);
+    }
+
+}
+
+/* MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #curiosidades .metro-curiosidad,
+    #curiosidades .metro-curiosidad-grafico img {
+        transition: none;
+    }
+
+    #curiosidades .metro-curiosidad:hover img {
+        transform: none;
+    }
+
+}
