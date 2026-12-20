@@ -502,3 +502,1235 @@ initLinea3();
 
     document.fonts.ready.then(() => ScrollTrigger.refresh());
 })();
+
+
+function iniciarMarquesinaMetro() {
+    const marquesina = document.querySelector(".metro-marcas");
+    if (!marquesina || reducirMovimiento || typeof gsap === "undefined") return;
+
+    const pista = marquesina.querySelector(".metro-marcas-pista");
+    const grupo = marquesina.querySelector(".metro-marcas-grupo");
+    const boton = marquesina.querySelector(".metro-marcas-pausa");
+    const icono = boton?.querySelector("i");
+    const etiqueta = boton?.querySelector("span");
+    if (!pista || !grupo || !boton || !icono || !etiqueta) return;
+
+    // Dos grupos de idéntico ancho para que el bucle no tenga saltos.
+    const copia = grupo.cloneNode(true);
+    copia.setAttribute("aria-hidden", "true");
+    copia.querySelectorAll("img").forEach(img => img.alt = "");
+    pista.appendChild(copia);
+    marquesina.classList.add("metro-marcas-activa");
+
+    const animacion = gsap.to(pista, {
+        xPercent: -50,
+        duration: 32,
+        ease: "none",
+        repeat: -1,
+        paused: true
+    });
+
+    let pausada = false;
+    let visible = true;
+
+    function actualizar() {
+        animacion.paused(pausada || !visible);
+        boton.setAttribute("aria-pressed", String(pausada));
+        boton.setAttribute("aria-label", pausada ? "Continuar marquesina de logos" : "Pausar marquesina de logos");
+        etiqueta.textContent = pausada ? "Continuar" : "Pausar";
+        icono.classList.toggle("fa-play", pausada);
+        icono.classList.toggle("fa-pause", !pausada);
+    }
+
+    boton.hidden = false;
+    boton.addEventListener("click", () => {
+        pausada = !pausada;
+        actualizar();
+    });
+
+    // Ahorra recursos cuando no está en la pantalla.
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+            visible = entries[0].isIntersecting;
+            actualizar();
+        });
+        observer.observe(marquesina);
+    }
+    actualizar();
+}
+
+function animarFooterMetro() {
+    const footer = document.querySelector(".metro-footer");
+    if (!footer || reducirMovimiento || typeof gsap === "undefined") return;
+
+    const entrada = gsap.timeline({
+        scrollTrigger: {
+            trigger: footer,
+            start: "top 88%",
+            once: true
+        }
+    });
+
+    entrada.from(footer.querySelectorAll(".metro-footer-bloque"), {
+        y: 30,
+        opacity: 0,
+        duration: .8,
+        stagger: .18,
+        ease: "power3.out"
+    });
+
+    entrada.from(footer.querySelectorAll(".metro-footer-identidad > *"), {
+        y: 18,
+        opacity: 0,
+        duration: .6,
+        stagger: .12,
+        ease: "power2.out"
+    }, "-=.35");
+}
+
+iniciarMarquesinaMetro();
+animarFooterMetro();
+
+
+
+
+
+
+
+/* SCROLL HORIZONTAL */
+
+
+function animarPagina() {
+
+    const historia = document.querySelector("#historia");
+    const pista = document.querySelector(".historia-pista");
+
+    if (!historia || !pista) return;
+
+    const paneles = gsap.utils.toArray("#historia .panel");
+
+
+    /* CREAR BARRA DE RECORRIDO */
+
+    const recorridoMetro = document.createElement("div");
+
+    recorridoMetro.className = "metro-recorrido-home";
+    recorridoMetro.setAttribute("aria-hidden", "true");
+
+    recorridoMetro.innerHTML = `
+
+        <div class="metro-via">
+
+            <div class="metro-via-progreso"></div>
+
+        </div>
+
+        <div class="metro-estaciones"></div>
+
+    `;
+
+    historia.appendChild(recorridoMetro);
+
+
+    const estaciones = recorridoMetro.querySelector(
+        ".metro-estaciones"
+    );
+
+    const barraProgreso = recorridoMetro.querySelector(
+        ".metro-via-progreso"
+    );
+
+
+    /* CREAR LAS PARADAS */
+
+    paneles.forEach(function (panel) {
+
+        const titulo = panel.querySelector(".panel-ano");
+
+        const estacion = document.createElement("div");
+
+        estacion.className = "metro-estacion";
+
+        const punto = document.createElement("span");
+        punto.className = "metro-punto";
+
+        const nombre = document.createElement("span");
+        nombre.textContent = titulo.textContent.trim();
+
+        estacion.appendChild(punto);
+        estacion.appendChild(nombre);
+
+        estaciones.appendChild(estacion);
+
+    });
+
+
+    const puntos = recorridoMetro.querySelectorAll(
+        ".metro-estacion"
+    );
+
+
+    /* ACTUALIZAR BARRA */
+
+    function actualizarRecorrido(progreso) {
+
+        gsap.set(barraProgreso, {
+            scaleX: progreso
+        });
+
+        const estacionActual = Math.round(
+            progreso * (paneles.length - 1)
+        );
+
+        puntos.forEach(function (punto, indice) {
+
+            punto.classList.toggle(
+                "activa",
+                indice === estacionActual
+            );
+
+            punto.classList.toggle(
+                "recorrida",
+                indice < estacionActual
+            );
+
+        });
+
+    }
+
+    actualizarRecorrido(0);
+
+
+    /* =========================================
+    /* SCROLL HORIZONTAL */
+
+    const mm = gsap.matchMedia();
+
+    mm.add(
+        "(min-width: 1000px) and (min-height: 700px)",
+        function () {
+
+            historia.classList.add("metro-horizontal");
+
+            function recorrido() {
+
+                return Math.max(
+                    0,
+                    pista.scrollWidth - window.innerWidth
+                );
+
+            }
+
+            const horizontal = gsap.to(pista, {
+
+                x: function () {
+                    return -recorrido();
+                },
+
+                ease: "none",
+
+                onUpdate: function () {
+
+                    actualizarRecorrido(this.progress());
+
+                },
+
+                scrollTrigger: {
+
+                    trigger: "#historia",
+                    start: "top top",
+
+                    end: function () {
+                        return "+=" + recorrido();
+                    },
+
+                    pin: true,
+                    scrub: 1,
+                    invalidateOnRefresh: true,
+                    markers: verMarcadores
+
+                }
+
+            });
+
+
+            /* VUESTRA ANIMACIÓN ORIGINAL DEL TEXTO */
+
+            gsap.utils.toArray(".panel-ano")
+                .forEach(function (ano) {
+
+                    gsap.from(ano, {
+
+                        scale: 0.5,
+                        autoAlpha: 0,
+                        ease: "none",
+
+                        scrollTrigger: {
+
+                            trigger: ano,
+                            containerAnimation: horizontal,
+                            start: "left 85%",
+                            end: "left 45%",
+                            scrub: true
+
+                        }
+
+                    });
+
+                });
+
+
+            return function () {
+
+                historia.classList.remove("metro-horizontal");
+
+            };
+
+        }
+    );
+
+    document.fonts.ready.then(function () {
+
+        ScrollTrigger.refresh();
+
+    });
+
+}
+
+
+
+
+
+
+
+
+
+/* =========================================
+   RECUERDOS */
+
+function animarRecuerdos() {
+
+    const recuerdos = document.querySelector("#recuerdos");
+
+    if (!recuerdos || reducirMovimiento) return;
+
+
+    /* ENTRADA DE LOS TEXTOS */
+
+    gsap.from(".metro-recuerdos-encabezado > *", {
+
+        y: 45,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.17,
+        ease: "power3.out",
+
+        scrollTrigger: {
+
+            trigger: ".metro-recuerdos-encabezado",
+            start: "top 85%",
+            once: true
+
+        }
+
+    });
+
+
+    /* CONTADORES ANIMADOS */
+
+    document.querySelectorAll("[data-metro-count]")
+        .forEach(function (numero) {
+
+            const dato = {
+                valor: 0
+            };
+
+            const final = Number(
+                numero.dataset.metroCount
+            );
+
+            gsap.to(dato, {
+
+                valor: final,
+                duration: 1.4,
+                ease: "power2.out",
+
+                onUpdate: function () {
+
+                    numero.textContent = Math.round(
+                        dato.valor
+                    );
+
+                },
+
+                scrollTrigger: {
+
+                    trigger: numero,
+                    start: "top 90%",
+                    once: true
+
+                }
+
+            });
+
+        });
+
+
+    /* ANIMACIÓN DEL TRAZADO */
+
+    const mm = gsap.matchMedia();
+
+    function animarTrazado(eje) {
+
+        const timeline = gsap.timeline({
+
+            scrollTrigger: {
+
+                trigger: ".metro-origen-mapa",
+                start: "top 88%",
+                end: "center 45%",
+                scrub: 0.8
+
+            }
+
+        });
+
+        timeline.fromTo(
+
+            ".metro-trazado-progreso",
+
+            {
+                [eje]: 0
+            },
+
+            {
+                [eje]: 1,
+                duration: 1,
+                ease: "none"
+            },
+
+            0
+
+        );
+
+        timeline.from(".metro-trazado-punto", {
+
+            scale: 0.3,
+            opacity: 0.35,
+            duration: 0.12,
+            stagger: 0.12,
+            ease: "power2.out"
+
+        }, 0);
+
+    }
+
+
+    /* ORDENADOR */
+
+    mm.add("(min-width: 768px)", function () {
+
+        animarTrazado("scaleX");
+
+    });
+
+
+    /* MÓVIL */
+
+    mm.add("(max-width: 767px)", function () {
+
+        animarTrazado("scaleY");
+
+    });
+
+}
+
+animarRecuerdos();
+
+
+
+
+
+/* CAMBIOS EN EL HERO     */ 
+
+/* =========================================
+   HERO — ANIMACIONES GSAP
+========================================= */
+
+function animarHeroMetro() {
+
+    const inicio = document.querySelector("#inicio");
+
+    if (!inicio || reducirMovimiento) return;
+
+
+    const titulo = inicio.querySelector(
+        ".metro-hero-titulo"
+    );
+
+    const subtitulo = inicio.querySelector("p");
+
+    const flecha = inicio.querySelector(
+        ".metro-hero-flecha"
+    );
+
+    const letras = inicio.querySelectorAll(
+        ".metro-hero-letra > span"
+    );
+
+    if (!titulo || !subtitulo || !flecha || !letras.length) {
+        return;
+    }
+
+
+    /* =====================================
+       01. ENTRADA DEL TÍTULO
+    ===================================== */
+
+    const entrada = gsap.timeline();
+
+
+    entrada.fromTo(letras, {
+
+        yPercent: 115,
+        opacity: 0
+
+    }, {
+
+        yPercent: 0,
+        opacity: 1,
+        duration: 1.05,
+        stagger: 0.12,
+        ease: "power4.out"
+
+    });
+
+
+    /* APARICIÓN DEL CLAIM */
+
+    entrada.from(subtitulo, {
+
+        y: 25,
+        opacity: 0,
+        duration: 0.75,
+        ease: "power3.out"
+
+    }, "-=0.6");
+
+
+    /* APARICIÓN DE LA FLECHA */
+
+    entrada.from(flecha, {
+
+        scale: 0.7,
+        opacity: 0,
+        duration: 0.55,
+        ease: "back.out(1.5)"
+
+    }, "-=0.2");
+
+
+    /* MOVIMIENTO DE LA FLECHA */
+
+    entrada.to(flecha, {
+
+        y: 8,
+        duration: 0.85,
+        repeat: 3,
+        yoyo: true,
+        ease: "sine.inOut"
+
+    });
+
+
+    /* =====================================
+       02. INTERACCIÓN CON EL TEXTO
+    ===================================== */
+
+    const mm = gsap.matchMedia();
+
+    mm.add(
+        "(hover: hover) and (pointer: fine)",
+        function () {
+
+            const manejadores = [];
+
+            inicio.querySelectorAll(".metro-hero-letra")
+                .forEach(function (letra, indice) {
+
+                    function entrar() {
+
+                        gsap.to(letra, {
+
+                            y: -9,
+                            rotation: indice % 2 ? 3 : -3,
+
+                            duration: 0.3,
+                            ease: "power2.out",
+                            overwrite: "auto"
+
+                        });
+
+                    }
+
+
+                    function salir() {
+
+                        gsap.to(letra, {
+
+                            y: 0,
+                            rotation: 0,
+
+                            duration: 0.55,
+                            ease: "back.out(1.4)",
+                            overwrite: "auto"
+
+                        });
+
+                    }
+
+
+                    letra.addEventListener(
+                        "pointerenter",
+                        entrar
+                    );
+
+                    letra.addEventListener(
+                        "pointerleave",
+                        salir
+                    );
+
+                    manejadores.push({
+                        letra,
+                        entrar,
+                        salir
+                    });
+
+                });
+
+
+            return function () {
+
+                manejadores.forEach(function (elemento) {
+
+                    elemento.letra.removeEventListener(
+                        "pointerenter",
+                        elemento.entrar
+                    );
+
+                    elemento.letra.removeEventListener(
+                        "pointerleave",
+                        elemento.salir
+                    );
+
+                    gsap.set(elemento.letra, {
+                        clearProps: "transform"
+                    });
+
+                });
+
+            };
+
+        }
+    );
+
+
+    /* =====================================
+       03. ANIMACIÓN AL HACER SCROLL
+    ===================================== */
+
+    gsap.to(titulo, {
+
+        yPercent: -25,
+        opacity: 0.4,
+        ease: "none",
+
+        scrollTrigger: {
+
+            trigger: inicio,
+            start: "top top",
+            end: "bottom top",
+            scrub: 1.2
+
+        }
+
+    });
+
+
+    /* PARALLAX DE LA IMAGEN DE FONDO */
+
+    gsap.to(inicio, {
+
+        backgroundPosition: "50% 70%",
+        ease: "none",
+
+        scrollTrigger: {
+
+            trigger: inicio,
+            start: "top top",
+            end: "bottom top",
+            scrub: 1.5
+
+        }
+
+    });
+
+}
+
+
+/* INICIAR ANIMACIONES DEL HERO */
+
+animarHeroMetro();
+
+
+
+
+/* seccion lineas despues de hero */ 
+
+/* =========================================
+   CARRUSEL — ELIGE TU LÍNEA
+========================================= */
+
+function iniciarCarruselLineas() {
+
+    const carrusel = document.querySelector(
+        ".metro-carrusel-lineas"
+    );
+
+    if (!carrusel) return;
+
+
+    /* INFORMACIÓN DE LAS LÍNEAS */
+
+    const lineas = [
+
+        {
+            numero: "1",
+            color: "#009add",
+            texto: "#07152d",
+            nombreColor: "Azul claro",
+            origen: "Pinar de Chamartín",
+            destino: "Valdecarros"
+        },
+
+        {
+            numero: "2",
+            color: "#e51830",
+            texto: "#ffffff",
+            nombreColor: "Rojo",
+            origen: "Las Rosas",
+            destino: "Cuatro Caminos"
+        },
+
+        {
+            numero: "3",
+            color: "#ffe114",
+            texto: "#10286b",
+            nombreColor: "Amarillo",
+            origen: "El Casar",
+            destino: "Moncloa"
+        },
+
+        {
+            numero: "4",
+            color: "#a86b32",
+            texto: "#ffffff",
+            nombreColor: "Marrón",
+            origen: "Argüelles",
+            destino: "Pinar de Chamartín"
+        },
+
+        {
+            numero: "5",
+            color: "#83b81a",
+            texto: "#10286b",
+            nombreColor: "Verde",
+            origen: "Alameda de Osuna",
+            destino: "Casa de Campo"
+        },
+
+        {
+            numero: "6",
+            color: "#9da1a7",
+            texto: "#10286b",
+            nombreColor: "Gris",
+            origen: "Circular",
+            circular: true
+        },
+
+        {
+            numero: "7",
+            color: "#f07824",
+            texto: "#10286b",
+            nombreColor: "Naranja",
+            origen: "Hospital del Henares",
+            destino: "Pitis"
+        },
+
+        {
+            numero: "8",
+            color: "#e782b5",
+            texto: "#10286b",
+            nombreColor: "Rosa",
+            origen: "Nuevos Ministerios",
+            destino: "Aeropuerto T4"
+        },
+
+        {
+            numero: "9",
+            color: "#8d3293",
+            texto: "#ffffff",
+            nombreColor: "Morado",
+            origen: "Paco de Lucía",
+            destino: "Arganda del Rey"
+        },
+
+        {
+            numero: "10",
+            color: "#0038a8",
+            texto: "#ffffff",
+            nombreColor: "Azul oscuro",
+            origen: "Hospital Infanta Sofía",
+            destino: "Puerta del Sur"
+        },
+
+        {
+            numero: "11",
+            color: "#00834b",
+            texto: "#ffffff",
+            nombreColor: "Verde oscuro",
+            origen: "Plaza Elíptica",
+            destino: "La Fortuna"
+        },
+
+        {
+            numero: "12",
+            color: "#a6a122",
+            texto: "#10286b",
+            nombreColor: "Ocre",
+            origen: "MetroSur",
+            circular: true
+        },
+
+        {
+            numero: "R",
+            color: "#ffffff",
+            texto: "#10286b",
+            nombreColor: "Ramal",
+            origen: "Ópera",
+            destino: "Príncipe Pío"
+        }
+
+    ];
+
+
+    /* ELEMENTOS DEL HTML */
+
+    const pista = carrusel.querySelector(
+        ".metro-carrusel-pista"
+    );
+
+    const selectores = carrusel.querySelector(
+        ".metro-lineas-selectores"
+    );
+
+    const ventana = carrusel.querySelector(
+        ".metro-carrusel-ventana"
+    );
+
+    const contador = carrusel.querySelector(
+        ".metro-carrusel-numero"
+    );
+
+    const anterior = carrusel.querySelector(
+        "[data-metro-prev]"
+    );
+
+    const siguiente = carrusel.querySelector(
+        "[data-metro-next]"
+    );
+
+
+    /* =====================================
+       GENERAR TARJETAS Y BOTONES
+    ===================================== */
+
+    lineas.forEach(function (linea, indice) {
+
+        const nombre = linea.numero === "R"
+            ? "Ramal"
+            : "Línea " + linea.numero;
+
+
+        let recorrido;
+
+
+        /* LÍNEAS CIRCULARES */
+
+        if (linea.circular) {
+
+            recorrido = `
+
+                <div class="metro-linea-anillo"
+                    aria-hidden="true">
+
+                    <span></span>
+
+                </div>
+
+                <div class="metro-linea-terminales">
+
+                    <strong>${linea.origen}</strong>
+
+                    <span>Recorrido circular</span>
+
+                </div>
+
+            `;
+
+        } else {
+
+            /* LÍNEAS CON DOS EXTREMOS */
+
+            recorrido = `
+
+                <div class="metro-linea-trayecto"
+                    aria-hidden="true">
+
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+
+                </div>
+
+                <div class="metro-linea-terminales">
+
+                    <strong>${linea.origen}</strong>
+
+                    <strong>${linea.destino}</strong>
+
+                </div>
+
+            `;
+
+        }
+
+
+        const ramal = linea.numero === "R"
+            ? "metro-linea-ramal"
+            : "";
+
+
+        /* CREAR TARJETA */
+
+        pista.insertAdjacentHTML("beforeend", `
+
+            <article
+                class="metro-linea-card ${ramal}"
+                aria-label="${nombre}"
+                style="
+                    --linea-color: ${linea.color};
+                    --linea-texto: ${linea.texto};
+                ">
+
+                <div class="metro-linea-marca">
+
+                    <span class="metro-linea-marca-etiqueta">
+
+                        ${nombre}
+
+                    </span>
+
+                    <span class="metro-linea-numero">
+
+                        ${linea.numero}
+
+                    </span>
+
+                    <span class="metro-linea-marca-color">
+
+                        ${linea.nombreColor}
+
+                    </span>
+
+                </div>
+
+                <div class="metro-linea-info">
+
+                    <div class="metro-linea-cabecera">
+
+                        <span class="metro-linea-caption">
+                            Red de Metro
+                        </span>
+
+                        <h3>${nombre}</h3>
+
+                    </div>
+
+                    <div class="metro-linea-esquema">
+
+                        ${recorrido}
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        `);
+
+
+        /* CREAR BOTÓN */
+
+        selectores.insertAdjacentHTML("beforeend", `
+
+            <button type="button"
+                class="metro-linea-selector ${ramal}"
+                data-indice="${indice}"
+                aria-label="Mostrar ${nombre}"
+                style="
+                    --linea-color: ${linea.color};
+                    --linea-texto: ${linea.texto};
+                ">
+
+                ${linea.numero}
+
+            </button>
+
+        `);
+
+    });
+
+
+    const tarjetas = pista.querySelectorAll(
+        ".metro-linea-card"
+    );
+
+    const botones = selectores.querySelectorAll(
+        ".metro-linea-selector"
+    );
+
+    let actual = 0;
+
+
+    /* =====================================
+       CAMBIAR DE LÍNEA CON GSAP
+    ===================================== */
+
+    function mostrarLinea(indice, animar = true) {
+
+        const previa = actual;
+
+        actual = (
+            indice + lineas.length
+        ) % lineas.length;
+
+
+        const desplazamiento = -100 * actual;
+
+        const salto = Math.abs(previa - actual);
+
+
+        if (!reducirMovimiento && animar) {
+
+            gsap.killTweensOf(pista);
+            gsap.killTweensOf(tarjetas);
+
+            gsap.set(tarjetas, {
+                opacity: 1
+            });
+
+
+            /* SI SE ELIGE UNA LÍNEA LEJANA */
+
+            if (salto > 1) {
+
+                gsap.set(pista, {
+                    xPercent: desplazamiento
+                });
+
+                gsap.fromTo(tarjetas[actual], {
+
+                    opacity: 0.35
+
+                }, {
+
+                    opacity: 1,
+                    duration: 0.45,
+                    ease: "power2.out"
+
+                });
+
+            } else {
+
+                /* DESPLAZAMIENTO ENTRE TARJETAS */
+
+                gsap.to(pista, {
+
+                    xPercent: desplazamiento,
+                    duration: 0.7,
+                    ease: "power3.inOut",
+                    overwrite: true
+
+                });
+
+            }
+
+        } else {
+
+            gsap.set(pista, {
+
+                xPercent: desplazamiento
+
+            });
+
+        }
+
+
+        /* ACTUALIZAR BOTONES */
+
+        botones.forEach(function (boton, i) {
+
+            if (i === actual) {
+
+                boton.setAttribute(
+                    "aria-current",
+                    "true"
+                );
+
+            } else {
+
+                boton.removeAttribute(
+                    "aria-current"
+                );
+
+            }
+
+        });
+
+
+        /* MOSTRAR SOLO LA TARJETA ACTIVA A LECTORES DE PANTALLA */
+
+        tarjetas.forEach(function (tarjeta, i) {
+
+            tarjeta.setAttribute(
+                "aria-hidden",
+                String(i !== actual)
+            );
+
+        });
+
+
+        /* ACTUALIZAR CONTADOR */
+
+        contador.textContent =
+
+            String(actual + 1).padStart(2, "0")
+
+            + " / " +
+
+            String(lineas.length).padStart(2, "0");
+
+    }
+
+
+    /* =====================================
+       BOTONES ANTERIOR Y SIGUIENTE
+    ===================================== */
+
+    anterior.addEventListener("click", function () {
+
+        mostrarLinea(actual - 1);
+
+    });
+
+
+    siguiente.addEventListener("click", function () {
+
+        mostrarLinea(actual + 1);
+
+    });
+
+
+    /* SELECTORES DE NÚMERO */
+
+    botones.forEach(function (boton, indice) {
+
+        boton.addEventListener("click", function () {
+
+            mostrarLinea(indice);
+
+        });
+
+    });
+
+
+    /* NAVEGACIÓN CON TECLADO */
+
+    ventana.addEventListener("keydown", function (evento) {
+
+        if (evento.key === "ArrowRight") {
+
+            evento.preventDefault();
+
+            mostrarLinea(actual + 1);
+
+        }
+
+        if (evento.key === "ArrowLeft") {
+
+            evento.preventDefault();
+
+            mostrarLinea(actual - 1);
+
+        }
+
+    });
+
+
+    /* DESLIZAMIENTO TÁCTIL EN MÓVIL */
+
+    let inicioToque = null;
+
+    ventana.addEventListener("touchstart", function (evento) {
+
+        inicioToque = evento.changedTouches[0].clientX;
+
+    }, { passive: true });
+
+
+    ventana.addEventListener("touchend", function (evento) {
+
+        if (inicioToque === null) return;
+
+        const diferencia =
+
+            evento.changedTouches[0].clientX - inicioToque;
+
+        if (Math.abs(diferencia) > 55) {
+
+            mostrarLinea(
+
+                actual + (diferencia < 0 ? 1 : -1)
+
+            );
+
+        }
+
+        inicioToque = null;
+
+    }, { passive: true });
+
+
+    /* MOSTRAR LA PRIMERA LÍNEA SIN ANIMACIÓN */
+
+    mostrarLinea(0, false);
+
+}
+
+
+/* INICIAR CARRUSEL */
+
+iniciarCarruselLineas();
