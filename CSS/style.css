@@ -441,3 +441,1484 @@
     overflow-x: hidden;
     scroll-snap-type: none;
 }
+
+/* SCROLL HORIZONTAL */
+
+/* =========================================
+   HOME — SCROLL HORIZONTAL
+========================================= */
+
+#historia {
+    position: relative;
+    height: auto;
+    overflow: visible;
+    scroll-snap-type: none;
+}
+
+#historia .historia-pista {
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+}
+
+#historia .panel {
+    width: 100%;
+    height: auto;
+    min-height: 60vh;
+}
+
+/* COLORES DE LOS PANELES */
+
+#historia .panel:nth-child(1) {
+    background: #f5f7fb;
+    color: #10286b;
+}
+
+#historia .panel:nth-child(2) {
+    background: #0038a8;
+    color: white;
+}
+
+#historia .panel:nth-child(3) {
+    background: #10286b;
+    color: white;
+}
+
+#historia .panel-ano {
+    color: inherit;
+}
+
+/* ACTIVAR SCROLL HORIZONTAL */
+
+#historia.metro-horizontal {
+    height: 100svh;
+    overflow: hidden;
+}
+
+#historia.metro-horizontal .historia-pista {
+    flex-direction: row;
+    width: max-content;
+    height: 100%;
+}
+
+#historia.metro-horizontal .panel {
+    flex: 0 0 100vw;
+    width: 100vw;
+    height: 100%;
+}
+
+
+/* =========================================
+   BARRA INFERIOR DE PARADAS
+========================================= */
+
+.metro-recorrido-home {
+    display: none;
+    position: absolute;
+    z-index: 5;
+    bottom: 0.45rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(700px, 85%);
+    background: #10286b;
+    border: 1px solid #ffffff20;
+    border-radius: 12px;
+    padding: 12px 20px;
+    color: white;
+}
+
+#historia.metro-horizontal .metro-recorrido-home {
+    display: block;
+}
+
+.metro-via {
+    position: absolute;
+    top: 17px;
+    left: 26px;
+    right: 26px;
+    height: 4px;
+    background: #ffffff40;
+}
+
+.metro-via-progreso {
+    width: 100%;
+    height: 100%;
+    background: #e51830;
+    border-radius: 10px;
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+.metro-estaciones {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+}
+
+.metro-estacion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.75rem;
+    color: #ffffff85;
+}
+
+.metro-estacion:first-child {
+    align-items: flex-start;
+}
+
+.metro-estacion:last-child {
+    align-items: flex-end;
+}
+
+.metro-punto {
+    width: 14px;
+    height: 14px;
+    background: white;
+    border: 3px solid #8292bc;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.metro-estacion.activa,
+.metro-estacion.recorrida {
+    color: white;
+}
+
+.metro-estacion.activa .metro-punto {
+    border-color: #e51830;
+    box-shadow: 0 0 0 5px #e5183040;
+}
+
+.metro-estacion.recorrida .metro-punto {
+    border-color: #e51830;
+}
+
+
+/* =========================================
+   RECUERDOS — PRIMERA LÍNEA
+========================================= */
+
+#recuerdos {
+    background: #10286b;
+    color: white;
+    scroll-margin-top: 90px;
+}
+
+#recuerdos .metro-titulo-seccion {
+    font-family: var(--font-rotulo, var(--font-titulo, Arial));
+    font-size: clamp(2.4rem, 5.2vw, 5.5rem);
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: -0.055em;
+}
+
+#recuerdos .metro-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #d3defa;
+    font-size: 0.79rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 1.1rem;
+}
+
+#recuerdos .metro-distintivo {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    background: #009add;
+    color: white;
+    font-weight: 900;
+    border-radius: 3px;
+}
+
+#recuerdos .metro-texto-seccion {
+    font-size: clamp(1rem, 1.6vw, 1.3rem);
+    line-height: 1.55;
+}
+
+/* CIFRAS */
+
+.metro-origen-cifras {
+    border-top: 1px solid #ffffff44;
+    border-bottom: 1px solid #ffffff44;
+    padding: 1.7rem 0;
+}
+
+.metro-cifra {
+    display: flex;
+    flex-direction: column;
+}
+
+.metro-cifra strong {
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.95;
+    font-weight: 900;
+    letter-spacing: -0.08em;
+    font-variant-numeric: tabular-nums;
+}
+
+.metro-cifra small {
+    font-size: 0.35em;
+}
+
+.metro-cifra > span {
+    margin-top: 0.8rem;
+    color: #d3defa;
+}
+
+/* MAPA DEL TRAZADO ORIGINAL */
+
+.metro-origen-mapa {
+    padding: clamp(1.3rem, 3vw, 2.4rem);
+    border: 1px solid #ffffff30;
+    border-radius: 10px;
+}
+
+.metro-trazado {
+    position: relative;
+}
+
+.metro-trazado-via {
+    position: absolute;
+    top: 9px;
+    left: 6.25%;
+    right: 6.25%;
+    height: 5px;
+    background: #ffffff35;
+    border-radius: 6px;
+}
+
+.metro-trazado-progreso {
+    width: 100%;
+    height: 100%;
+    background: #009add;
+    border-radius: 6px;
+    transform-origin: left center;
+}
+
+.metro-trazado-paradas {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+    padding: 0;
+    list-style: none;
+}
+
+.metro-trazado-paradas li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    text-align: center;
+    font-size: clamp(0.65rem, 1.1vw, 0.9rem);
+    line-height: 1.2;
+}
+
+.metro-trazado-punto {
+    width: 23px;
+    height: 23px;
+    border: 4px solid #009add;
+    background: white;
+    border-radius: 50%;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .metro-trazado-via {
+        left: 9px;
+        top: 11px;
+        bottom: 11px;
+        width: 5px;
+        height: auto;
+        right: auto;
+    }
+
+    .metro-trazado-progreso {
+        transform-origin: top center;
+    }
+
+    .metro-trazado-paradas {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .metro-trazado-paradas li {
+        flex-direction: row;
+        text-align: left;
+        font-size: 0.95rem;
+    }
+
+    .metro-trazado-punto {
+        flex-shrink: 0;
+    }
+
+}
+
+
+
+
+/* FOOTER*/
+
+/* MARQUESINA: los logos oficiales en positivo necesitan fondo blanco. */
+.metro-marcas {
+    background: #fff;
+    color: #10286b;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid #e51830;
+}
+.metro-marcas-ventana {
+    overflow-x: auto;
+}
+.metro-marcas.metro-marcas-activa .metro-marcas-ventana {
+    overflow: hidden;
+}
+.metro-marcas-pista {
+    display: flex;
+    width: max-content;
+}
+.metro-marcas-grupo {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    min-width: 100vw;
+    flex-shrink: 0;
+    gap: clamp(2.5rem, 7vw, 7rem);
+    padding: 1.65rem 3rem 2.35rem;
+}
+.metro-marcas-logo {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 180px;
+    height: 83px;
+}
+.metro-marcas-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+.marca-comunidad { width: 92px; }
+.marca-comunidad img { max-height: 76px; }
+.marca-consorcio { width: 205px; }
+.marca-consorcio img { max-height: 79px; }
+.marca-excelente { width: 190px; }
+.marca-excelente img { max-height: 74px; }
+.marca-metro { width: 135px; }
+.marca-metro img { max-height: 76px; }
+
+.metro-marcas-pausa {
+    position: absolute;
+    z-index: 3;
+    bottom: .45rem;
+    right: .6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .25rem .55rem;
+    cursor: pointer;
+    background: #f5f7fb;
+    border: 1px solid #10286b22;
+    color: #10286b;
+    font-size: .73rem;
+    line-height: 1.2;
+    border-radius: 4px;
+}
+.metro-marcas-pausa[hidden] { display: none; }
+.metro-marcas-pausa:hover { background: #e8edf7; }
+.metro-marcas-pausa:focus-visible { outline: 2px solid #e51830; outline-offset: 3px; }
+
+/* FOOTER moderno sobre azul oscuro, con información en primer plano. */
+.metro-footer {
+    background: var(--home-azul, #10286b);
+    color: #fff;
+    overflow: hidden;
+}
+.metro-footer-principal {
+    padding-bottom: 3.2rem;
+    border-bottom: 1px solid #ffffff36;
+}
+.metro-footer-bloque {
+    min-width: 0;
+}
+.metro-footer-etiqueta {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    color: #d3defa;
+    text-transform: uppercase;
+    font-size: .78rem;
+    letter-spacing: .085em;
+    font-weight: 700;
+    margin: 0 0 1.2rem;
+}
+.metro-footer-etiqueta i {
+    color: #fff;
+    font-size: 1.2rem;
+}
+.metro-footer-telefono {
+    display: inline-block;
+    width: fit-content;
+    margin: 0 0 1rem;
+    color: #fff;
+    font-size: clamp(2.7rem, 5.3vw, 4.7rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -.055em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.metro-footer-telefono:hover { color: #d3defa; }
+.metro-footer-contacto a,
+.metro-footer-enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1.4;
+    transition: color .2s ease;
+}
+.metro-footer-contacto a i,
+.metro-footer-enlace i {
+    font-size: .95em;
+    transition: transform .2s ease;
+}
+.metro-footer-contacto a:hover,
+.metro-footer-enlace:hover { color: #d3defa; text-decoration: underline; }
+.metro-footer-enlace:hover i { transform: translateX(4px); }
+.metro-footer-oficinas h2 {
+    margin: 0 0 .75rem;
+    font-size: clamp(1.7rem, 3.6vw, 3.3rem);
+    font-weight: 900;
+    letter-spacing: -.045em;
+    line-height: 1;
+}
+.metro-footer-oficinas > p:not(.metro-footer-etiqueta) {
+    max-width: 32rem;
+    color: #d3defa;
+    font-size: 1rem;
+    line-height: 1.55;
+    margin-bottom: 1.1rem;
+}
+.metro-footer-identidad {
+    padding: 2.4rem 0;
+    border-bottom: 1px solid #ffffff36;
+}
+.metro-footer-logo {
+    display: inline-grid;
+    place-items: center;
+    width: 125px;
+    height: 78px;
+    background: #fff;
+    border-radius: 7px;
+    flex-shrink: 0;
+}
+.metro-footer-logo img {
+    width: 112px;
+    height: 70px;
+    object-fit: contain;
+}
+.metro-footer-redes a,
+.metro-footer-arriba {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    color: white;
+    background: transparent;
+    border: 1px solid #ffffff60;
+    border-radius: 50%;
+    font-size: 1.15rem;
+    text-decoration: none;
+    transition: background .25s, border-color .25s, transform .25s;
+}
+.metro-footer-redes a:hover,
+.metro-footer-arriba:hover {
+    background: #e51830;
+    border-color: #e51830;
+    transform: translateY(-4px);
+}
+.metro-footer-arriba {
+    border-color: white;
+}
+.metro-footer-legal {
+    margin-top: 1.65rem;
+    color: #d3defa;
+    font-size: .82rem;
+}
+.metro-footer-legal a {
+    color: inherit;
+    text-decoration: none;
+}
+.metro-footer-legal a:hover { color: white; text-decoration: underline; }
+.metro-footer a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+    .metro-marcas-grupo { gap: 2rem; padding: 1.3rem 1.5rem 2rem; }
+    .metro-marcas-logo { height: 66px; }
+    .marca-comunidad { width: 72px; }
+    .marca-consorcio { width: 162px; }
+    .marca-excelente { width: 156px; }
+    .marca-metro { width: 105px; }
+    .metro-marcas-logo img { max-height: 64px; }
+    .metro-footer-principal { padding-bottom: 2.3rem; }
+    .metro-footer-identidad { padding-block: 1.8rem; }
+    .metro-footer-redes a, .metro-footer-arriba { width: 42px; height: 42px; font-size: 1rem; }
+    .metro-footer-telefono { font-size: clamp(2.3rem, 10vw, 3.4rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .metro-footer a, .metro-footer a i, .metro-marcas-pausa {
+        transition: none;
+    }
+}
+
+
+
+/* CAMBIOS EN EL HERO */
+
+/* =========================================
+   HERO — METRO DE MADRID
+========================================= */
+
+#inicio {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+
+/* OSCURECER LIGERAMENTE EL FONDO */
+
+#inicio::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        #07152d87 8%,
+        #07152d38 58%,
+        #07152d58 100%
+    );
+}
+
+
+/* CONTENIDO EN PRIMER PLANO */
+
+#inicio .metro-hero-titulo,
+#inicio > p,
+#inicio .metro-hero-flecha {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* TÍTULO METRO */
+
+#inicio .metro-hero-titulo {
+
+    display: inline-flex;
+    justify-content: center;
+
+    font-size: clamp(4.5rem, 15vw, 14rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.075em;
+
+    white-space: nowrap;
+    margin-inline: auto;
+    max-width: 100%;
+
+}
+
+
+/* LETRAS INDIVIDUALES */
+
+.metro-hero-letra {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    padding: 0.07em 0.012em 0.06em;
+    color: white;
+    transition: color 0.22s ease;
+}
+
+.metro-hero-letra > span {
+    display: block;
+}
+
+
+/* COLORES DE LAS LETRAS AL PASAR EL RATÓN */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .metro-hero-letra:nth-child(1):hover {
+        color: #009add;
+    }
+
+    .metro-hero-letra:nth-child(2):hover {
+        color: #e51830;
+    }
+
+    .metro-hero-letra:nth-child(3):hover {
+        color: #ffe114;
+    }
+
+    .metro-hero-letra:nth-child(4):hover {
+        color: #83b81a;
+    }
+
+    .metro-hero-letra:nth-child(5):hover {
+        color: #e782b5;
+    }
+
+}
+
+
+/* =========================================
+   LÍNEAS DECORATIVAS ESTÁTICAS
+========================================= */
+
+.metro-hero-red {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.metro-hero-ruta {
+    position: absolute;
+    --trazo: 7px;
+    color: var(--color-ruta);
+    filter: drop-shadow(0 3px 4px #07152d40);
+}
+
+
+/* LÍNEA 1 */
+
+.ruta-hero-1 {
+
+    --color-ruta: #009add;
+
+    top: 16%;
+    left: -4%;
+
+    width: 39%;
+    height: 15%;
+
+    border-bottom: var(--trazo) solid currentColor;
+    border-right: var(--trazo) solid currentColor;
+    border-bottom-right-radius: 35px;
+
+}
+
+
+/* LÍNEA 2 */
+
+.ruta-hero-2 {
+
+    --color-ruta: #e51830;
+
+    bottom: 11%;
+    right: -5%;
+
+    width: 36%;
+    height: 17%;
+
+    border-top: var(--trazo) solid currentColor;
+    border-left: var(--trazo) solid currentColor;
+    border-top-left-radius: 35px;
+
+}
+
+
+/* LÍNEA 3 */
+
+.ruta-hero-3 {
+
+    --color-ruta: #ffe114;
+
+    top: 12%;
+    right: 6%;
+
+    width: 19%;
+    height: 11%;
+
+    border-left: var(--trazo) solid currentColor;
+    border-bottom: var(--trazo) solid currentColor;
+    border-bottom-left-radius: 28px;
+
+}
+
+
+/* PUNTOS DE LAS ESTACIONES */
+
+.metro-hero-parada {
+    position: absolute;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    border: 5px solid currentColor;
+    background: white;
+}
+
+.ruta-hero-1 .parada-inicio {
+    left: 30%;
+    bottom: -14px;
+}
+
+.ruta-hero-1 .parada-final {
+    right: -14px;
+    top: -4px;
+}
+
+.ruta-hero-2 .parada-inicio {
+    right: 25%;
+    top: -14px;
+}
+
+.ruta-hero-2 .parada-final {
+    left: -14px;
+    bottom: -4px;
+}
+
+.ruta-hero-3 .parada-inicio {
+    left: -14px;
+    top: -4px;
+}
+
+.ruta-hero-3 .parada-final {
+    right: -8px;
+    bottom: -14px;
+}
+
+
+/* NÚMEROS DE LAS LÍNEAS */
+
+.metro-hero-numero {
+
+    position: absolute;
+
+    display: grid;
+    place-items: center;
+
+    width: clamp(35px, 4vw, 55px);
+    height: clamp(35px, 4vw, 55px);
+
+    background: var(--color-ruta);
+    border: 2px solid white;
+    border-radius: 5px;
+
+    color: white;
+
+    font-size: clamp(1.05rem, 2vw, 1.65rem);
+    font-weight: 900;
+
+}
+
+.ruta-hero-1 .metro-hero-numero {
+    top: -22px;
+    right: 15px;
+}
+
+.ruta-hero-2 .metro-hero-numero {
+    bottom: 0;
+    left: 15px;
+}
+
+.ruta-hero-3 .metro-hero-numero {
+    bottom: -10px;
+    right: -3px;
+    color: #10286b;
+}
+
+
+/* =========================================
+   FLECHA INFERIOR
+========================================= */
+
+#inicio .metro-hero-flecha {
+
+    display: grid;
+    place-items: center;
+
+    width: 58px;
+    height: 58px;
+
+    border: 2px solid white;
+    border-radius: 50%;
+
+    color: white;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s;
+
+}
+
+#inicio .metro-hero-flecha:hover {
+    background: white;
+    color: #10286b;
+}
+
+.metro-flecha-dibujo {
+    display: block;
+    position: relative;
+    width: 23px;
+    height: 25px;
+}
+
+.metro-flecha-dibujo::before {
+
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 10px;
+
+    width: 3px;
+    height: 22px;
+
+    background: currentColor;
+    border-radius: 2px;
+
+}
+
+.metro-flecha-dibujo::after {
+
+    content: "";
+
+    position: absolute;
+    left: 5px;
+    bottom: 1px;
+
+    width: 13px;
+    height: 13px;
+
+    border: solid currentColor;
+    border-width: 0 3px 3px 0;
+
+    transform: rotate(45deg);
+
+}
+
+
+/* =========================================
+   RESPONSIVE */
+
+@media (max-width: 767px) {
+    #inicio .metro-hero-titulo {
+        font-size: clamp(3.9rem, 18vw, 7rem);
+    }
+    .metro-hero-ruta {
+        --trazo: 5px;
+    }
+    .metro-hero-parada {
+        width: 16px;
+        height: 16px;
+        border-width: 4px;
+    }
+    .ruta-hero-1 {
+        left: -7%;
+        top: 18%;
+        width: 48%;
+        height: 12%;
+    }
+    .ruta-hero-2 {
+        bottom: 11%;
+        width: 46%;
+        height: 13%;
+    }
+    .ruta-hero-3 {
+        top: 10%;
+        right: 5%;
+        width: 23%;
+        height: 9%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .metro-hero-letra,
+    .metro-hero-flecha {
+        transition: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+sección inicio lineas de metro carrousel */
+
+
+.metro-carrusel-lineas {
+    background: #f5f7fb;
+    color: #10286b;
+    scroll-margin-top: 90px;
+}
+
+
+/* TÍTULO */
+
+.metro-lineas-titulo {
+
+    font-family: var(--font-rotulo, var(--font-titulo, Arial));
+
+    font-size: clamp(2.4rem, 5.2vw, 5.5rem);
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: -0.055em;
+
+    margin: 0;
+
+}
+
+
+/* =========================================
+   ESTRUCTURA DEL CARRUSEL
+========================================= */
+
+.metro-carrusel-ventana {
+    overflow: hidden;
+    border-radius: 10px;
+    touch-action: pan-y;
+}
+
+.metro-carrusel-pista {
+    display: flex;
+    width: 100%;
+}
+
+
+/* TARJETAS */
+
+.metro-linea-card {
+
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    min-height: 350px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr)
+                           minmax(0, 1.2fr);
+
+    background: #10286b;
+    color: white;
+    overflow: hidden;
+
+}
+
+
+/* =========================================
+   ZONA IZQUIERDA — NÚMERO DE LÍNEA
+========================================= */
+
+.metro-linea-marca {
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 1rem;
+
+    padding: clamp(1.5rem, 4vw, 3.2rem);
+
+    background: var(--linea-color);
+    color: var(--linea-texto);
+
+    min-width: 0;
+
+}
+
+.metro-linea-marca-etiqueta,
+.metro-linea-marca-color {
+
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+
+}
+
+.metro-linea-numero {
+
+    display: block;
+
+    font-size: clamp(7rem, 16vw, 15rem);
+    font-weight: 900;
+    line-height: 0.82;
+    letter-spacing: -0.095em;
+
+}
+
+
+/* =========================================
+   ZONA DERECHA — INFORMACIÓN
+========================================= */
+
+.metro-linea-info {
+
+    display: grid;
+    grid-template-rows: auto 1fr;
+    align-items: center;
+
+    gap: 1.8rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+
+    min-width: 0;
+    color: white;
+
+}
+
+.metro-linea-caption {
+
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    font-weight: 700;
+
+    color: #b7c9ed;
+
+}
+
+.metro-linea-cabecera h3 {
+
+    margin: 0.4rem 0 0;
+
+    font-family: var(--font-rotulo, var(--font-titulo, Arial));
+
+    font-size: clamp(2.4rem, 5vw, 4.7rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+
+}
+
+
+/* =========================================
+   REPRESENTACIÓN DE LA LÍNEA
+========================================= */
+
+.metro-linea-esquema {
+    align-self: center;
+}
+
+.metro-linea-trayecto {
+
+    position: relative;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 1.4rem;
+
+}
+
+
+/* LÍNEA DE COLOR */
+
+.metro-linea-trayecto::before {
+
+    content: "";
+    position: absolute;
+
+    height: 6px;
+    left: 7px;
+    right: 7px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    background: var(--linea-color);
+    border-radius: 5px;
+
+}
+
+
+/* ESTACIONES */
+
+.metro-linea-trayecto i {
+
+    position: relative;
+
+    width: 18px;
+    height: 18px;
+
+    background: white;
+    border: 4px solid var(--linea-color);
+    border-radius: 50%;
+
+}
+
+.metro-linea-trayecto i:first-child,
+.metro-linea-trayecto i:last-child {
+
+    width: 25px;
+    height: 25px;
+    border-width: 5px;
+
+}
+
+
+/* NOMBRES DE LAS ESTACIONES */
+
+.metro-linea-terminales {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 1rem;
+    margin: 0;
+
+}
+
+.metro-linea-terminales strong {
+
+    font-size: clamp(1rem, 1.8vw, 1.4rem);
+    line-height: 1.16;
+    max-width: 47%;
+
+}
+
+.metro-linea-terminales strong:last-child {
+    text-align: right;
+}
+
+.metro-linea-terminales span {
+    color: #b7c9ed;
+    font-size: 0.95rem;
+}
+
+
+/* =========================================
+   LÍNEAS CIRCULARES — 6 Y 12
+========================================= */
+
+.metro-linea-anillo {
+
+    position: relative;
+
+    width: clamp(90px, 12vw, 165px);
+    aspect-ratio: 1;
+
+    border: 8px solid var(--linea-color);
+    border-radius: 50%;
+
+    margin: 0 auto 1.25rem;
+
+}
+
+.metro-linea-anillo::before,
+.metro-linea-anillo::after,
+.metro-linea-anillo span {
+
+    content: "";
+    position: absolute;
+
+    width: 19px;
+    height: 19px;
+
+    border: 4px solid var(--linea-color);
+    border-radius: 50%;
+    background: white;
+
+}
+
+.metro-linea-anillo::before {
+
+    left: 50%;
+    top: -13px;
+    transform: translateX(-50%);
+
+}
+
+.metro-linea-anillo::after {
+
+    left: -13px;
+    top: 50%;
+    transform: translateY(-50%);
+
+}
+
+.metro-linea-anillo span {
+
+    right: -13px;
+    top: 50%;
+    transform: translateY(-50%);
+
+}
+
+
+/* =========================================
+   BOTONES ANTERIOR Y SIGUIENTE
+========================================= */
+
+.metro-carrusel-boton {
+
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    border: 2px solid #10286b;
+    border-radius: 50%;
+
+    color: #10286b;
+    cursor: pointer;
+
+    transition: background 0.2s, color 0.2s;
+
+}
+
+.metro-carrusel-boton:hover {
+
+    background: #10286b;
+    color: white;
+
+}
+
+
+/* =========================================
+   SELECTOR DE LÍNEAS
+========================================= */
+
+.metro-lineas-selectores .metro-linea-selector {
+
+    display: grid;
+    place-items: center;
+
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+
+    border-radius: 5px;
+    border: 2px solid transparent;
+
+    background: var(--linea-color);
+    color: var(--linea-texto);
+
+    font-size: 1.05rem;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+
+}
+
+
+/* LÍNEA SELECCIONADA */
+
+.metro-linea-selector[aria-current="true"] {
+
+    border-color: white;
+
+    box-shadow: 0 0 0 3px #10286b;
+
+    transform: translateY(-3px);
+
+}
+
+.metro-linea-selector:hover {
+    transform: translateY(-3px);
+}
+
+
+/* RAMAL */
+
+.metro-lineas-selectores .metro-linea-ramal {
+    border: 2px solid #0038a8;
+}
+
+.metro-linea-card.metro-linea-ramal .metro-linea-marca {
+    border: 4px solid #0038a8;
+}
+
+
+/* CONTADOR */
+
+.metro-carrusel-numero {
+
+    font-weight: 700;
+    color: #10286b;
+    font-variant-numeric: tabular-nums;
+
+}
+
+.metro-lineas-nota {
+
+    margin-top: 1.6rem;
+
+    color: #444f51;
+    font-size: 0.8rem;
+    line-height: 1.4;
+
+}
+
+
+/* ACCESIBILIDAD */
+
+.metro-carrusel-boton:focus-visible,
+.metro-linea-selector:focus-visible,
+.metro-carrusel-ventana:focus-visible {
+
+    outline: 3px solid #e51830;
+    outline-offset: 4px;
+
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .metro-linea-card {
+
+        grid-template-columns: 1fr;
+        min-height: auto;
+
+    }
+
+    .metro-linea-marca {
+
+        padding: 1.35rem 1.6rem;
+        min-height: 195px;
+
+    }
+
+    .metro-linea-numero {
+
+        font-size: clamp(6rem, 22vw, 10rem);
+
+    }
+
+    .metro-linea-info {
+
+        min-height: 235px;
+        padding: 1.6rem;
+
+    }
+
+    .metro-lineas-selectores {
+
+        width: 100%;
+        gap: 0.65rem;
+
+    }
+
+    .metro-lineas-selectores .metro-linea-selector {
+
+        min-width: 36px;
+        width: 36px;
+        height: 36px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .metro-linea-selector,
+    .metro-carrusel-boton {
+        transition: none;
+    }
+
+}
+
+/* espacio blanco quitado de el hero */
+
+.home-header {
+    background: transparent !important;
+    box-shadow: none;
+}
+
+
+
+/* separacion del hero para que no se pegue al menú */
+
+#inicio {
+    padding-top: 120px;
+}
+
+#inicio .metro-hero-red {
+    top: 80px;
+}
+
+
+
+/* corrección para que no se corten las letras del hero */
+
+#inicio .metro-hero-titulo {
+    letter-spacing: 0;
+}
+
+.metro-hero-letra {
+    flex-shrink: 0;
+    letter-spacing: 0;
+    padding-inline: 0.025em;
+}
+
+.metro-hero-letra:not(:last-child) {
+    margin-right: -0.04em;
+}
+
+
+
+/* CORREGIR IDENTIFICADOR DE LA LÍNEA 2 */
+
+.ruta-hero-2 .metro-hero-numero {
+
+    position: absolute;
+    bottom: 0;
+    left: 15px;
+
+    display: grid;
+    place-items: center;
+
+    background: #e51830;
+    color: #ffffff;
+
+    border: 2px solid white;
+    border-radius: 5px;
+
+    width: clamp(35px, 4vw, 55px);
+    height: clamp(35px, 4vw, 55px);
+
+    font-weight: 900;
+    font-size: clamp(1.05rem, 2vw, 1.65rem);
+
+    z-index: 3;
+
+}

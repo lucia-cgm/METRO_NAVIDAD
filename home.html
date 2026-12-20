@@ -53,7 +53,7 @@
 
     <body class="font-texto">
 
-        <header class="blur-header sticky top-0 z-20 transition-all duration-300">
+        <header class="blur-header home-header fixed top-0 left-0 w-full z-20 transition-all duration-300">
             <!-- MENU -->
             <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-8 px-5 py-4" aria-label="Principal">
 
@@ -140,13 +140,110 @@
         
         <main>
             
-            <section id="inicio" class="flex min-h-screen flex-col items-center justify-center bg-[#10286b] bg-[url('MEDIA/IMG/jersey.png')] bg-cover bg-center px-6 text-center text-white">
-                <h1 class="font-rotulo font-bold leading-none text-6xl md:text-8xl lg:text-[12rem]">METRO</h1>
-                <p class="mt-6 text-lg text-white/90 sm:text-xl">La Navidad no tiene una sola parada</p>
+            <!-- HERO -->
 
-                <a href="#contenido" class="mt-14 animate-bounce">
-                    <img src="MEDIA/IMG/flecha.png" alt="Bajar" class="h-7 w-7">
-                </a>
+            <section id="inicio"
+            class="flex min-h-screen flex-col items-center justify-center bg-[#10286b] bg-[url('MEDIA/IMG/jersey.png')] bg-cover bg-center px-6 text-center text-white">
+
+            <!-- LÍNEAS DECORATIVAS -->
+
+            <div class="metro-hero-red" aria-hidden="true">
+                <div class="metro-hero-ruta ruta-hero-1">
+                    <span class="metro-hero-parada parada-inicio"></span>
+                    <span class="metro-hero-parada parada-final"></span>
+                    <span class="metro-hero-numero">1</span>
+                </div>
+                <div class="metro-hero-ruta ruta-hero-2">
+                    <span class="metro-hero-parada parada-inicio"></span>
+                    <span class="metro-hero-parada parada-final"></span>
+                    <span class="metro-hero-numero">2</span>
+                </div>
+                <div class="metro-hero-ruta ruta-hero-3">
+                    <span class="metro-hero-parada parada-inicio"></span>
+                    <span class="metro-hero-parada parada-final"></span>
+                    <span class="metro-hero-numero">3</span>
+                </div>
+            </div>
+
+            <h1 class="metro-hero-titulo font-rotulo font-bold leading-none"
+                aria-label="METRO">
+
+                <span class="metro-hero-letra" aria-hidden="true"><span>M</span></span>
+                <span class="metro-hero-letra" aria-hidden="true"><span>E</span></span>
+                <span class="metro-hero-letra" aria-hidden="true"><span>T</span></span>
+                <span class="metro-hero-letra" aria-hidden="true"><span>R</span></span>
+                <span class="metro-hero-letra" aria-hidden="true"><span>O</span></span>
+
+            </h1>
+
+            <p class="mt-6 text-lg text-white/90 sm:text-xl">
+                La Navidad no tiene una sola parada
+            </p>
+
+            <a href="#contenido"
+                class="metro-hero-flecha mt-10"
+                aria-label="Bajar a la siguiente sección">
+
+                <span class="metro-flecha-dibujo" aria-hidden="true"></span>
+
+            </a>
+
+            </section>
+
+            <!-- SECCIÓN - ELIGE TU LÍNEA -->
+
+            <section id="contenido"
+            class="metro-carrusel-lineas px-6 py-18 md:py-24"
+            aria-label="Líneas de Metro de Madrid">
+            <div class="mx-auto max-w-6xl">
+
+                <div class="flex flex-wrap items-end justify-between gap-5 mb-8">
+                    <h2 class="metro-lineas-titulo">
+                        Elige tu línea.
+                    </h2>
+
+                    <!-- flechas -->
+                    <div class="metro-carrusel-controles flex items-center gap-3">
+                        <button type="button"
+                            class="metro-carrusel-boton"
+                            data-metro-prev
+                            aria-label="Línea anterior">
+
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <button type="button"
+                            class="metro-carrusel-boton"
+                            data-metro-next
+                            aria-label="Línea siguiente">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="metro-carrusel-ventana"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Recorridos de las líneas de Metro">
+
+                    <div class="metro-carrusel-pista"></div>
+                </div>
+
+                <!-- SELECTOR DE LÍNEAS -->
+                <div class="metro-lineas-pie flex flex-wrap items-center justify-between gap-4 mt-6">
+                    <div class="metro-lineas-selectores flex flex-wrap items-center gap-3">
+                        <!-- Los botones se generan con JavaScript -->
+                    </div>
+                    <span class="metro-carrusel-numero" aria-live="polite">
+                        01 / 13
+                    </span>
+                </div>
+
+                <p class="metro-lineas-nota">
+                    Esquema de recorridos de referencia según el
+                    plano general de Metro. No representa todas
+                    las estaciones ni incidencias en tiempo real.
+                </p>
+            </div>
             </section>
 
             <!-- SCROLL - HORIZONTAL -->
@@ -173,81 +270,195 @@
                 </div>
             </section>
 
-        </main>
+            <!-- SECCIÓN RECUERDOS -->
 
-        <!-- FOOTER - CAMBIAR (Está puesto el de caramelos paco)-->
-        <footer class="bg-principal text-claro">
-            <div class="px-6 py-12 max-w-6xl mx-auto xl:px-0">
-                <div class="flex flex-col gap-10 md:flex-row md:justify-between md:items-start">
-                    <div class="flex justify-center items-center order-3 md:order-1 md:w-1/4">
-                        <img src="MULTIMEDIA/IMG/logo_señor-paco.svg" alt="Caramelos Paco" class="w-80 md:w-62 h-auto">
+            <section id="recuerdos"
+            class="metro-recuerdos px-6 py-20 md:py-28">
+
+            <div class="mx-auto max-w-6xl">
+
+                <div class="metro-recuerdos-encabezado grid gap-8 md:grid-cols-2 items-end">
+
+                    <div>
+
+                        <p class="metro-kicker">
+                            <span class="metro-distintivo">1</span>
+                            17 de octubre de 1919
+                        </p>
+
+                        <h2 class="metro-titulo-seccion">
+                            El viaje<br>que lo cambió todo.
+                        </h2>
+
                     </div>
 
-                    <div class="order-1 text-sm flex flex-col gap-10 sm:flex-row md:gap-8 lg:text-md lg:justify-between md:order-2 md:w-2/3">
-                        <div class="">
-                            <h4 class="uppercase text-lg font-bold mb-2 md:text-xl md:mb-4">Contáctanos</h4>
-                            <ul class="flex flex-col gap-2">
-                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="https://goo.gl/maps/zAeHA6eFRcFe9YpX7" target="_blank">C/ Toledo, 53 y 55 28005 Madrid España</a>
-                                </li>
-                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="tel:913540670">913 540 670</a>
-                                </li>
-                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="mailto:info@caramelospaco.com">info@caramelospaco.com</a>
-                                </li>
-                            </ul>
-    
-                            <!-- REDES SOCIALES -->
-                            <div class="flex gap-5 text-2xl mt-4">
-                                <a href="#" title="Twitter" target="_blank" class="hover:text-claro/60 transition-colors duration-300">
-                                    <i class="fa-brands fa-twitter"></i>
-                                </a>
-                                <a href="#" title="Facebook" target="_blank" class="hover:text-claro/60 transition-colors duration-300">
-                                    <i class="fa-brands fa-facebook-f"></i>
-                                </a>
-                                <a href="#" title="Pinterest" target="_blank" class="hover:text-claro/60 transition-colors duration-300">
-                                    <i class="fa-brands fa-pinterest-p"></i>
-                                </a>
-                                <a href="#" title="Instagram" target="_blank" class="hover:text-claro/60 transition-colors duration-300">
-                                    <i class="fa-brands fa-instagram"></i>
-                                </a>
-                            </div>
-                        </div>
+                    <p class="metro-texto-seccion">
+                        Madrid inauguró su primera línea entre
+                        Cuatro Caminos y Sol. Ocho estaciones
+                        y casi cuatro kilómetros fueron el
+                        comienzo de una nueva forma de vivir Madrid.
+                    </p>
 
-                        <div class="">
-                            <h4 class="uppercase text-lg font-bold mb-2 md:text-xl md:mb-4">Información</h4>
-                            <ul class="flex flex-col gap-2">
-                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="#">Historia</a>
-                                </li>
-                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="https://www.caramelospaco.com/content/2-aviso-legal">Aviso legal</a>
-                                </li>
-                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="https://www.caramelospaco.com/content/2-aviso-legal">Protección de datos personales</a>
-                                </li>
-                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="https://www.caramelospaco.com/content/7-politica-de-cookies">Política de cookies</a>
-                                </li>
-                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="https://www.caramelospaco.com/content/3-condiciones-generales">Condiciones Generales de Contratación</a>
-                                </li>
-                                <li class="inline-block transition-transform duration-200 hover:translate-x-1">
-                                    <a href="https://www.caramelospaco.com/Formulario_DESISTIMIENTO.pdf">Formulario de Desistimiento</a>
-                                </li>
-                            </ul>
+                </div>
+
+                <!-- CIFRAS ANIMADAS -->
+
+                <div class="metro-origen-cifras grid grid-cols-2 gap-6 mt-12 mb-16">
+
+                    <div class="metro-cifra">
+
+                        <strong>
+                            <span data-metro-count="8">8</span>
+                        </strong>
+
+                        <span>Estaciones</span>
+
+                    </div>
+
+                    <div class="metro-cifra">
+
+                        <strong>
+                            <span data-metro-count="4">4</span>
+                            <small>km</small>
+                        </strong>
+
+                        <span>De recorrido, aproximadamente</span>
+
+                    </div>
+
+                </div>
+
+                <!-- TRAZADO ORIGINAL -->
+
+                <div class="metro-origen-mapa">
+                    <p class="metro-kicker mb-8">
+                        El trazado inaugural · Esquema histórico
+                    </p>
+                    <div class="metro-trazado">
+                        <div class="metro-trazado-via">
+                            <div class="metro-trazado-progreso"></div>
+                        </div>
+                        <ol class="metro-trazado-paradas">
+                            <li>
+                                <span class="metro-trazado-punto"></span>
+                                <span>Cuatro Caminos</span>
+                            </li>
+                            <li>
+                                <span class="metro-trazado-punto"></span>
+                                <span>Ríos Rosas</span>
+                            </li>
+                            <li>
+                                <span class="metro-trazado-punto"></span>
+                                <span>Martínez Campos</span>
+                            </li>
+                            <li>
+                                <span class="metro-trazado-punto"></span>
+                                <span>Chamberí</span>
+                            </li>
+                            <li>
+                                <span class="metro-trazado-punto"></span>
+                                <span>Glorieta de Bilbao</span>
+                            </li>
+                            <li>
+                                <span class="metro-trazado-punto"></span>
+                                <span>Hospicio</span>
+                            </li>
+                            <li>
+                                <span class="metro-trazado-punto"></span>
+                                <span>Red de San Luis</span>
+                            </li>
+                            <li>
+                                <span class="metro-trazado-punto"></span>
+                                <span>Puerta del Sol</span>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            </section>
+
+        </main>
+
+        <!-- MARQUESINA LOGOS -->
+        <section class="metro-marcas" aria-label="Identidades institucionales vinculadas a Metro de Madrid">
+            <div class="metro-marcas-ventana">
+                <div class="metro-marcas-pista">
+                    <div class="metro-marcas-grupo">
+                        <div class="metro-marcas-logo marca-comunidad">
+                            <img src="MEDIA/IMG/FOOTER/comunidad-madrid.svg" alt="Comunidad de Madrid" loading="eager">
+                        </div>
+                        <div class="metro-marcas-logo marca-consorcio">
+                            <img src="MEDIA/IMG/FOOTER/consorcio-transportes.png" alt="Consorcio Regional de Transportes de Madrid" loading="eager">
+                        </div>
+                        <div class="metro-marcas-logo marca-excelente">
+                            <img src="MEDIA/IMG/FOOTER/madrid-excelente.svg" alt="Madrid Excelente, empresa certificada" loading="eager">
+                        </div>
+                        <div class="metro-marcas-logo marca-metro">
+                            <img src="MEDIA/IMG/FOOTER/metro-madrid.png" alt="Metro de Madrid" loading="eager">
                         </div>
                     </div>
                 </div>
             </div>
+            <button type="button" class="metro-marcas-pausa" aria-pressed="false" aria-label="Pausar marquesina de logos" hidden>
+                <i class="fa-solid fa-pause" aria-hidden="true"></i>
+                <span>Pausar</span>
+            </button>
+        </section>
 
+        <!-- FOOTER — METRO DE MADRID -->
+        <footer class="metro-footer">
+            <div class="mx-auto max-w-6xl px-6 py-18 md:py-22">
+                <div class="metro-footer-principal grid gap-12 md:grid-cols-[1.4fr_1fr]">
+                    <div class="metro-footer-bloque">
+                        <p class="metro-footer-etiqueta"><i class="fa-solid fa-phone" aria-hidden="true"></i> Atención al cliente</p>
+                        <a class="metro-footer-telefono" href="tel:900444404">900 444 404</a>
+                        <div class="metro-footer-contacto flex flex-wrap items-center gap-5">
+                            <a href="">
+                                Contacta con nosotros <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
+                            <a href="">
+                                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                    <div class="metro-footer-bloque metro-footer-oficinas">
+                        <p class="metro-footer-etiqueta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Información</p>
+                        <h2>Oficinas y horarios.</h2>
+                        <p>Centros de Atención al Cliente y Oficina de Objetos Perdidos.</p>
+                        <a class="metro-footer-enlace" href="">
+                            Más información <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
 
-            <!-- COPYRIGHT -->
-            <div class="bg-[#080808] py-4 text-center text-xs">
-                <p>&copy; Metro de Madrid - Tren de la navidad</p>
+                <div class="metro-footer-identidad flex flex-wrap items-center justify-between gap-8">
+                    <a class="metro-footer-logo" href="index.html" aria-label="Metro de Madrid, inicio">
+                        <img src="MEDIA/IMG/FOOTER/metro-madrid.png" alt="Metro de Madrid" loading="eager">
+                    </a>
+
+                    <nav class="metro-footer-redes flex flex-wrap items-center gap-3" aria-label="Redes sociales de Metro de Madrid">
+                        <a href="https://www.facebook.com/metrodemadrid" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="https://x.com/metro_madrid" aria-label="X"><span aria-hidden="true">𝕏</span></a>
+                        <a href="https://www.tiktok.com/@metro_madrid" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+                        <a href="https://www.youtube.com/user/MetroMadridTV" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/metro_madrid/" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://es.linkedin.com/company/metro-de-madrid" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                    </nav>
+
+                    <a href="#inicio" class="metro-footer-arriba" aria-label="Volver arriba">
+                        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="metro-footer-legal flex flex-wrap items-center justify-between gap-5">
+                    <p>&copy; Metro de Madrid - Tren de la Navidad</p>
+                    <nav class="flex flex-wrap gap-5 md:gap-8" aria-label="Información legal">
+                        <a href="https://www.metromadrid.es/es/aviso-legal">Aviso legal</a>
+                        <a href="https://www.metromadrid.es/es/sitemap">Mapa web</a>
+                        <a href="https://www.metromadrid.es/es/politica-de-cookies">Política de cookies</a>
+                    </nav>
+                </div>
             </div>
-
         </footer>
 
         
