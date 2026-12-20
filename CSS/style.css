@@ -1,22 +1,26 @@
 /* PANTALLA DE CARGA */
-/* @layer base, components, utilities; */
+
 @layer base {
+
     body.pagina-carga {
         margin: 0;
-        background-color: #0E4A97;
-        color: #FFFFFF;
+        background-color: #10286b;
+        color: #ffffff;
         overflow: hidden;
     }
+
 }
 
 @layer components {
+
     /* PANTALLA DE CARGA */
+
     #pantalla-carga {
         position: fixed;
         inset: 0;
         z-index: 50;
         overflow: hidden;
-        background-color: #0E4A97;
+        background-color: #10286b;
         isolation: isolate;
     }
 
@@ -35,12 +39,14 @@
         content: "";
         position: absolute;
         inset: -18% -16%;
+
         background: radial-gradient(
             ellipse,
-            #0E4A97 15%,
-            rgba(14, 74, 151, 0.88) 45%,
+            #10286b 15%,
+            rgba(16, 40, 107, 0.88) 45%,
             transparent 72%
         );
+
         pointer-events: none;
     }
 
@@ -49,7 +55,7 @@
         display: block;
         width: 100%;
         height: auto;
-        filter: drop-shadow( 0 2px 12px rgba(0, 0, 0, 0.20) );
+        filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.20));
         animation: metro-crecer-logo 0.45s ease-out 3.30s both;
     }
 
@@ -117,11 +123,13 @@
         --inicio: 1.90s;
     }
 
-
     #pantalla-carga #transbordos {
         opacity: 0;
         animation: metro-aparecer-estaciones 0.30s ease-out 2.85s both;
     }
+
+
+    /* DESACTIVAR ANIMACIONES CSS SI SE UTILIZA GSAP */
 
     #pantalla-carga.con-gsap .linea,
     #pantalla-carga.con-gsap #transbordos,
@@ -131,6 +139,9 @@
     #pantalla-carga.con-gsap #plano-metro {
         animation: none;
     }
+
+
+    /* ANIMACIONES */
 
     @keyframes metro-dibujar-linea {
 
@@ -206,6 +217,9 @@
 
     }
 
+
+    /* ACCESIBILIDAD */
+
     @media (prefers-reduced-motion: reduce) {
 
         #pantalla-carga,
@@ -226,7 +240,10 @@
         #pantalla-carga #transbordos {
             opacity: 1;
         }
+
     }
+
+}
 
 
     /* HOME */
